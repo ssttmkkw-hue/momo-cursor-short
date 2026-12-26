@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>桃音・空着的星期日</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23f4a0ae'/%3E%3Ccircle cx='32' cy='30' r='10' fill='none' stroke='%23fff6ea' stroke-width='4'/%3E%3Cpath d='M32 40 v12' stroke='%23c43d55' stroke-width='4'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <div id="app">
+      <section id="title-screen" class="screen">
+        <div id="title-art"></div>
+        <div class="title-copy">
+          <p class="eyebrow">MOMO SHORT STORY</p>
+          <h1>桃音・空着的星期日</h1>
+          <p class="subtitle">三颗心锁都亮了以后，她圈起六月的第一个休息日。海边、布丁，还有一本不必填满的台历。</p>
+        </div>
+        <div class="title-figures">
+          <div id="title-chibi"></div>
+          <div id="title-momo"></div>
+        </div>
+        <div class="title-actions">
+          <button type="button" class="primary-btn" id="btn-start">开始</button>
+          <button type="button" class="ghost-btn" id="btn-continue" hidden>继续</button>
+          <button type="button" class="ghost-btn" id="btn-title-gallery">结局收集</button>
+          <button type="button" class="ghost-btn" id="btn-title-mute">声音开</button>
+        </div>
+      </section>
+
+      <section id="game-screen" class="screen" hidden>
+        <div id="bg"></div>
+        <div id="sprite" hidden></div>
+        <div class="hud">
+          <button type="button" id="btn-auto">自动</button>
+          <button type="button" id="btn-log">回想</button>
+          <button type="button" id="btn-save">存档</button>
+          <button type="button" id="btn-load">读档</button>
+          <button type="button" id="btn-mute">声音</button>
+          <button type="button" id="btn-menu">菜单</button>
+        </div>
+        <div id="choices" hidden></div>
+        <div id="dialogue">
+          <div id="namebox" hidden></div>
+          <p id="textbox"></p>
+          <span id="click-hint">▼</span>
+        </div>
+      </section>
+
+      <section id="ending-screen" class="screen" hidden>
+        <div class="ending-card">
+          <p class="eyebrow">ENDING</p>
+          <h2 id="ending-title">结局</h2>
+          <p>这一天已经收进台历。还可以再走一遍，看看别的空白。</p>
+          <ul id="ending-list"></ul>
+          <div class="ending-actions">
+            <button type="button" class="primary-btn" id="btn-ending-title">回到标题</button>
+            <button type="button" class="ghost-btn" id="btn-ending-gallery">结局收集</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div id="overlay-mask" hidden></div>
+    <aside id="log-panel" class="panel" hidden></aside>
+    <aside id="save-panel" class="panel" hidden></aside>
+    <aside id="gallery-panel" class="panel" hidden></aside>
+    <aside id="menu-panel" class="panel" hidden></aside>
+
+    <script src="js/art.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/story.js"></script>
+    <script src="js/engine.js"></script>
+  </body>
+</html>

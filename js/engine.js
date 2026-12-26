@@ -9,6 +9,21 @@
   var GALLERY_KEY = "momo-sunday-endings-v1";
   var SETTINGS_KEY = "momo-sunday-settings-v1";
 
+  var PLACE_NAMES = {
+    room_morning: "房间　早晨",
+    station: "电车站　午前",
+    market: "海边集市　午后",
+    rain: "防波堤　急雨",
+    bookstore: "海边旧书店　雨中",
+    eaves: "屋檐下　雨中",
+    dusk: "海边　黄昏",
+    train_evening: "回程电车　黄昏",
+    room_night: "房间　夜里"
+  };
+
+  var TEXT_SPEED = { slow: 42, normal: 26, fast: 12 };
+  var AUTO_WAIT = { slow: 1.45, normal: 1, fast: 0.62 };
+
   var els = {};
   var state = null;
   var typing = false;
@@ -65,6 +80,25 @@
     }
   }
 
+  function mainEndingCount() {
+    return loadGallery().filter(function (id) {
+      return STORY.endings[id] && !STORY.endings[id].hidden;
+    }).length;
+  }
+
+  function flagsMatch(need) {
+    if (!need) return true;
+    return Object.keys(need).every(function (k) {
+      return state.flags[k] === need[k];
+    });
+  }
+
+  function commandVisible(cmd) {
+    if (cmd.when && !flagsMatch(cmd.when)) return false;
+    if (cmd.unless && flagsMatch(cmd.unless)) return false;
+    return true;
+  }
+
   function freshState() {
     return {
       label: STORY.start,
@@ -78,7 +112,9 @@
       text: "",
       bgm: "daily",
       endingId: "",
-      ended: false
+      ended: false,
+      wet: false,
+      cg: ""
     };
   }
 
@@ -98,16 +134,47 @@
 
   function applyBackground(id) {
     if (!id) return;
+    var changed = state.bg !== id;
     state.bg = id;
     els.bg.innerHTML = ART.background(id);
+    if (changed) {
+      els.bg.classList.remove("swap");
+      void els.bg.offsetWidth;
+      els.bg.classList.add("swap");
+    }
+    var place = PLACE_NAMES[id];
+    if (place) {
+      $("place").hidden = false;
+      $("place").textContent = place;
+    } else {
+      $("place").hidden = true;
+    }
+  }
+
+  function applyCg(id) {
+    state.cg = id || "";
+    if (state.cg) {
+      els.cg.innerHTML = ART.cg(state.cg);
+      els.cg.hidden = false;
+      $("place").hidden = true;
+    } else {
+      els.cg.innerHTML = "";
+      els.cg.hidden = true;
+    }
   }
 
   function applyChar(char, expr) {
     state.char = char || "";
     state.expr = expr || state.expr || "smile";
     if (state.char === "momo") {
-      els.sprite.innerHTML = ART.momo(state.expr);
+      els.sprite.innerHTML = ART.momo(state.expr, {
+        wet: !!state.wet,
+        dusk: state.bg === "dusk" || state.bg === "train_evening"
+      });
       els.sprite.hidden = false;
+      els.sprite.classList.remove("pop");
+      void els.sprite.offsetWidth;
+      els.sprite.classList.add("pop");
     } else {
       els.sprite.innerHTML = "";
       els.sprite.hidden = true;
@@ -151,6 +218,12 @@
     els.hint.hidden = typing || waitingChoice;
   }
 
+  function typeDelay() {
+    var settings = loadSettings();
+    var base = TEXT_SPEED[settings.textSpeed] || TEXT_SPEED.normal;
+    return state.name ? base : Math.max(10, base - 4);
+  }
+
   function typeNext() {
     if (!typing) return;
     charIndex += 1;
@@ -161,7 +234,7 @@
       scheduleAuto();
       return;
     }
-    typeTimer = setTimeout(typeNext, state.name ? 28 : 22);
+    typeTimer = setTimeout(typeNext, typeDelay());
   }
 
   function startTyping(text) {
@@ -178,7 +251,9 @@
   function scheduleAuto() {
     stopAuto();
     if (!els.autoBtn.classList.contains("on") || waitingChoice || overlay || state.ended) return;
-    var wait = 900 + Math.min(2200, (fullText || "").length * 28);
+    var settings = loadSettings();
+    var mul = AUTO_WAIT[settings.autoSpeed] || AUTO_WAIT.normal;
+    var wait = (900 + Math.min(2200, (fullText || "").length * 28)) * mul;
     autoTimer = setTimeout(function () {
       advance();
     }, wait);
@@ -191,7 +266,10 @@
   function applyCommand(cmd) {
     if (cmd.bg) applyBackground(cmd.bg);
     if (cmd.bgm) applyBgm(cmd.bgm);
-    if (cmd.char !== undefined || cmd.expr) {
+    if (typeof cmd.wet === "boolean") state.wet = cmd.wet;
+    if (cmd.cg !== undefined) applyCg(cmd.cg);
+    else if (cmd.bg) applyCg("");
+    if (cmd.char !== undefined || cmd.expr || typeof cmd.wet === "boolean" || cmd.bg) {
       applyChar(cmd.char !== undefined ? cmd.char : state.char, cmd.expr || state.expr);
     }
     if (cmd.flag) {
@@ -199,19 +277,29 @@
         state.flags[k] = cmd.flag[k];
       });
     }
+    if (cmd.sfx) AUDIO.playSfx(cmd.sfx);
     if (cmd.ending) {
       unlockEnding(cmd.ending);
       state.endingId = cmd.ending;
     }
   }
 
+  function visibleChoices(list) {
+    return list.filter(function (opt) {
+      if (opt.requireEndings && mainEndingCount() < opt.requireEndings) return false;
+      return true;
+    });
+  }
+
   function showChoices(list) {
+    var shown = visibleChoices(list);
     waitingChoice = true;
     $("game-screen").classList.add("choosing");
+    $("game-screen").classList.toggle("choosing-many", shown.length >= 4);
     els.choices.hidden = false;
     els.choices.innerHTML = "";
     els.hint.hidden = true;
-    list.forEach(function (opt) {
+    shown.forEach(function (opt) {
       var btn = document.createElement("button");
       btn.type = "button";
       btn.className = "choice-btn";
@@ -221,6 +309,7 @@
         AUDIO.confirm();
         waitingChoice = false;
         $("game-screen").classList.remove("choosing");
+        $("game-screen").classList.remove("choosing-many");
         els.choices.hidden = true;
         pushHistory({ name: "选择", text: opt.text });
         if (opt.jump) {
@@ -235,30 +324,38 @@
     });
   }
 
-  function showEndingCard() {
-    state.ended = true;
-    stopAuto();
-    stopTyping();
-    AUDIO.playMusic("ending");
-    var unlocked = loadGallery();
-    var cards = Object.keys(STORY.endings)
+  function galleryCards(unlocked, lockedLabel) {
+    return Object.keys(STORY.endings)
       .map(function (id) {
         var info = STORY.endings[id];
         var got = unlocked.indexOf(id) !== -1;
+        if (info.hidden && !got && mainEndingCount() < 3) {
+          return (
+            "<li class='locked'><strong>？？？</strong><span>把三个结局都收进台历以后，也许还会多出一页。</span></li>"
+          );
+        }
         return (
           "<li class='" +
           (got ? "got" : "locked") +
           "'><strong>" +
-          (got ? info.title : "？？？") +
+          (got ? info.title : lockedLabel || "？？？") +
           "</strong><span>" +
           (got ? "已收集" : info.hint) +
           "</span></li>"
         );
       })
       .join("");
+  }
+
+  function showEndingCard() {
+    state.ended = true;
+    stopAuto();
+    stopTyping();
+    AUDIO.playMusic("ending");
+    var unlocked = loadGallery();
     var endingInfo = STORY.endings[state.endingId];
     $("ending-title").textContent = endingInfo ? endingInfo.title : "结局";
-    $("ending-list").innerHTML = cards;
+    $("ending-list").innerHTML = galleryCards(unlocked, "？？？");
     showScreen("ending-screen");
   }
 
@@ -267,6 +364,10 @@
     var script = currentScript();
     while (state.index < script.length) {
       var cmd = script[state.index];
+      if (!commandVisible(cmd)) {
+        state.index += 1;
+        continue;
+      }
       applyCommand(cmd);
       if (cmd.choice) {
         showChoices(cmd.choice);
@@ -312,7 +413,12 @@
   }
 
   function resumeFromSave() {
+    applyCg(state.cg || "");
     var cmd = currentScript()[state.index];
+    if (cmd && !commandVisible(cmd)) {
+      run();
+      return;
+    }
     if (cmd && cmd.choice) {
       showChoices(cmd.choice);
       return;
@@ -332,9 +438,11 @@
     waitingChoice = false;
     els.choices.hidden = true;
     $("game-screen").classList.remove("choosing");
+    $("game-screen").classList.remove("choosing-many");
     showScreen("game-screen");
     setOverlay("");
     applyBackground(state.bg || "room_morning");
+    applyCg(state.cg || "");
     applyChar(state.char, state.expr);
     applyBgm(state.bgm || "daily");
     if (fromSave) {
@@ -358,6 +466,8 @@
       text: state.text,
       bgm: state.bgm,
       endingId: state.endingId || "",
+      wet: !!state.wet,
+      cg: state.cg || "",
       savedAt: Date.now()
     };
   }
@@ -376,6 +486,8 @@
       text: data.text || "",
       bgm: data.bgm || "daily",
       endingId: data.endingId || "",
+      wet: !!data.wet,
+      cg: data.cg || "",
       ended: false
     });
     return true;
@@ -434,26 +546,46 @@
 
   function renderGallery() {
     var unlocked = loadGallery();
-    var items = Object.keys(STORY.endings)
+    $("gallery-panel").innerHTML =
+      "<h2>结局收集</h2><ul class='gallery-list'>" +
+      galleryCards(unlocked, "未收集") +
+      "</ul><button type='button' class='ghost-btn' data-close='1'>返回</button>";
+    setOverlay("gallery-panel");
+  }
+
+  function speedButtons(kind, current) {
+    return ["slow", "normal", "fast"]
       .map(function (id) {
-        var info = STORY.endings[id];
-        var got = unlocked.indexOf(id) !== -1;
+        var label = id === "slow" ? "慢" : id === "fast" ? "快" : "普通";
         return (
-          "<li class='" +
-          (got ? "got" : "locked") +
-          "'><strong>" +
-          (got ? info.title : "未收集") +
-          "</strong><span>" +
-          (got ? "已收入回想册" : info.hint) +
-          "</span></li>"
+          "<button type='button' class='menu-btn speed-btn" +
+          (current === id ? " on" : "") +
+          "' data-speed='" +
+          kind +
+          "' data-value='" +
+          id +
+          "'>" +
+          label +
+          "</button>"
         );
       })
       .join("");
-    $("gallery-panel").innerHTML =
-      "<h2>结局收集</h2><ul class='gallery-list'>" +
-      items +
-      "</ul><button type='button' class='ghost-btn' data-close='1'>返回</button>";
-    setOverlay("gallery-panel");
+  }
+
+  function renderMenu() {
+    var s = loadSettings();
+    $("menu-panel").innerHTML =
+      "<h2>菜单</h2>" +
+      "<p class='menu-label'>文字速度</p><div class='speed-row'>" +
+      speedButtons("textSpeed", s.textSpeed || "normal") +
+      "</div>" +
+      "<p class='menu-label'>自动速度</p><div class='speed-row'>" +
+      speedButtons("autoSpeed", s.autoSpeed || "normal") +
+      "</div>" +
+      "<button type='button' class='menu-btn' data-act='gallery'>结局收集</button>" +
+      "<button type='button' class='menu-btn' data-act='title'>回到标题</button>" +
+      "<button type='button' class='ghost-btn' data-close='1'>返回</button>";
+    setOverlay("menu-panel");
   }
 
   function refreshHud() {
@@ -466,6 +598,7 @@
   function bind() {
     els = {
       bg: $("bg"),
+      cg: $("cg"),
       sprite: $("sprite"),
       namebox: $("namebox"),
       textbox: $("textbox"),
@@ -548,12 +681,7 @@
       ev.stopPropagation();
       AUDIO.click();
       stopAuto();
-      $("menu-panel").innerHTML =
-        "<h2>菜单</h2>" +
-        "<button type='button' class='menu-btn' data-act='gallery'>结局收集</button>" +
-        "<button type='button' class='menu-btn' data-act='title'>回到标题</button>" +
-        "<button type='button' class='ghost-btn' data-close='1'>返回</button>";
-      setOverlay("menu-panel");
+      renderMenu();
     });
 
     $("btn-ending-title").addEventListener("click", goTitle);
@@ -571,6 +699,15 @@
       if (close) {
         setOverlay("");
         scheduleAuto();
+        return;
+      }
+      var speed = ev.target.closest("[data-speed]");
+      if (speed) {
+        var s = loadSettings();
+        s[speed.getAttribute("data-speed")] = speed.getAttribute("data-value");
+        saveSettings(s);
+        AUDIO.click();
+        renderMenu();
         return;
       }
       var slot = ev.target.closest(".slot-btn");

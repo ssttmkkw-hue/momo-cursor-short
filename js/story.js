@@ -19,18 +19,24 @@
         id: "ending_photo",
         title: "不用倒数",
         hint: "黄昏时先问她，今天过得怎么样。"
+      },
+      ending_stay: {
+        id: "ending_stay",
+        title: "哪儿都不去",
+        hint: "把三个结局都收进台历以后，黄昏时还有一句可以选。",
+        hidden: true
       }
     },
     labels: {
       start: [
-        { bg: "room_morning", bgm: "daily", char: "momo", expr: "proud" },
+        { bg: "room_morning", bgm: "daily", char: "momo", expr: "proud", wet: false },
         { text: "六月的第一个星期日。窗帘缝里的光比五月更亮，台历被放在我看得见的地方。" },
         { name: "桃音", expr: "proud", text: "老板！起床啦！太阳都晒到台历上了！" },
         { name: "我", text: "今天休息。" },
         { name: "桃音", expr: "pout", text: "休息日也要起床呀。不然集市的布丁会被别人买走的。" },
         { name: "我", text: "你现在连人类的危机感都学会了。" },
         { name: "桃音", expr: "proud", text: "本爱神一直都很有危机感。只是以前碰不到布丁。" },
-        { text: "她把那本小台历举到我面前。星期日被圈了一颗不太圆的太阳，旁边还空着好多格。" },
+        { text: "她把那本小台历举到我面前。星期日被圈了一颗不太圆的太阳，旁边还空着好多格。", sfx: "page" },
         { name: "桃音", expr: "smile", text: "说好了。今天不带会员资料，也不许中途回消息问工作。" },
         { name: "我", text: "那要是有人打电话？" },
         { name: "桃音", expr: "think", text: "……紧急的可以接。普通的，让他们明天再喜欢一次。" },
@@ -40,13 +46,16 @@
         { name: "桃音", expr: "shy", text: "今天……就当爱神的实地考察。观察普通人怎么过休息日。" },
         { name: "我", text: "观察报告要交给谁？" },
         { name: "桃音", expr: "flustered", text: "交给我自己！你少问。" },
+        { name: "桃音", expr: "pout", text: "还有，走累了就坐一会儿。不用非把集市从头逛到尾。这句我五月就说过，今天再复习一遍。" },
+        { name: "我", text: "记得。" },
+        { name: "桃音", expr: "laugh", text: "哼哼。那出发！" },
         { jump: "station" }
       ],
 
       station: [
         { bg: "station", char: "momo", expr: "smile" },
         { text: "电车站比市区安静。海风还没到，先到的是广播里慢半拍的提示音。" },
-        { name: "桃音", expr: "surprised", text: "票好小。我以前只能看你买。" },
+        { name: "桃音", expr: "surprised", text: "票好小。以前我只能趴在你手上盯着看。" },
         { name: "我", text: "现在可以自己拿了。" },
         { name: "桃音", expr: "proud", text: "哼哼。正式爱神的基本技能。" },
         { text: "她把两张票捏得很整齐，像在保管什么重要文件。检票的时候却把我的那张也递了出去。" },
@@ -55,9 +64,11 @@
         { name: "我", text: "机器只认票。" },
         { name: "桃音", expr: "pout", text: "人类的机器真没礼貌。" },
         { text: "车厢里人不多。她靠窗坐下，把台历放在膝盖上，却没有再翻开。" },
-        { name: "桃音", expr: "gentle", text: "老板，到了以后走累了就坐一会儿。不用非把集市从头逛到尾。" },
-        { name: "我", text: "这句你五月就说过。" },
-        { name: "桃音", expr: "smile", text: "重要的事情要复习。爱神也要备课的。" },
+        { name: "桃音", expr: "gentle", text: "老板，到了以后要是风太大，你就说。我可以把发夹借你……不对，发夹只有一个。" },
+        { name: "我", text: "你自己戴着就好。" },
+        { name: "桃音", expr: "smile", text: "那你负责把我被吹乱的呆毛按回去。搭档的工作。" },
+        { name: "我", text: "这工作以前可没有。" },
+        { name: "桃音", expr: "tease", text: "现在有了。加薪没有，布丁可以商量。" },
         { jump: "market" }
       ],
 
@@ -65,6 +76,8 @@
         { bg: "market", char: "momo", expr: "excited" },
         { text: "海边集市比想象中热闹。烤鱿鱼的味道、风铃声，还有被吹起来的彩旗，一起挤进午后。" },
         { name: "桃音", expr: "excited", text: "好多店！那个风车在转！那边还有卖贝壳的！" },
+        { text: "一个小孩举着纸风车跑过去，差点撞上台历。她把本子往怀里一收，又立刻若无其事地抬头。" },
+        { name: "桃音", expr: "pout", text: "休息日的小孩也很有精神。考察对象之一。" },
         { name: "我", text: "先决定从哪边开始？" },
         { name: "桃音", expr: "think", text: "实地考察要全面。可是全面之前，胃也要先安顿好。" },
         { name: "桃音", expr: "proud", text: "所以本爱神把决定权交给搭档。你选。" },
@@ -92,6 +105,9 @@
         { name: "桃音", expr: "gentle", text: "……好吃。比便利店的更软一点。" },
         { name: "我", text: "那还要不要再买一份晚上吃？" },
         { name: "桃音", expr: "proud", text: "要。爱神的考察需要对照组。" },
+        { name: "摊主", text: "晚上那份我给你们留着。雨要是来了，就放在棚子底下。" },
+        { name: "桃音", expr: "surprised", text: "会下雨吗？" },
+        { name: "摊主", text: "海边嘛。说不准。" },
         { jump: "rain" }
       ],
 
@@ -110,6 +126,7 @@
         { name: "桃音", expr: "gentle", text: "逛完再吃布丁，会觉得那一口更像奖励。" },
         { name: "我", text: "你倒是很会安排。" },
         { name: "桃音", expr: "smile", text: "那当然。休息日也是可以有节奏的。" },
+        { name: "桃音", expr: "think", text: "不过节奏里最好还是有布丁。没有的话，我会申请重来。" },
         { jump: "rain" }
       ],
 
@@ -124,7 +141,7 @@
         { name: "桃音", expr: "think", text: "要是拍出来像被风欺负了，可不许存档。" },
         { name: "我", text: "那就再拍。今天时间很多。" },
         { name: "桃音", expr: "gentle", text: "……嗯。时间很多。" },
-        { text: "快门响的时候，她没有看镜头，先看了我一眼。照片里两个人都有点歪，却都在笑。" },
+        { text: "快门响的时候，她没有看镜头，先看了我一眼。照片里两个人都有点歪，却都在笑。", sfx: "shutter" },
         { name: "桃音", expr: "smile", text: "这次不用练习。你看，我说对了吧。" },
         { name: "我", text: "回去再看。先去买布丁，不然考察对象要抗议了。" },
         { name: "桃音", expr: "proud", text: "考察对象批准。" },
@@ -132,7 +149,7 @@
       ],
 
       rain: [
-        { bg: "rain", char: "momo", expr: "surprised", bgm: "rain" },
+        { bg: "rain", char: "momo", expr: "surprised", bgm: "rain", wet: true },
         { text: "走到防波堤附近时，云一下子压低。雨点先是试探，随后密得像有人把整片海倒过来。" },
         { name: "桃音", expr: "surprised", text: "糟糕，我明明查过天气的。" },
         { name: "我", text: "海边的天气变得快。先找地方躲。" },
@@ -143,7 +160,7 @@
         {
           choice: [
             { text: "那就改去书店。", jump: "path_bookstore" },
-            { text: "在这儿等风停。", jump: "path_eaves" },
+            { text: "就在屋檐下等雨停。", jump: "path_eaves" },
             { text: "你想去哪就去哪。", jump: "path_listen" }
           ]
         }
@@ -151,40 +168,44 @@
 
       path_bookstore: [
         { flag: { second: "bookstore" } },
-        { bg: "bookstore", char: "momo", expr: "smile", bgm: "rain" },
+        { bg: "bookstore", char: "momo", expr: "smile", bgm: "rain", wet: true },
         { name: "我", text: "改去书店。至少能把台历摊开。" },
         { name: "桃音", expr: "smile", text: "好。雨天的书店听起来就很适合写考察笔记。" },
-        { text: "旧书店里有纸和木头的气味。她把湿掉的发尾拢到耳后，在旅行随笔那一架前停住。" },
-        { name: "桃音", expr: "gentle", text: "原来人类会把去过的地方写成这样。不是攻略，只是记得那天的风。" },
+        { text: "旧书店里有纸和木头的气味。门口的风铃被雨打得轻轻响。柜台后的店主抬了抬头。" },
+        { name: "店主", text: "雨天进来躲雨的人不少。那边有椅子，书可以慢慢看。" },
+        { name: "桃音", expr: "gentle", text: "谢谢。我们不会把书弄湿的。" },
+        { text: "她把湿掉的发尾拢到耳后，在旅行随笔那一架前停住。" },
+        { name: "桃音", expr: "look", text: "原来人类会把去过的地方写成这样。不是攻略，只是记得那天的风。" },
         { name: "我", text: "你也可以写。台历背面还有空。" },
         { name: "桃音", expr: "shy", text: "我的字不好看。" },
         { name: "我", text: "太阳都画歪了，现在才害羞？" },
         { name: "桃音", expr: "pout", text: "那是风格！" },
-        { text: "她还是借了店里的铅笔，在台历角落写下一行很小的字：下雨。书店。布丁还没吃完。" },
+        { text: "她还是借了店里的铅笔，在台历角落写下一行很小的字：下雨。书店。布丁还没吃完。", sfx: "page" },
+        { name: "店主", text: "写进去就好。雨停了再走也行，椅子不收钱。" },
         { name: "桃音", expr: "smile", text: "这样就不是被雨毁掉的一天了。是多出来的一页。" },
-        { jump: "dusk" }
+        { jump: "after_rain" }
       ],
 
       path_eaves: [
         { flag: { second: "eaves" } },
-        { bg: "eaves", char: "momo", expr: "gentle", bgm: "rain" },
-        { name: "我", text: "在这儿等一会儿。雨看起来不会太久。" },
+        { bg: "eaves", char: "momo", expr: "gentle", bgm: "rain", wet: true },
+        { name: "我", text: "就在这儿等一会儿。雨看起来不会太久。" },
         { name: "桃音", expr: "think", text: "你怎么知道？" },
         { name: "我", text: "不知道。猜的。" },
         { name: "桃音", expr: "tease", text: "老板的天气预报，可信度一般。" },
         { text: "屋檐不宽。我们并肩站着，雨丝斜进来，她把外套袖口借我挡了一下台历，自己的肩膀却湿了。" },
         { name: "我", text: "你先顾自己。" },
         { name: "桃音", expr: "pout", text: "台历今天请假，不能淋雨。" },
-        { name: "桃音", expr: "gentle", text: "……原来计划被打乱，也可以就这样站着。以前我会着急，觉得浪费了神力，浪费了时间。" },
+        { name: "桃音", expr: "gentle", text: "……原来计划被打乱，也可以就这样站着。以前我会着急，觉得浪费了时间。" },
         { name: "我", text: "现在呢？" },
         { name: "桃音", expr: "shy", text: "现在没有倒数了。浪费一会儿，好像也没关系。" },
         { text: "雨声把集市的叫卖隔远。她忽然笑了一下，说自己听见远处有人在卖烤玉米，像夏天终于赶到。" },
-        { jump: "dusk" }
+        { jump: "after_rain" }
       ],
 
       path_listen: [
         { flag: { second: "listen" } },
-        { bg: "eaves", char: "momo", expr: "surprised", bgm: "rain" },
+        { bg: "eaves", char: "momo", expr: "surprised", bgm: "rain", wet: true },
         { name: "我", text: "你想去哪就去哪。今天是你圈的日子。" },
         { name: "桃音", expr: "surprised", text: "交给我？" },
         { name: "我", text: "你不是爱神吗。这种小事总该会。" },
@@ -195,25 +216,82 @@
         { name: "桃音", expr: "smile", text: "写：搭档没有催。这一点很好。" },
         { text: "她把湿掉的刘海拨开，眼睛亮亮的。雨还在下，她却像已经把今天重新安排妥当。" },
         { name: "桃音", expr: "shy", text: "谢谢你问我。以前很多事情，都是期限替我决定的。" },
+        { jump: "after_rain" }
+      ],
+
+      after_rain: [
+        { bg: "dusk", char: "momo", expr: "smile", bgm: "dusk", wet: true },
+        { text: "雨停的时候，云缝里漏出一点晚光。集市的灯还没全亮，石板路上留着浅浅的水洼。" },
+        { name: "桃音", expr: "surprised", text: "真的停了。老板的猜测，这次及格。" },
+        { name: "我", text: "雨停以后，先做什么？" },
+        { name: "桃音", expr: "think", text: "头发还在滴水。布丁也还没吃到晚上那一份。防波堤那边好像能坐。" },
+        { name: "桃音", expr: "proud", text: "这次还是你选。我负责验收。" },
+        {
+          choice: [
+            { text: "先去把晚上的布丁买了。", jump: "after_buy" },
+            { text: "先在防波堤坐一会儿。", jump: "after_sit" },
+            { text: "先把湿头发擦一擦。", jump: "after_dry" }
+          ]
+        }
+      ],
+
+      after_buy: [
+        { flag: { third: "buy" } },
+        { bg: "market", char: "momo", expr: "excited", wet: true },
+        { when: { first: "pudding" }, name: "摊主", text: "留着的那份还在。焦糖没化，放心。" },
+        { unless: { first: "pudding" }, name: "摊主", text: "雨停了？正好，最大份还剩一个。要加焦糖吗？" },
+        { name: "桃音", expr: "excited", text: "要！最大的，加焦糖！" },
+        { name: "我", text: "两个人分。" },
+        { name: "桃音", expr: "pout", text: "我知道。好吃的东西要一起吃。这条规矩不用你提醒。" },
+        { text: "她把布丁盒抱稳，像抱着一份刚刚失而复得的考察成果。" },
+        { jump: "dusk" }
+      ],
+
+      after_sit: [
+        { flag: { third: "sit" } },
+        { bg: "dusk", char: "momo", expr: "look", wet: true },
+        { name: "我", text: "先坐一会儿。走了一下午，正好歇脚。" },
+        { name: "桃音", expr: "gentle", text: "嗯。五月说好的，走累了就坐。" },
+        { text: "防波堤的石头还带着一点潮气。她坐下以后没有立刻说话，只把湿掉的发尾拨到一边，看海慢慢亮起来。" },
+        { name: "桃音", expr: "look", text: "原来什么都不做，也可以把休息日过完一段。" },
+        { name: "我", text: "布丁等会儿再买。" },
+        { name: "桃音", expr: "smile", text: "好。让它再等我一会儿。反正今天时间很多。" },
+        { jump: "dusk" }
+      ],
+
+      after_dry: [
+        { flag: { third: "dry" } },
+        { bg: "dusk", char: "momo", expr: "shy", wet: true },
+        { name: "我", text: "先把头发擦一擦。再滴下去，台历也要遭殃。" },
+        { name: "桃音", expr: "flustered", text: "我自己来！" },
+        { text: "她接过手帕，擦得很认真，呆毛却越擦越不服帖。最后还是把脑袋偏过来一点。" },
+        { name: "桃音", expr: "pout", text: "……呆毛你按一下。搭档的工作，早上说过的。" },
+        { name: "我", text: "按好了。" },
+        { name: "桃音", expr: "shy", text: "嗯。谢谢。这件事不许写进考察报告。" },
+        { wet: false },
         { jump: "dusk" }
       ],
 
       dusk: [
         { bg: "dusk", char: "momo", expr: "gentle", bgm: "dusk" },
-        { text: "雨停的时候，云缝里漏出黄昏。集市的灯一盏盏亮起来，海面像被谁涂了一层薄薄的金。" },
+        { text: "天色转成黄昏。集市的灯一盏盏亮起来，海面像被谁涂了一层薄薄的金。" },
         { name: "桃音", expr: "smile", text: "还好赶上了。我还以为今天要狼狈收场。" },
         { name: "我", text: "狼狈也可以写进报告。" },
         { name: "桃音", expr: "tease", text: "那你负责当反面教材。" },
-        { text: "我们在防波堤边坐下。她终于买到晚上那份焦糖布丁，把勺子递给我，自己先捧着另一份。" },
+        { when: { third: "buy" }, text: "我们在防波堤边坐下。晚上那份焦糖布丁已经在她手里，她把勺子递给我，自己先捧着盒子。" },
+        { when: { third: "sit" }, text: "我们又在防波堤边坐下。她这才去把晚上那份焦糖布丁买来，把勺子递给我，自己先捧着盒子。" },
+        { when: { third: "dry" }, text: "头发不再滴水。我们在防波堤边坐下，她买来晚上那份焦糖布丁，把勺子递给我。" },
+        { unless: { third: "buy" }, when: { first: "pudding" }, name: "桃音", expr: "proud", text: "对照组来了。下午那份是考察，这份是验收。" },
         { name: "桃音", expr: "proud", text: "好吃的东西要一起吃。这条规矩，从第一次人形那天就有了。" },
         { name: "我", text: "记得。" },
-        { name: "桃音", expr: "gentle", text: "老板，今天过得……" },
+        { name: "桃音", expr: "look", text: "老板，今天过得……" },
         { text: "她把后半句咽回去，改成看海。台历被她放在膝盖上，空白的格子对着晚风。" },
         {
           choice: [
             { text: "今天过得怎么样？", jump: "ending_photo" },
             { text: "下次还想去哪里？", jump: "ending_caramel" },
-            { text: "台历上，还空着好多格。", jump: "ending_empty" }
+            { text: "台历上，还空着好多格。", jump: "ending_empty" },
+            { text: "今天就到这里。空白也可以带回去。", jump: "ending_stay", requireEndings: 3 }
           ]
         }
       ],
@@ -231,12 +309,12 @@
         { name: "桃音", expr: "smile", text: "所以，先不要急着圈下一格。想去的时候再去。想休息的时候，就一起把空白留着。" },
         { name: "我", text: "好。" },
         { name: "桃音", expr: "proud", text: "回答得这么干脆，考察报告可以给你及格。" },
-        { bg: "train_evening", char: "momo", expr: "gentle" },
+        { bg: "train_evening", char: "momo", expr: "gentle", wet: false },
         { text: "回程的电车上，她靠着窗，没有睡着，只是偶尔低头看那本还空着许多页的台历。" },
         { name: "桃音", expr: "gentle", text: "明天也一起吃饭吧。不是工作。" },
         { name: "我", text: "好。" },
         { bg: "room_night", char: "momo", expr: "smile" },
-        { text: "夜里，台历回到桌上。星期日的太阳旁边多了一行小字：雨停了。格子还空着。这样就好。" },
+        { text: "夜里，台历回到桌上。星期日的太阳旁边多了一行小字：雨停了。格子还空着。这样就好。", sfx: "page" },
         { name: "桃音", expr: "shy", text: "老板，灯先别关。我想再看一会儿这些空白。" },
         { name: "我", text: "看吧。反正明天也不用早起营业。" },
         { name: "桃音", expr: "smile", text: "嗯。还有那么多日子，不必现在就安排好。" },
@@ -255,7 +333,7 @@
         { name: "我", text: "记下了。焦糖，最大份，两个人分。" },
         { name: "桃音", expr: "proud", text: "正确。爱神的约定，不许只写在空气里。" },
         { name: "桃音", expr: "shy", text: "还有……下次如果再下雨，也不要先道歉。今天这样，我已经很开心了。" },
-        { bg: "train_evening", char: "momo", expr: "smile" },
+        { bg: "train_evening", char: "momo", expr: "smile", wet: false },
         { text: "回程时她把空掉的布丁盒洗干净似的抱在膝上，说明天要把它放在窗边，当作风干的纪念品。" },
         { name: "桃音", expr: "tease", text: "老板，你刚才吃得比我还快。" },
         { name: "我", text: "你一直在说话，勺子当然比较慢。" },
@@ -275,15 +353,16 @@
         { name: "桃音", expr: "think", text: "嗯……下雨了，计划乱了，布丁还差点被风吹走。" },
         { name: "我", text: "听起来不像满分。" },
         { name: "桃音", expr: "proud", text: "可是你都在。所以是满分。" },
-        { text: "她忽然举起我的手机，屏幕上还留着午后那张被风吹歪的照片，或者一张刚刚才拍的黄昏。" },
+        { when: { first: "photo" }, text: "她忽然举起我的手机。屏幕上还留着午后那张被风吹歪的照片，两个人都有点歪，却都在笑。" },
+        { unless: { first: "photo" }, text: "她忽然举起手机，对着黄昏比了比。午后没有拍成，她说那就现在补一张。" },
         { name: "桃音", expr: "gentle", text: "再拍一张吧。这次也不用倒数。" },
         { name: "我", text: "那我没准备好怎么办？" },
         { name: "桃音", expr: "smile", text: "没事。你现在好像，不用练习也会笑了。" },
-        { text: "快门响过。她把照片放大，确认两个人的眼睛都还在，才满意地点头。" },
+        { text: "快门响过。她把照片放大，确认两个人的眼睛都还在，才满意地点头。", sfx: "shutter" },
         { name: "桃音", expr: "shy", text: "以前我只能请你拍，再请你发给我。现在我可以自己拿着手机，自己存。" },
         { name: "我", text: "存好了？" },
         { name: "桃音", expr: "proud", text: "存好了。还要洗一张，夹进台历。" },
-        { bg: "train_evening", char: "momo", expr: "gentle" },
+        { bg: "train_evening", char: "momo", expr: "gentle", wet: false },
         { text: "回程的车窗映出两个人的影子。她看着倒影，忽然小声说，原来一起回去也是一种约会的形状。" },
         { name: "我", text: "考察报告里会写约会吗？" },
         { name: "桃音", expr: "flustered", text: "写休息日！你听错了！" },
@@ -295,19 +374,52 @@
         { jump: "credits_photo" }
       ],
 
+      ending_stay: [
+        { ending: "ending_stay" },
+        { bg: "dusk", char: "momo", expr: "surprised", bgm: "ending" },
+        { name: "我", text: "今天就到这里。空白也可以带回去。" },
+        { name: "桃音", expr: "surprised", text: "不问下次，也不问感想？" },
+        { name: "我", text: "你要是想说，回去再说。今天已经过完了。" },
+        { name: "桃音", expr: "look", text: "……也是哦。" },
+        { text: "她把台历合上，没有再翻那些空格。海风把最后一点雨气吹散，防波堤上只剩下两个人坐着的声音。" },
+        { name: "桃音", expr: "gentle", text: "有一天想安静吃饭。有一天想多走一条街。还有一天，谁都累了，也可以哪儿都不去。" },
+        { name: "我", text: "今天算哪一种？" },
+        { name: "桃音", expr: "smile", text: "今天算去过海边，也算把空白带回来了。两种可以同时成立。" },
+        { name: "桃音", expr: "shy", text: "谢谢你没有把今天填满。我还不太会过这种日子，可是我想学。" },
+        { bg: "train_evening", char: "momo", expr: "gentle", wet: false },
+        { text: "回程的电车上，她靠着窗，眼睛还看着外面。台历放在膝上，没有新的字，也没有新的圈。" },
+        { name: "桃音", expr: "gentle", text: "老板。下次如果哪儿都不去，也可以叫我。" },
+        { name: "我", text: "好。" },
+        { bg: "room_night", char: "momo", expr: "smile" },
+        { text: "夜里，台历仍旧只圈着那一个星期日。灯亮着。两只杯子并排放着。空白还在，却不像需要被填上的作业。" },
+        { name: "桃音", expr: "shy", text: "今天什么都没多写。可是这一页，我觉得是满的。" },
+        { name: "我", text: "那就先这样。" },
+        { name: "桃音", expr: "smile", text: "嗯。还有那么多日子。不必现在就安排好。" },
+        { jump: "credits_stay" }
+      ],
+
       credits_empty: [
+        { cg: "empty", char: "" },
         { text: "结局　空着的格子" },
         { text: "还有那么多日子，不必现在就安排好。" },
         { finish: true }
       ],
       credits_caramel: [
+        { cg: "caramel", char: "" },
         { text: "结局　焦糖还在" },
         { text: "好吃的东西，还要一起吃。" },
         { finish: true }
       ],
       credits_photo: [
+        { cg: "photo", char: "" },
         { text: "结局　不用倒数" },
         { text: "下次拍照，不用倒数啦。" },
+        { finish: true }
+      ],
+      credits_stay: [
+        { cg: "stay", char: "" },
+        { text: "结局　哪儿都不去" },
+        { text: "空白还在。这一页却是满的。" },
         { finish: true }
       ]
     }

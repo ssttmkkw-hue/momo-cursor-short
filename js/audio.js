@@ -5,9 +5,11 @@
   var master = null;
   var musicGain = null;
   var sfxGain = null;
+  var rainGain = null;
   var muted = false;
   var current = "";
   var timer = null;
+  var rainTimer = null;
   var step = 0;
 
   var THEMES = {
@@ -26,11 +28,14 @@
     master = ctx.createGain();
     musicGain = ctx.createGain();
     sfxGain = ctx.createGain();
+    rainGain = ctx.createGain();
     musicGain.gain.value = 0.07;
     sfxGain.gain.value = 0.12;
+    rainGain.gain.value = 0.0;
     master.gain.value = muted ? 0 : 1;
     musicGain.connect(master);
     sfxGain.connect(master);
+    rainGain.connect(master);
     master.connect(ctx.destination);
   }
 
@@ -54,6 +59,26 @@
     osc.stop(time + dur + 0.02);
   }
 
+  function noiseBurst(time, dur, vol, dest) {
+    if (!ctx) return;
+    var buffer = ctx.createBuffer(1, Math.floor(ctx.sampleRate * dur), ctx.sampleRate);
+    var data = buffer.getChannelData(0);
+    for (var i = 0; i < data.length; i += 1) data[i] = Math.random() * 2 - 1;
+    var src = ctx.createBufferSource();
+    var filter = ctx.createBiquadFilter();
+    var g = ctx.createGain();
+    src.buffer = buffer;
+    filter.type = "highpass";
+    filter.frequency.value = 1200;
+    g.gain.setValueAtTime(vol, time);
+    g.gain.exponentialRampToValueAtTime(0.0001, time + dur);
+    src.connect(filter);
+    filter.connect(g);
+    g.connect(dest || rainGain);
+    src.start(time);
+    src.stop(time + dur + 0.02);
+  }
+
   function tick() {
     if (!ctx || !current || muted) return;
     var theme = THEMES[current] || THEMES.daily;
@@ -65,16 +90,38 @@
     step += 1;
   }
 
+  function rainTick() {
+    if (!ctx || muted || current !== "rain") return;
+    noiseBurst(ctx.currentTime, 0.18, 0.045);
+  }
+
+  function setRain(on) {
+    if (!ctx) return;
+    rainGain.gain.setTargetAtTime(on ? 1 : 0, ctx.currentTime, 0.08);
+    if (rainTimer) {
+      clearInterval(rainTimer);
+      rainTimer = null;
+    }
+    if (on) {
+      rainTick();
+      rainTimer = setInterval(rainTick, 180);
+    }
+  }
+
   function playMusic(name) {
     resume();
     if (!ctx) return;
-    if (current === name && timer) return;
+    if (current === name && timer) {
+      setRain(name === "rain");
+      return;
+    }
     current = name || "daily";
     step = 0;
     if (timer) clearInterval(timer);
     tick();
     var theme = THEMES[current] || THEMES.daily;
     timer = setInterval(tick, theme.tempo);
+    setRain(current === "rain");
   }
 
   function stopMusic() {
@@ -83,6 +130,7 @@
       clearInterval(timer);
       timer = null;
     }
+    setRain(false);
   }
 
   function click() {
@@ -98,10 +146,33 @@
     tone(990, ctx.currentTime + 0.08, 0.12, "triangle", sfxGain, 0.3);
   }
 
+  function shutter() {
+    resume();
+    if (!ctx || muted) return;
+    tone(1400, ctx.currentTime, 0.04, "square", sfxGain, 0.18);
+    tone(420, ctx.currentTime + 0.05, 0.08, "triangle", sfxGain, 0.22);
+  }
+
+  function page() {
+    resume();
+    if (!ctx || muted) return;
+    noiseBurst(ctx.currentTime, 0.08, 0.08, sfxGain);
+    tone(520, ctx.currentTime, 0.06, "triangle", sfxGain, 0.12);
+  }
+
+  function playSfx(name) {
+    if (name === "shutter") shutter();
+    else if (name === "page") page();
+    else if (name === "confirm") confirm();
+    else click();
+  }
+
   function setMuted(value) {
     muted = !!value;
     if (master) master.gain.value = muted ? 0 : 1;
     if (!muted) resume();
+    if (muted) setRain(false);
+    else if (current === "rain") setRain(true);
   }
 
   function isMuted() {
@@ -114,6 +185,9 @@
     stopMusic: stopMusic,
     click: click,
     confirm: confirm,
+    shutter: shutter,
+    page: page,
+    playSfx: playSfx,
     setMuted: setMuted,
     isMuted: isMuted
   };

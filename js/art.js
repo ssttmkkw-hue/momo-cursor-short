@@ -185,32 +185,56 @@
       return svg(
         "0 0 1600 900",
         "<rect width='1600' height='900' fill='#efe0c8'/>" +
-          "<rect x='0' y='0' width='1600' height='120' fill='#e2c8a4'/>" +
-          "<rect x='80' y='160' width='420' height='620' fill='#c9966a'/>" +
-          "<rect x='540' y='160' width='420' height='620' fill='#c08a60'/>" +
-          "<rect x='1000' y='160' width='420' height='620' fill='#c9966a'/>" +
+          "<rect x='0' y='0' width='1600' height='88' fill='#d7b48c'/>" +
+          "<rect x='0' y='88' width='1600' height='18' fill='#c49a74'/>" +
+          "<circle cx='800' cy='52' r='16' fill='#ffe7a8'/>" +
+          "<circle cx='800' cy='52' r='34' fill='#ffe7a8' opacity='.22'/>" +
+          "<rect x='70' y='140' width='400' height='560' fill='#c9966a'/>" +
+          "<rect x='500' y='140' width='400' height='560' fill='#c08a60'/>" +
+          "<rect x='70' y='140' width='400' height='18' fill='#a8744e'/>" +
+          "<rect x='500' y='140' width='400' height='18' fill='#a8744e'/>" +
           "<g fill='#f6ead6'>" +
-          "<rect x='110' y='190' width='50' height='160'/><rect x='170' y='210' width='44' height='140'/>" +
-          "<rect x='230' y='180' width='56' height='170'/><rect x='300' y='200' width='40' height='150'/>" +
-          "<rect x='360' y='190' width='52' height='160'/><rect x='430' y='205' width='40' height='145'/>" +
-          "<rect x='570' y='200' width='48' height='150'/><rect x='630' y='185' width='54' height='165'/>" +
-          "<rect x='700' y='210' width='42' height='140'/><rect x='760' y='190' width='50' height='160'/>" +
-          "<rect x='830' y='200' width='46' height='150'/><rect x='890' y='188' width='40' height='162'/>" +
-          "<rect x='1030' y='190' width='52' height='160'/><rect x='1100' y='205' width='44' height='145'/>" +
-          "<rect x='1160' y='180' width='58' height='170'/><rect x='1235' y='200' width='40' height='150'/>" +
-          "<rect x='1290' y='190' width='50' height='160'/><rect x='1355' y='208' width='38' height='142'/>" +
+          "<rect x='96' y='176' width='46' height='150'/><rect x='152' y='196' width='40' height='130'/>" +
+          "<rect x='204' y='168' width='52' height='158'/><rect x='268' y='188' width='38' height='138'/>" +
+          "<rect x='318' y='176' width='48' height='150'/><rect x='378' y='192' width='42' height='134'/>" +
+          "<rect x='526' y='186' width='44' height='140'/><rect x='582' y='170' width='50' height='156'/>" +
+          "<rect x='644' y='198' width='38' height='128'/><rect x='694' y='176' width='48' height='150'/>" +
+          "<rect x='754' y='188' width='42' height='138'/><rect x='808' y='172' width='40' height='154'/>" +
           "</g>" +
           "<g fill='#e8c9a0'>" +
-          "<rect x='110' y='380' width='50' height='150'/><rect x='180' y='400' width='44' height='130'/>" +
-          "<rect x='250' y='370' width='56' height='160'/><rect x='330' y='390' width='42' height='140'/>" +
-          "<rect x='570' y='390' width='48' height='140'/><rect x='640' y='375' width='54' height='155'/>" +
-          "<rect x='1030' y='380' width='52' height='150'/><rect x='1110' y='395' width='44' height='135'/>" +
+          "<rect x='96' y='360' width='46' height='140'/><rect x='156' y='378' width='40' height='122'/>" +
+          "<rect x='214' y='350' width='52' height='150'/><rect x='282' y='370' width='40' height='130'/>" +
+          "<rect x='526' y='368' width='44' height='132'/><rect x='584' y='352' width='50' height='148'/>" +
+          "<rect x='650' y='376' width='38' height='124'/><rect x='704' y='358' width='46' height='142'/>" +
           "</g>" +
-          "<rect x='0' y='780' width='1600' height='120' fill='#d7b48c'/>" +
-          "<rect x='1180' y='80' width='260' height='160' fill='#9ec4dc' opacity='.7'/>" +
-          rainLines(0.28) +
-          "<rect x='700' y='700' width='180' height='70' rx='8' fill='#b98462'/>" +
-          "<rect x='720' y='680' width='50' height='24' rx='4' fill='#fff4e0'/>"
+          "<g fill='#f3d7b0'>" +
+          "<rect x='96' y='530' width='50' height='120'/><rect x='160' y='546' width='42' height='104'/>" +
+          "<rect x='220' y='522' width='54' height='128'/><rect x='292' y='540' width='40' height='110'/>" +
+          "<rect x='526' y='536' width='46' height='114'/><rect x='588' y='520' width='52' height='130'/>" +
+          "<rect x='656' y='544' width='40' height='106'/>" +
+          "</g>" +
+          "<rect x='214' y='148' width='112' height='22' rx='4' fill='#fff6ea'/>" +
+          "<text x='270' y='164' text-anchor='middle' font-size='13' fill='#8a5a4a' font-family='sans-serif'>旅行随笔</text>" +
+          "<rect x='980' y='130' width='280' height='250' rx='8' fill='#8eb4cc' stroke='#f4e2c8' stroke-width='14'/>" +
+          "<path d='M1000 150 l40 210' stroke='#d7e6f2' stroke-width='4' opacity='.55'/>" +
+          "<path d='M1080 146 l36 214' stroke='#d7e6f2' stroke-width='3' opacity='.45'/>" +
+          "<path d='M1168 152 l42 206' stroke='#d7e6f2' stroke-width='4' opacity='.5'/>" +
+          "<rect x='1300' y='150' width='220' height='210' rx='8' fill='#c9a07a'/>" +
+          "<rect x='1324' y='176' width='172' height='18' fill='#fff6ea'/>" +
+          "<rect x='1324' y='214' width='120' height='12' fill='#efe0c8'/>" +
+          "<rect x='1324' y='242' width='148' height='12' fill='#efe0c8'/>" +
+          "<circle cx='1410' cy='318' r='16' fill='#f4a0ae'/>" +
+          "<rect x='1040' y='430' width='420' height='28' fill='#b98462'/>" +
+          "<rect x='1080' y='458' width='18' height='150' fill='#a8744e'/>" +
+          "<rect x='1400' y='458' width='18' height='150' fill='#a8744e'/>" +
+          "<rect x='1120' y='500' width='90' height='18' rx='4' fill='#fff4e0'/>" +
+          "<rect x='1240' y='492' width='70' height='26' rx='4' fill='#f4e2b0'/>" +
+          "<rect x='0' y='760' width='1600' height='140' fill='#d7b48c'/>" +
+          "<ellipse cx='420' cy='790' rx='90' ry='14' fill='#c9a888' opacity='.55'/>" +
+          "<rect x='620' y='690' width='200' height='64' rx='10' fill='#b98462'/>" +
+          "<rect x='648' y='668' width='54' height='26' rx='4' fill='#fff4e0'/>" +
+          "<rect x='720' y='672' width='18' height='22' rx='3' fill='#d9a074'/>" +
+          "<circle cx='760' cy='678' r='7' fill='#e07a8a'/>"
       );
     },
     eaves: function () {
@@ -251,9 +275,15 @@
           "<circle cx='260' cy='560' r='8' fill='#ffe7a8'/>" +
           "<circle cx='420' cy='548' r='8' fill='#ffe7a8'/>" +
           "<circle cx='980' cy='552' r='8' fill='#ffe7a8'/>" +
+          "<ellipse cx='360' cy='700' rx='70' ry='12' fill='#8fb0c0' opacity='.35'/>" +
+          "<ellipse cx='980' cy='730' rx='88' ry='13' fill='#8fb0c0' opacity='.3'/>" +
           "<rect x='180' y='640' width='220' height='18' rx='6' fill='#c9896a'/>" +
           "<circle cx='250' cy='628' r='16' fill='#f0c36a'/>" +
-          "<ellipse cx='250' cy='620' rx='12' ry='5' fill='#c9843a'/>"
+          "<ellipse cx='250' cy='620' rx='12' ry='5' fill='#c9843a'/>" +
+          "<rect x='1280' y='560' width='150' height='90' rx='8' fill='#fff6ea'/>" +
+          "<path d='M1280 560 l75 -46 l75 46z' fill='#f2d27a'/>" +
+          "<rect x='1324' y='586' width='62' height='18' rx='4' fill='#e8b45a'/>" +
+          "<text x='1355' y='600' text-anchor='middle' font-size='12' fill='#8a5a4a' font-family='sans-serif'>玉米</text>"
       );
     },
     train_evening: function () {
@@ -265,10 +295,54 @@
           "<rect x='840' y='140' width='620' height='360' rx='12' fill='#e89478'/>" +
           "<circle cx='1180' cy='250' r='46' fill='#ffe1a0'/>" +
           "<ellipse cx='1180' cy='430' rx='80' ry='18' fill='#c45b6a' opacity='.18'/>" +
+          "<g opacity='.38'>" +
+          "<ellipse cx='430' cy='300' rx='34' ry='42' fill='#ffe4d6'/>" +
+          "<ellipse cx='530' cy='304' rx='32' ry='40' fill='#f6d2c4'/>" +
+          "<path d='M396 276 C 404 236, 456 232, 464 276' fill='#f0b4c8'/>" +
+          "<path d='M500 280 C 508 246, 552 244, 560 280' fill='#4a3d38'/>" +
+          "<path d='M400 338 h60 l10 70 h-80 z' fill='#fff6ee'/>" +
+          "<path d='M504 342 h56 l10 66 h-76 z' fill='#d9c4b0'/>" +
+          "<ellipse cx='1088' cy='308' rx='30' ry='38' fill='#ffe4d6'/>" +
+          "<ellipse cx='1176' cy='312' rx='28' ry='36' fill='#f6d2c4'/>" +
+          "<path d='M1058 286 C 1066 250, 1110 248, 1118 286' fill='#f0b4c8'/>" +
+          "<path d='M1150 290 C 1158 258, 1196 256, 1204 290' fill='#4a3d38'/>" +
+          "</g>" +
           "<rect x='140' y='560' width='1320' height='180' rx='16' fill='#d9b48a'/>" +
           "<rect x='200' y='600' width='280' height='100' rx='12' fill='#c9896a'/>" +
           "<rect x='1120' y='600' width='280' height='100' rx='12' fill='#c9896a'/>" +
-          "<rect x='700' y='40' width='200' height='28' rx='8' fill='#8aa0b4'/>"
+          "<rect x='700' y='40' width='200' height='28' rx='8' fill='#8aa0b4'/>" +
+          "<rect x='760' y='612' width='80' height='54' rx='6' fill='#fff8ee' stroke='#e0b48a'/>" +
+          "<circle cx='800' cy='636' r='10' fill='none' stroke='#e07a8a' stroke-width='3'/>"
+      );
+    },
+    platform_evening: function () {
+      var g = sky("#f2a07a", "#e8b090", "#7a96b0");
+      return svg(
+        "0 0 1600 900",
+        "<defs>" +
+          g.def +
+          "</defs><rect width='1600' height='900' fill='url(#" +
+          g.id +
+          ")'/>" +
+          "<circle cx='1240' cy='210' r='62' fill='#ffe1a0'/>" +
+          "<circle cx='1240' cy='210' r='96' fill='#ffe1a0' opacity='.18'/>" +
+          "<ellipse cx='800' cy='470' rx='940' ry='80' fill='#6f97b0'/>" +
+          "<ellipse cx='1240' cy='500' rx='60' ry='12' fill='#ffe1a0' opacity='.3'/>" +
+          "<rect x='0' y='540' width='1600' height='360' fill='#cfc3b4'/>" +
+          "<rect x='0' y='520' width='1600' height='28' fill='#efe4d4'/>" +
+          "<rect x='80' y='200' width='1440' height='24' fill='#8aa0b4'/>" +
+          "<rect x='140' y='224' width='16' height='300' fill='#8aa0b4'/>" +
+          "<rect x='1444' y='224' width='16' height='300' fill='#8aa0b4'/>" +
+          "<rect x='240' y='280' width='500' height='160' rx='12' fill='#f7efe4' stroke='#8aa0b4' stroke-width='8'/>" +
+          "<rect x='860' y='280' width='500' height='160' rx='12' fill='#f7efe4' stroke='#8aa0b4' stroke-width='8'/>" +
+          "<rect x='270' y='308' width='70' height='44' fill='#f2c2a0'/>" +
+          "<rect x='890' y='308' width='70' height='44' fill='#f2c2a0'/>" +
+          "<rect x='680' y='168' width='240' height='64' rx='8' fill='#fff8ee' stroke='#d9a074' stroke-width='5'/>" +
+          "<text x='800' y='210' text-anchor='middle' font-size='26' fill='#8a5a4a' font-family='sans-serif'>回程</text>" +
+          "<rect x='80' y='500' width='70' height='80' rx='6' fill='#f4a0ae'/>" +
+          "<circle cx='260' cy='500' r='7' fill='#ffe7a8'/>" +
+          "<circle cx='420' cy='492' r='7' fill='#ffe7a8'/>" +
+          "<circle cx='1180' cy='496' r='7' fill='#ffe7a8'/>"
       );
     },
     room_night: function () {
@@ -286,7 +360,11 @@
           "<circle cx='800' cy='470' r='70' fill='#ffe7a8' opacity='.16'/>" +
           "<rect x='1240' y='500' width='90' height='60' rx='6' fill='#f4e6d0'/>" +
           "<circle cx='1284' cy='528' r='10' fill='none' stroke='#e07a8a' stroke-width='4'/>" +
-          "<rect x='300' y='250' width='70' height='90' rx='6' fill='#f4e6d0' stroke='#d9c4a4'/>"
+          "<rect x='300' y='250' width='70' height='90' rx='6' fill='#f4e6d0' stroke='#d9c4a4'/>" +
+          "<ellipse cx='430' cy='560' rx='28' ry='10' fill='#d9c4b0'/>" +
+          "<ellipse cx='500' cy='560' rx='28' ry='10' fill='#d9c4b0'/>" +
+          "<rect x='414' y='528' width='32' height='28' rx='8' fill='#f4e6d0'/>" +
+          "<rect x='484' y='528' width='32' height='28' rx='8' fill='#f4e6d0'/>"
       );
     }
   };
@@ -301,22 +379,36 @@
           "</defs><rect width='1600' height='900' fill='url(#" +
           g.id +
           ")'/>" +
-          "<circle cx='1280' cy='160' r='34' fill='#f4e2b0'/>" +
-          "<rect x='420' y='220' width='760' height='480' rx='18' fill='#fff6ea' stroke='#e2b48a' stroke-width='10'/>" +
-          "<rect x='470' y='280' width='90' height='90' rx='10' fill='#ffeede'/>" +
-          "<rect x='580' y='280' width='90' height='90' rx='10' fill='#ffeede'/>" +
-          "<rect x='690' y='280' width='90' height='90' rx='10' fill='#ffeede'/>" +
-          "<rect x='800' y='280' width='90' height='90' rx='10' fill='#fff4c8' stroke='#e07a8a' stroke-width='6'/>" +
-          "<circle cx='845' cy='325' r='16' fill='none' stroke='#e07a8a' stroke-width='5'/>" +
-          "<rect x='910' y='280' width='90' height='90' rx='10' fill='#ffeede'/>" +
-          "<rect x='1020' y='280' width='90' height='90' rx='10' fill='#ffeede'/>" +
-          "<rect x='470' y='400' width='90' height='90' rx='10' fill='#ffeede'/>" +
-          "<rect x='580' y='400' width='90' height='90' rx='10' fill='#ffeede'/>" +
-          "<rect x='690' y='400' width='90' height='90' rx='10' fill='#ffeede'/>" +
-          "<rect x='800' y='400' width='90' height='90' rx='10' fill='#ffeede'/>" +
-          "<rect x='910' y='400' width='90' height='90' rx='10' fill='#ffeede'/>" +
-          "<rect x='1020' y='400' width='90' height='90' rx='10' fill='#ffeede'/>" +
-          "<circle cx='800' cy='760' r='46' fill='#ffe7a8' opacity='.8'/>"
+          "<circle cx='1280' cy='150' r='34' fill='#f4e2b0'/>" +
+          "<circle cx='1188' cy='188' r='3' fill='#f4e2b0'/>" +
+          "<rect x='0' y='700' width='1600' height='200' fill='#4a3d38'/>" +
+          "<rect x='360' y='160' width='880' height='520' rx='18' fill='#fff6ea' stroke='#e2b48a' stroke-width='10'/>" +
+          "<rect x='420' y='220' width='90' height='90' rx='10' fill='#ffeede'/>" +
+          "<rect x='530' y='220' width='90' height='90' rx='10' fill='#ffeede'/>" +
+          "<rect x='640' y='220' width='90' height='90' rx='10' fill='#ffeede'/>" +
+          "<rect x='750' y='220' width='90' height='90' rx='10' fill='#fff4c8' stroke='#e07a8a' stroke-width='6'/>" +
+          "<circle cx='795' cy='262' r='16' fill='none' stroke='#e07a8a' stroke-width='5'/>" +
+          "<path d='M786 278 l8 12 16 -18' fill='none' stroke='#e07a8a' stroke-width='4'/>" +
+          "<rect x='860' y='220' width='90' height='90' rx='10' fill='#ffeede'/>" +
+          "<rect x='970' y='220' width='90' height='90' rx='10' fill='#ffeede'/>" +
+          "<rect x='1080' y='220' width='90' height='90' rx='10' fill='#ffeede'/>" +
+          "<rect x='420' y='340' width='90' height='90' rx='10' fill='#ffeede'/>" +
+          "<rect x='530' y='340' width='90' height='90' rx='10' fill='#ffeede'/>" +
+          "<rect x='640' y='340' width='90' height='90' rx='10' fill='#ffeede'/>" +
+          "<rect x='750' y='340' width='90' height='90' rx='10' fill='#ffeede'/>" +
+          "<rect x='860' y='340' width='90' height='90' rx='10' fill='#ffeede'/>" +
+          "<rect x='970' y='340' width='90' height='90' rx='10' fill='#ffeede'/>" +
+          "<rect x='1080' y='340' width='90' height='90' rx='10' fill='#ffeede'/>" +
+          "<rect x='420' y='460' width='90' height='90' rx='10' fill='#ffeede'/>" +
+          "<rect x='530' y='460' width='90' height='90' rx='10' fill='#ffeede'/>" +
+          "<rect x='640' y='460' width='90' height='90' rx='10' fill='#ffeede'/>" +
+          "<text x='800' y='610' text-anchor='middle' font-size='28' fill='#8a5a4a' font-family='sans-serif'>格子还空着。这样就好。</text>" +
+          "<circle cx='800' cy='760' r='46' fill='#ffe7a8' opacity='.85'/>" +
+          "<circle cx='800' cy='760' r='78' fill='#ffe7a8' opacity='.16'/>" +
+          "<ellipse cx='560' cy='748' rx='34' ry='12' fill='#d9c4b0'/>" +
+          "<ellipse cx='1040' cy='748' rx='34' ry='12' fill='#d9c4b0'/>" +
+          "<rect x='542' y='712' width='36' height='30' rx='8' fill='#f4e6d0'/>" +
+          "<rect x='1022' y='712' width='36' height='30' rx='8' fill='#f4e6d0'/>"
       );
     },
     caramel: function () {
@@ -328,36 +420,50 @@
           "</defs><rect width='1600' height='900' fill='url(#" +
           g.id +
           ")'/>" +
-          "<ellipse cx='800' cy='620' rx='520' ry='80' fill='#d8b48a'/>" +
-          "<ellipse cx='620' cy='560' rx='120' ry='36' fill='#fff6ea'/>" +
-          "<ellipse cx='980' cy='560' rx='120' ry='36' fill='#fff6ea'/>" +
-          "<ellipse cx='620' cy='530' rx='78' ry='48' fill='#f0c36a'/>" +
-          "<ellipse cx='980' cy='530' rx='78' ry='48' fill='#f0c36a'/>" +
-          "<ellipse cx='620' cy='508' rx='70' ry='18' fill='#c9843a'/>" +
-          "<ellipse cx='980' cy='508' rx='70' ry='18' fill='#c9843a'/>" +
-          "<rect x='700' y='500' width='18' height='90' rx='6' fill='#d9a074'/>" +
-          "<rect x='880' y='500' width='18' height='90' rx='6' fill='#d9a074'/>" +
-          "<circle cx='1180' cy='220' r='60' fill='#ffe1a0'/>"
+          "<circle cx='1180' cy='200' r='64' fill='#ffe1a0'/>" +
+          "<ellipse cx='800' cy='500' rx='900' ry='80' fill='#6f97b0'/>" +
+          "<rect x='0' y='620' width='1600' height='280' fill='#d8b48a'/>" +
+          "<ellipse cx='800' cy='640' rx='520' ry='70' fill='#c9a07a'/>" +
+          "<ellipse cx='620' cy='560' rx='130' ry='38' fill='#fff6ea'/>" +
+          "<ellipse cx='980' cy='560' rx='130' ry='38' fill='#fff6ea'/>" +
+          "<ellipse cx='620' cy='528' rx='82' ry='50' fill='#f0c36a'/>" +
+          "<ellipse cx='980' cy='528' rx='82' ry='50' fill='#f0c36a'/>" +
+          "<ellipse cx='620' cy='504' rx='74' ry='18' fill='#c9843a'/>" +
+          "<ellipse cx='980' cy='504' rx='74' ry='18' fill='#c9843a'/>" +
+          "<ellipse cx='640' cy='498' rx='18' ry='8' fill='#e8b45a' opacity='.7'/>" +
+          "<rect x='700' y='500' width='18' height='96' rx='6' fill='#d9a074'/>" +
+          "<rect x='880' y='500' width='18' height='96' rx='6' fill='#d9a074'/>" +
+          "<rect x='742' y='690' width='116' height='70' rx='8' fill='#fff8ee' stroke='#e0b48a'/>" +
+          "<circle cx='800' cy='722' r='12' fill='none' stroke='#e07a8a' stroke-width='4'/>" +
+          "<path d='M788 722 h24' stroke='#e07a8a' stroke-width='3'/>"
       );
     },
     photo: function () {
       return svg(
         "0 0 1600 900",
         "<rect width='1600' height='900' fill='#3a3348'/>" +
-          "<rect x='470' y='120' width='660' height='660' rx='12' fill='#fff8ee' stroke='#e2b48a' stroke-width='10'/>" +
-          "<rect x='520' y='170' width='560' height='470' fill='#f2a888'/>" +
-          "<circle cx='980' cy='250' r='36' fill='#ffe1a0'/>" +
-          "<ellipse cx='800' cy='500' rx='260' ry='46' fill='#6f97b0'/>" +
-          "<rect x='520' y='530' width='560' height='110' fill='#d8b48a'/>" +
-          "<ellipse cx='710' cy='390' rx='42' ry='52' fill='#ffe4d6'/>" +
-          "<ellipse cx='890' cy='394' rx='40' ry='50' fill='#f6d2c4'/>" +
-          "<path d='M668 360 C 676 312, 744 306, 752 360' fill='#f0b4c8'/>" +
-          "<path d='M854 366 C 862 324, 918 320, 926 366' fill='#4a3d38'/>" +
-          "<path d='M668 430 h84 l16 120 h-116 z' fill='#fff6ee'/>" +
-          "<path d='M854 434 h76 l14 116 h-104 z' fill='#d9c4b0'/>" +
-          "<path d='M688 408 q22 14 44 0' fill='none' stroke='#c45b6a' stroke-width='5'/>" +
-          "<path d='M870 410 q20 14 40 0' fill='none' stroke='#c45b6a' stroke-width='5'/>" +
-          "<rect x='620' y='670' width='360' height='18' rx='6' fill='#e2b48a'/>"
+          "<rect x='250' y='620' width='220' height='140' rx='10' fill='#fff6ea' stroke='#e2b48a' stroke-width='8'/>" +
+          "<circle cx='360' cy='680' r='16' fill='none' stroke='#e07a8a' stroke-width='4'/>" +
+          "<rect x='470' y='90' width='660' height='700' rx='12' fill='#fff8ee' stroke='#e2b48a' stroke-width='10'/>" +
+          "<rect x='520' y='140' width='560' height='500' fill='#f2a888'/>" +
+          "<circle cx='980' cy='220' r='36' fill='#ffe1a0'/>" +
+          "<ellipse cx='800' cy='470' rx='260' ry='46' fill='#6f97b0'/>" +
+          "<rect x='520' y='500' width='560' height='140' fill='#d8b48a'/>" +
+          "<ellipse cx='710' cy='360' rx='42' ry='52' fill='#ffe4d6'/>" +
+          "<ellipse cx='890' cy='364' rx='40' ry='50' fill='#f6d2c4'/>" +
+          "<path d='M668 330 C 676 282, 744 276, 752 330' fill='#f0b4c8'/>" +
+          "<path d='M854 336 C 862 294, 918 290, 926 336' fill='#4a3d38'/>" +
+          "<circle cx='748' cy='292' r='7' fill='none' stroke='#c43d55' stroke-width='3'/>" +
+          "<path d='M668 400 h84 l16 130 h-116 z' fill='#fff6ee'/>" +
+          "<path d='M854 404 h76 l14 126 h-104 z' fill='#d9c4b0'/>" +
+          "<path d='M688 378 q22 14 44 0' fill='none' stroke='#c45b6a' stroke-width='5'/>" +
+          "<path d='M870 380 q20 14 40 0' fill='none' stroke='#c45b6a' stroke-width='5'/>" +
+          "<circle cx='692' cy='352' r='4' fill='#5a3a32'/>" +
+          "<circle cx='728' cy='352' r='4' fill='#5a3a32'/>" +
+          "<circle cx='874' cy='356' r='4' fill='#5a3a32'/>" +
+          "<circle cx='908' cy='356' r='4' fill='#5a3a32'/>" +
+          "<rect x='620' y='680' width='360' height='18' rx='6' fill='#e2b48a'/>" +
+          "<text x='800' y='740' text-anchor='middle' font-size='26' fill='#8a5a4a' font-family='sans-serif'>不用倒数</text>"
       );
     },
     stay: function () {
@@ -371,14 +477,20 @@
           ")'/>" +
           "<circle cx='300' cy='180' r='8' fill='#ffe7a8'/>" +
           "<circle cx='420' cy='140' r='5' fill='#ffe7a8'/>" +
+          "<circle cx='980' cy='160' r='4' fill='#ffe7a8'/>" +
           "<circle cx='1180' cy='200' r='40' fill='#ffe1a0' opacity='.7'/>" +
-          "<ellipse cx='800' cy='520' rx='900' ry='90' fill='#5d7f98'/>" +
+          "<ellipse cx='800' cy='500' rx='900' ry='90' fill='#5d7f98'/>" +
           "<rect x='0' y='600' width='1600' height='300' fill='#c9a07a'/>" +
-          "<rect x='520' y='560' width='560' height='28' rx='8' fill='#b98462'/>" +
-          "<ellipse cx='700' cy='540' rx='40' ry='52' fill='#ffe4d6'/>" +
-          "<ellipse cx='900' cy='540' rx='40' ry='52' fill='#f6d2c4'/>" +
-          "<path d='M660 512 C 668 460, 732 456, 740 512' fill='#f0b4c8'/>" +
-          "<path d='M868 516 C 876 470, 924 468, 932 516' fill='#4a3d38'/>"
+          "<rect x='500' y='548' width='600' height='28' rx='8' fill='#b98462'/>" +
+          "<ellipse cx='700' cy='528' rx='40' ry='52' fill='#ffe4d6'/>" +
+          "<ellipse cx='900' cy='528' rx='40' ry='52' fill='#f6d2c4'/>" +
+          "<path d='M660 500 C 668 448, 732 444, 740 500' fill='#f0b4c8'/>" +
+          "<path d='M868 504 C 876 458, 924 456, 932 504' fill='#4a3d38'/>" +
+          "<path d='M668 568 h64 l10 70 h-84 z' fill='#fff6ee'/>" +
+          "<path d='M872 572 h56 l10 66 h-76 z' fill='#d9c4b0'/>" +
+          "<rect x='742' y='600' width='116' height='78' rx='8' fill='#fff8ee' stroke='#e0b48a'/>" +
+          "<circle cx='800' cy='636' r='12' fill='none' stroke='#e07a8a' stroke-width='4'/>" +
+          "<ellipse cx='800' cy='820' rx='220' ry='18' fill='#b98462' opacity='.35'/>"
       );
     }
   };

@@ -62,7 +62,9 @@ function walk(label, seenLabels, endings) {
     }
     if (cmd.jump) {
       walk(cmd.jump, seenLabels, endings);
-      return;
+      if (!cmd.when && !cmd.unless) return;
+      i += 1;
+      continue;
     }
     if (cmd.finish) return;
     i += 1;

@@ -17,6 +17,7 @@
     bookstore: "海边旧书店　雨中",
     eaves: "屋檐下　雨中",
     dusk: "海边　黄昏",
+    platform_evening: "回程月台　黄昏",
     train_evening: "回程电车　黄昏",
     room_night: "房间　夜里"
   };
@@ -141,6 +142,13 @@
       els.bg.classList.remove("swap");
       void els.bg.offsetWidth;
       els.bg.classList.add("swap");
+      var fade = $("fade");
+      if (fade) {
+        fade.hidden = false;
+        fade.classList.remove("on");
+        void fade.offsetWidth;
+        fade.classList.add("on");
+      }
     }
     var place = PLACE_NAMES[id];
     if (place) {
@@ -169,7 +177,7 @@
     if (state.char === "momo") {
       els.sprite.innerHTML = ART.momo(state.expr, {
         wet: !!state.wet,
-        dusk: state.bg === "dusk" || state.bg === "train_evening"
+        dusk: state.bg === "dusk" || state.bg === "train_evening" || state.bg === "platform_evening"
       });
       els.sprite.hidden = false;
       els.sprite.classList.remove("pop");
@@ -187,11 +195,30 @@
     AUDIO.playMusic(name);
   }
 
+  function lineSnap() {
+    return {
+      label: state.label,
+      index: state.index,
+      flags: Object.assign({}, state.flags),
+      bg: state.bg,
+      char: state.char,
+      expr: state.expr,
+      name: state.name,
+      text: state.text,
+      bgm: state.bgm,
+      wet: !!state.wet,
+      cg: state.cg || "",
+      endingId: state.endingId || ""
+    };
+  }
+
   function pushHistory(entry) {
     if (!entry || (!entry.text && !entry.name)) return;
     state.history.push({
       name: entry.name || "",
-      text: entry.text || ""
+      text: entry.text || "",
+      place: PLACE_NAMES[state.bg] || "",
+      snap: entry.snap ? lineSnap() : null
     });
     if (state.history.length > 300) state.history.shift();
   }
@@ -311,7 +338,7 @@
         $("game-screen").classList.remove("choosing");
         $("game-screen").classList.remove("choosing-many");
         els.choices.hidden = true;
-        pushHistory({ name: "选择", text: opt.text });
+        pushHistory({ name: "选择", text: opt.text, snap: false });
         if (opt.jump) {
           state.label = opt.jump;
           state.index = 0;
@@ -387,7 +414,7 @@
         state.name = cmd.name || "";
         state.text = cmd.text;
         if (cmd.expr) applyChar(state.char || "momo", cmd.expr);
-        if (cmd.text) pushHistory({ name: state.name, text: cmd.text });
+        if (cmd.text) pushHistory({ name: state.name, text: cmd.text, snap: true });
         startTyping(cmd.text);
         return;
       }
@@ -523,25 +550,83 @@
     setOverlay("save-panel");
   }
 
+  function escapeHtml(text) {
+    return String(text || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+  }
+
   function renderLog() {
+    var lastPlace = "";
     var rows = (state && state.history ? state.history : [])
-      .map(function (item) {
-        return (
-          "<p><strong>" +
-          (item.name || "旁白") +
+      .map(function (item, i) {
+        var html = "";
+        if (item.place && item.place !== lastPlace) {
+          html += "<p class='log-place'>" + escapeHtml(item.place) + "</p>";
+          lastPlace = item.place;
+        }
+        var body =
+          "<strong>" +
+          escapeHtml(item.name || "旁白") +
           "</strong>" +
-          item.text +
-          "</p>"
-        );
+          escapeHtml(item.text);
+        if (item.snap) {
+          html +=
+            "<button type='button' class='log-line' data-log-jump='" +
+            i +
+            "'>" +
+            body +
+            "</button>";
+        } else {
+          html += "<p>" + body + "</p>";
+        }
+        return html;
       })
       .join("");
     $("log-panel").innerHTML =
-      "<h2>回想</h2><div class='log-list'>" +
+      "<h2>回想</h2><p class='menu-label'>点某一句，可以回到那里。</p><div class='log-list'>" +
       (rows || "<p>还没有记录。</p>") +
       "</div><button type='button' class='ghost-btn' data-close='1'>返回</button>";
     setOverlay("log-panel");
     var list = $("log-panel").querySelector(".log-list");
     if (list) list.scrollTop = list.scrollHeight;
+  }
+
+  function jumpToHistory(index) {
+    if (!state || !state.history[index] || !state.history[index].snap) return;
+    var item = state.history[index];
+    var snap = item.snap;
+    if (!STORY.labels[snap.label]) return;
+    state.history = state.history.slice(0, index + 1);
+    state.label = snap.label;
+    state.index = snap.index;
+    state.flags = snap.flags || {};
+    state.bg = snap.bg || "room_morning";
+    state.char = snap.char || "";
+    state.expr = snap.expr || "smile";
+    state.name = snap.name || "";
+    state.text = snap.text || item.text || "";
+    state.bgm = snap.bgm || "daily";
+    state.wet = !!snap.wet;
+    state.cg = snap.cg || "";
+    state.endingId = snap.endingId || "";
+    state.ended = false;
+    waitingChoice = false;
+    els.choices.hidden = true;
+    $("game-screen").classList.remove("choosing");
+    $("game-screen").classList.remove("choosing-many");
+    setOverlay("");
+    applyBackground(state.bg);
+    applyCg(state.cg);
+    applyChar(state.char, state.expr);
+    applyBgm(state.bgm);
+    stopTyping();
+    fullText = state.text;
+    charIndex = fullText.length;
+    typing = false;
+    renderLine(true);
+    scheduleAuto();
   }
 
   function renderGallery() {
@@ -699,6 +784,12 @@
       if (close) {
         setOverlay("");
         scheduleAuto();
+        return;
+      }
+      var jumpBtn = ev.target.closest("[data-log-jump]");
+      if (jumpBtn) {
+        AUDIO.click();
+        jumpToHistory(Number(jumpBtn.getAttribute("data-log-jump")));
         return;
       }
       var speed = ev.target.closest("[data-speed]");

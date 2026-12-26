@@ -17,6 +17,7 @@
     daily: { tempo: 460, notes: [349, 440, 523, 440, 392, 494, 587, 494], bass: [174, 196] },
     rain: { tempo: 540, notes: [330, 392, 440, 392, 349, 415, 494, 415], bass: [165, 175] },
     dusk: { tempo: 500, notes: [392, 466, 587, 698, 587, 466, 440, 392], bass: [196, 220] },
+    train: { tempo: 380, notes: [330, 392, 440, 392, 349, 415, 392, 330], bass: [165, 147] },
     ending: { tempo: 480, notes: [440, 554, 659, 554, 494, 587, 740, 587], bass: [220, 247] }
   };
 
@@ -87,6 +88,7 @@
     var bass = theme.bass[Math.floor(step / 4) % theme.bass.length];
     tone(note, now, 0.38, "triangle", musicGain, 0.9);
     if (step % 2 === 0) tone(bass, now, 0.5, "sine", musicGain, 0.55);
+    if (current === "train" && step % 2 === 0) tone(68, now, 0.26, "sine", musicGain, 0.35);
     step += 1;
   }
 

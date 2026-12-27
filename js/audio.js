@@ -16,6 +16,7 @@
     title: { tempo: 420, notes: [392, 494, 587, 494, 440, 523, 659, 523], bass: [196, 220] },
     daily: { tempo: 460, notes: [349, 440, 523, 440, 392, 494, 587, 494], bass: [174, 196] },
     rain: { tempo: 540, notes: [330, 392, 440, 392, 349, 415, 494, 415], bass: [165, 175] },
+    market: { tempo: 400, notes: [440, 554, 659, 554, 494, 587, 698, 587], bass: [220, 247] },
     dusk: { tempo: 500, notes: [392, 466, 587, 698, 587, 466, 440, 392], bass: [196, 220] },
     train: { tempo: 380, notes: [330, 392, 440, 392, 349, 415, 392, 330], bass: [165, 147] },
     ending: { tempo: 480, notes: [440, 554, 659, 554, 494, 587, 740, 587], bass: [220, 247] }
@@ -162,10 +163,27 @@
     tone(520, ctx.currentTime, 0.06, "triangle", sfxGain, 0.12);
   }
 
+  function bell() {
+    resume();
+    if (!ctx || muted) return;
+    tone(988, ctx.currentTime, 0.18, "sine", sfxGain, 0.22);
+    tone(1318, ctx.currentTime + 0.08, 0.22, "triangle", sfxGain, 0.16);
+  }
+
+  function train() {
+    resume();
+    if (!ctx || muted) return;
+    tone(196, ctx.currentTime, 0.28, "sine", sfxGain, 0.2);
+    tone(247, ctx.currentTime + 0.12, 0.32, "triangle", sfxGain, 0.16);
+    noiseBurst(ctx.currentTime + 0.04, 0.22, 0.05, sfxGain);
+  }
+
   function playSfx(name) {
     if (name === "shutter") shutter();
     else if (name === "page") page();
     else if (name === "confirm") confirm();
+    else if (name === "bell") bell();
+    else if (name === "train") train();
     else click();
   }
 
@@ -189,6 +207,8 @@
     confirm: confirm,
     shutter: shutter,
     page: page,
+    bell: bell,
+    train: train,
     playSfx: playSfx,
     setMuted: setMuted,
     isMuted: isMuted

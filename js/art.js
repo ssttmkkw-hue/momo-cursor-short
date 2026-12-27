@@ -126,7 +126,16 @@
           "<rect x='680' y='180' width='240' height='70' rx='8' fill='#fff8ee' stroke='#d9a074' stroke-width='5'/>" +
           "<text x='800' y='226' text-anchor='middle' font-size='28' fill='#8a5a4a' font-family='sans-serif'>海边</text>" +
           "<rect x='80' y='500' width='70' height='90' rx='6' fill='#f4a0ae'/>" +
-          "<circle cx='115' cy='528' r='10' fill='#fff6ea'/>"
+          "<circle cx='115' cy='528' r='10' fill='#fff6ea'/>" +
+          "<g opacity='.55'>" +
+          "<ellipse cx='520' cy='500' rx='16' ry='20' fill='#f6d2c4'/>" +
+          "<path d='M504 518 h32 l8 52 h-48 z' fill='#8aa0b4'/>" +
+          "<rect x='538' y='528' width='14' height='22' rx='3' fill='#d9a074'/>" +
+          "<ellipse cx='1288' cy='498' rx='15' ry='19' fill='#ffe4d6'/>" +
+          "<path d='M1274 516 h28 l7 54 h-42 z' fill='#c9a07a'/>" +
+          "</g>" +
+          "<rect x='1480' y='470' width='46' height='78' rx='6' fill='#d7e6f2' stroke='#8aa0b4' stroke-width='4'/>" +
+          "<rect x='1490' y='484' width='26' height='18' rx='3' fill='#fff8ee'/>"
       );
     },
     market: function () {
@@ -140,10 +149,10 @@
           ")'/>" +
           "<ellipse cx='800' cy='430' rx='900' ry='90' fill='#6aa0c0'/>" +
           "<rect x='0' y='500' width='1600' height='400' fill='#e8c99a'/>" +
-          "<path d='M80 500 l80 -120 h180 l80 120z' fill='#f4a0ae'/>" +
-          "<path d='M460 500 l80 -120 h180 l80 120z' fill='#f2d27a'/>" +
-          "<path d='M840 500 l80 -120 h180 l80 120z' fill='#9fd0b0'/>" +
-          "<path d='M1220 500 l80 -120 h180 l80 120z' fill='#c7b0ea'/>" +
+          "<path class='flag-sway' d='M80 500 l80 -120 h180 l80 120z' fill='#f4a0ae'/>" +
+          "<path class='flag-sway delay' d='M460 500 l80 -120 h180 l80 120z' fill='#f2d27a'/>" +
+          "<path class='flag-sway' d='M840 500 l80 -120 h180 l80 120z' fill='#9fd0b0'/>" +
+          "<path class='flag-sway delay' d='M1220 500 l80 -120 h180 l80 120z' fill='#c7b0ea'/>" +
           "<rect x='150' y='500' width='220' height='150' fill='#fff6ea'/>" +
           "<rect x='530' y='500' width='220' height='150' fill='#fff6ea'/>" +
           "<rect x='910' y='500' width='220' height='150' fill='#fff6ea'/>" +
@@ -156,7 +165,19 @@
           "<path d='M1400 250 l18 -28 l8 30 z' fill='#f2d27a'/>" +
           "<rect x='168' y='470' width='90' height='22' rx='4' fill='#fff8ee'/>" +
           "<text x='213' y='486' text-anchor='middle' font-size='14' fill='#8a5a4a' font-family='sans-serif'>布丁</text>" +
-          "<circle cx='80' cy='180' r='28' fill='#ffe7a8' opacity='.7'/>"
+          "<circle cx='80' cy='180' r='28' fill='#ffe7a8' opacity='.7'/>" +
+          "<g opacity='.5'>" +
+          "<ellipse cx='430' cy='620' rx='14' ry='18' fill='#ffe4d6'/>" +
+          "<path d='M416 636 h28 l6 46 h-40 z' fill='#f4a0ae'/>" +
+          "<circle cx='448' cy='612' r='10' fill='#f2d27a'/>" +
+          "<ellipse cx='1188' cy='624' rx='15' ry='18' fill='#f6d2c4'/>" +
+          "<path d='M1174 640 h30 l7 44 h-44 z' fill='#8aa0b4'/>" +
+          "<ellipse cx='860' cy='628' rx='12' ry='15' fill='#ffe4d6'/>" +
+          "<path d='M850 642 h22 l5 38 h-32 z' fill='#c9a07a'/>" +
+          "</g>" +
+          "<path d='M40 430 q40 -18 80 0' fill='none' stroke='#f4a0ae' stroke-width='6'/>" +
+          "<circle cx='40' cy='430' r='6' fill='#f2d27a'/>" +
+          "<circle cx='120' cy='430' r='6' fill='#9fd0b0'/>"
       );
     },
     rain: function () {
@@ -178,7 +199,12 @@
           "<rect x='1210' y='324' width='18' height='210' fill='#5a5148'/>" +
           "<rect x='1410' y='324' width='18' height='210' fill='#5a5148'/>" +
           "<rect x='80' y='340' width='160' height='200' fill='#7a6a5c'/>" +
-          "<rect x='100' y='370' width='50' height='70' fill='#9ec4dc' opacity='.45'/>"
+          "<rect x='100' y='370' width='50' height='70' fill='#9ec4dc' opacity='.45'/>" +
+          "<g opacity='.48'>" +
+          "<ellipse cx='360' cy='560' rx='16' ry='20' fill='#f6d2c4'/>" +
+          "<path d='M344 578 h32 l8 70 h-48 z' fill='#6d7f90'/>" +
+          "<path d='M330 548 q30 -28 60 0' fill='#d7e6f2'/>" +
+          "</g>"
       );
     },
     bookstore: function () {
@@ -234,7 +260,16 @@
           "<rect x='620' y='690' width='200' height='64' rx='10' fill='#b98462'/>" +
           "<rect x='648' y='668' width='54' height='26' rx='4' fill='#fff4e0'/>" +
           "<rect x='720' y='672' width='18' height='22' rx='3' fill='#d9a074'/>" +
-          "<circle cx='760' cy='678' r='7' fill='#e07a8a'/>"
+          "<circle cx='760' cy='678' r='7' fill='#e07a8a'/>" +
+          "<rect x='980' y='430' width='28' height='70' rx='8' fill='#8aa0b4'/>" +
+          "<path d='M986 430 q8 -36 16 0' fill='none' stroke='#6d7f90' stroke-width='4'/>" +
+          "<rect x='1018' y='438' width='22' height='62' rx='7' fill='#c9a07a'/>" +
+          "<g opacity='.5'>" +
+          "<ellipse cx='1188' cy='500' rx='18' ry='22' fill='#f6d2c4'/>" +
+          "<path d='M1170 520 h36 l8 78 h-52 z' fill='#8a7060'/>" +
+          "<path d='M1164 492 q24 -22 48 0' fill='#d7e6f2'/>" +
+          "</g>" +
+          "<rect x='70' y='700' width='160' height='18' rx='4' fill='#c49a74'/>"
       );
     },
     eaves: function () {
@@ -253,7 +288,15 @@
           rainLines(0.5) +
           "<ellipse cx='520' cy='720' rx='80' ry='12' fill='#6f8ea0' opacity='.4'/>" +
           "<rect x='80' y='250' width='18' height='330' fill='#5a4a40'/>" +
-          "<rect x='1500' y='250' width='18' height='330' fill='#5a4a40'/>"
+          "<rect x='1500' y='250' width='18' height='330' fill='#5a4a40'/>" +
+          "<rect x='1280' y='500' width='120' height='70' rx='8' fill='#fff6ea' opacity='.7'/>" +
+          "<path d='M1280 500 l60 -34 l60 34z' fill='#f2d27a' opacity='.75'/>" +
+          "<g opacity='.46'>" +
+          "<ellipse cx='300' cy='560' rx='15' ry='18' fill='#ffe4d6'/>" +
+          "<path d='M286 576 h28 l7 62 h-42 z' fill='#6d7f90'/>" +
+          "<ellipse cx='338' cy='572' rx='11' ry='14' fill='#f6d2c4'/>" +
+          "<path d='M328 584 h20 l5 50 h-30 z' fill='#c9a07a'/>" +
+          "</g>"
       );
     },
     dusk: function () {
@@ -283,7 +326,14 @@
           "<rect x='1280' y='560' width='150' height='90' rx='8' fill='#fff6ea'/>" +
           "<path d='M1280 560 l75 -46 l75 46z' fill='#f2d27a'/>" +
           "<rect x='1324' y='586' width='62' height='18' rx='4' fill='#e8b45a'/>" +
-          "<text x='1355' y='600' text-anchor='middle' font-size='12' fill='#8a5a4a' font-family='sans-serif'>玉米</text>"
+          "<text x='1355' y='600' text-anchor='middle' font-size='12' fill='#8a5a4a' font-family='sans-serif'>玉米</text>" +
+          "<g opacity='.42'>" +
+          "<ellipse cx='520' cy='640' rx='14' ry='17' fill='#ffe4d6'/>" +
+          "<path d='M508 656 h26 l6 48 h-38 z' fill='#c9896a'/>" +
+          "<ellipse cx='700' cy='648' rx='13' ry='16' fill='#f6d2c4'/>" +
+          "<path d='M688 662 h24 l6 46 h-36 z' fill='#8aa0b4'/>" +
+          "</g>" +
+          "<ellipse cx='250' cy='612' rx='10' ry='4' fill='#e8b45a'/>"
       );
     },
     train_evening: function () {
@@ -342,7 +392,19 @@
           "<rect x='80' y='500' width='70' height='80' rx='6' fill='#f4a0ae'/>" +
           "<circle cx='260' cy='500' r='7' fill='#ffe7a8'/>" +
           "<circle cx='420' cy='492' r='7' fill='#ffe7a8'/>" +
-          "<circle cx='1180' cy='496' r='7' fill='#ffe7a8'/>"
+          "<circle cx='1180' cy='496' r='7' fill='#ffe7a8'/>" +
+          "<rect x='1488' y='468' width='42' height='72' rx='6' fill='#d7e6f2' stroke='#8aa0b4' stroke-width='4'/>" +
+          "<g opacity='.52'>" +
+          "<ellipse cx='340' cy='500' rx='15' ry='18' fill='#ffe4d6'/>" +
+          "<path d='M326 516 h28 l7 58 h-42 z' fill='#c9896a'/>" +
+          "<rect x='352' y='528' width='22' height='28' rx='4' fill='#fff6ea'/>" +
+          "<circle cx='368' cy='522' r='8' fill='#f2d27a'/>" +
+          "<ellipse cx='1188' cy='504' rx='14' ry='17' fill='#f6d2c4'/>" +
+          "<path d='M1176 520 h26 l6 54 h-38 z' fill='#8aa0b4'/>" +
+          "</g>" +
+          "<rect x='560' y='548' width='70' height='18' rx='3' fill='#b98462'/>" +
+          "<rect x='572' y='530' width='46' height='18' rx='3' fill='#c9a07a'/>" +
+          "<circle cx='1540' cy='430' r='8' fill='#ffe7a8' opacity='.8'/>"
       );
     },
     room_night: function () {
@@ -606,7 +668,8 @@
     think: { eye: "side", brow: "normal", mouth: "small", blush: 0.22 },
     excited: { eye: "wide", brow: "up", mouth: "open", blush: 0.32 },
     look: { eye: "side", brow: "normal", mouth: "small", blush: 0.42 },
-    laugh: { eye: "closed", brow: "up", mouth: "grin", blush: 0.36 }
+    laugh: { eye: "closed", brow: "up", mouth: "grin", blush: 0.36 },
+    soft: { eye: "half", brow: "normal", mouth: "small", blush: 0.48 }
   };
 
   function momo(expr, opts) {
@@ -627,6 +690,11 @@
       : "";
     var glow = dusk
       ? "<ellipse cx='220' cy='250' rx='78' ry='90' fill='#f2a07a' opacity='.16'/>"
+      : "";
+    var clip = opts.clip
+      ? "<ellipse cx='168' cy='188' rx='11' ry='8' fill='#f4e2c8' stroke='#d9a074' stroke-width='2'/>" +
+        "<path d='M160 188 q8 -8 16 0' fill='none' stroke='#c9a07a' stroke-width='2'/>" +
+        "<circle cx='168' cy='188' r='2.4' fill='#e07a8a'/>"
       : "";
     return (
       '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 720" class="sprite-svg" aria-hidden="true">' +
@@ -658,6 +726,7 @@
       "<rect x='282' y='156' width='14' height='14' rx='3' fill='#d9a74f'/>" +
       "<circle cx='289' cy='163' r='5' fill='none' stroke='#c43d55' stroke-width='3'/>" +
       "<path d='M289 168 q10 18 2 30' fill='none' stroke='#c43d55' stroke-width='3'/>" +
+      clip +
       brows(e.brow) +
       eyes(e.eye) +
       mouth(e.mouth) +

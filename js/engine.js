@@ -177,7 +177,8 @@
     if (state.char === "momo") {
       els.sprite.innerHTML = ART.momo(state.expr, {
         wet: !!state.wet,
-        dusk: state.bg === "dusk" || state.bg === "train_evening" || state.bg === "platform_evening"
+        dusk: state.bg === "dusk" || state.bg === "train_evening" || state.bg === "platform_evening",
+        clip: state.flags && state.flags.clip === "on"
       });
       els.sprite.hidden = false;
       els.sprite.classList.remove("pop");
@@ -248,7 +249,11 @@
   function typeDelay() {
     var settings = loadSettings();
     var base = TEXT_SPEED[settings.textSpeed] || TEXT_SPEED.normal;
-    return state.name ? base : Math.max(10, base - 4);
+    var delay = state.name ? base : Math.max(10, base - 4);
+    var ch = fullText.charAt(Math.max(0, charIndex - 1));
+    if ("。！？…".indexOf(ch) !== -1) delay += Math.round(base * 2.2);
+    else if ("，、；：".indexOf(ch) !== -1) delay += Math.round(base * 0.8);
+    return delay;
   }
 
   function typeNext() {
@@ -290,19 +295,29 @@
     return STORY.labels[state.label] || [];
   }
 
+  function nextVisibleCommand() {
+    var script = currentScript();
+    var i = state.index + 1;
+    while (i < script.length) {
+      if (commandVisible(script[i])) return script[i];
+      i += 1;
+    }
+    return null;
+  }
+
   function applyCommand(cmd) {
+    if (cmd.flag) {
+      Object.keys(cmd.flag).forEach(function (k) {
+        state.flags[k] = cmd.flag[k];
+      });
+    }
     if (cmd.bg) applyBackground(cmd.bg);
     if (cmd.bgm) applyBgm(cmd.bgm);
     if (typeof cmd.wet === "boolean") state.wet = cmd.wet;
     if (cmd.cg !== undefined) applyCg(cmd.cg);
     else if (cmd.bg) applyCg("");
-    if (cmd.char !== undefined || cmd.expr || typeof cmd.wet === "boolean" || cmd.bg) {
+    if (cmd.char !== undefined || cmd.expr || typeof cmd.wet === "boolean" || cmd.bg || cmd.flag) {
       applyChar(cmd.char !== undefined ? cmd.char : state.char, cmd.expr || state.expr);
-    }
-    if (cmd.flag) {
-      Object.keys(cmd.flag).forEach(function (k) {
-        state.flags[k] = cmd.flag[k];
-      });
     }
     if (cmd.sfx) AUDIO.playSfx(cmd.sfx);
     if (cmd.ending) {
@@ -320,6 +335,7 @@
 
   function showChoices(list) {
     var shown = visibleChoices(list);
+    stopAuto();
     waitingChoice = true;
     $("game-screen").classList.add("choosing");
     $("game-screen").classList.toggle("choosing-many", shown.length >= 4);
@@ -626,6 +642,8 @@
     charIndex = fullText.length;
     typing = false;
     renderLine(true);
+    var next = nextVisibleCommand();
+    if (next && next.choice) return;
     scheduleAuto();
   }
 

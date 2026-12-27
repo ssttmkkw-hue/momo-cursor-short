@@ -91,6 +91,7 @@ button {
   color: var(--ink-soft);
   font-size: 12px;
   letter-spacing: 0.04em;
+  animation: placein 0.45s ease;
 }
 
 #fade {
@@ -236,6 +237,15 @@ button {
   animation: rainfall 1.1s linear infinite;
 }
 
+.flag-sway {
+  transform-origin: 50% 100%;
+  animation: sway 3.6s ease-in-out infinite;
+}
+
+.flag-sway.delay {
+  animation-delay: 0.8s;
+}
+
 .hud {
   position: absolute;
   top: 12px;
@@ -269,6 +279,7 @@ button {
   background: linear-gradient(180deg, #f4a0ae, #e07a8a);
   color: white;
   font-weight: 700;
+  box-shadow: 0 6px 12px rgba(180, 70, 90, 0.18);
 }
 
 #textbox {
@@ -327,6 +338,7 @@ button {
 .choice-btn:hover,
 .choice-btn:focus-visible {
   background: #ffe0e6;
+  transform: translateY(-1px);
 }
 
 #overlay-mask {
@@ -565,6 +577,40 @@ button {
   }
 }
 
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(-1.2deg);
+  }
+  50% {
+    transform: rotate(1.4deg);
+  }
+}
+
+@keyframes placein {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #sprite,
+  #sprite.pop,
+  #title-chibi,
+  .rain-fall,
+  .flag-sway,
+  #bg.swap,
+  #place,
+  #click-hint {
+    animation: none !important;
+  }
+}
+
 @media (max-width: 720px), (orientation: portrait) {
   #app {
     padding: 0;
@@ -623,6 +669,7 @@ button {
     top: 10px;
     left: 50%;
     transform: translateX(-50%);
+    animation: placein-center 0.45s ease;
   }
 
   #game-screen.choosing #sprite {
@@ -639,6 +686,17 @@ button {
 
   #game-screen.choosing #dialogue {
     min-height: 120px;
+  }
+
+  @keyframes placein-center {
+    from {
+      opacity: 0;
+      transform: translateX(-50%) translateY(-6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
   }
 }
 

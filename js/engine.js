@@ -17,6 +17,7 @@
     bookstore: "海边旧书店　雨中",
     eaves: "屋檐下　雨中",
     dusk: "海边　黄昏",
+    seaside_arrive: "海边车站　午后",
     platform_evening: "回程月台　黄昏",
     train_evening: "回程电车　黄昏",
     room_night: "房间　夜里"
@@ -137,7 +138,7 @@
     if (!id) return;
     var changed = state.bg !== id;
     state.bg = id;
-    els.bg.innerHTML = ART.background(id);
+    els.bg.innerHTML = ART.background(id, { flags: state.flags || {} });
     if (changed) {
       els.bg.classList.remove("swap");
       void els.bg.offsetWidth;
@@ -310,6 +311,9 @@
       Object.keys(cmd.flag).forEach(function (k) {
         state.flags[k] = cmd.flag[k];
       });
+      if (state.bg) {
+        els.bg.innerHTML = ART.background(state.bg, { flags: state.flags || {} });
+      }
     }
     if (cmd.bg) applyBackground(cmd.bg);
     if (cmd.bgm) applyBgm(cmd.bgm);

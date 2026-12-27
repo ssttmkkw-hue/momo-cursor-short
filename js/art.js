@@ -147,7 +147,7 @@
           "</defs><rect width='1600' height='900' fill='url(#" +
           g.id +
           ")'/>" +
-          "<ellipse cx='800' cy='430' rx='900' ry='90' fill='#6aa0c0'/>" +
+          "<ellipse class='sea-wave' cx='800' cy='430' rx='900' ry='90' fill='#6aa0c0'/>" +
           "<rect x='0' y='500' width='1600' height='400' fill='#e8c99a'/>" +
           "<path class='flag-sway' d='M80 500 l80 -120 h180 l80 120z' fill='#f4a0ae'/>" +
           "<path class='flag-sway delay' d='M460 500 l80 -120 h180 l80 120z' fill='#f2d27a'/>" +
@@ -310,8 +310,8 @@
           ")'/>" +
           "<circle cx='1180' cy='250' r='70' fill='#ffe1a0'/>" +
           "<circle cx='1180' cy='250' r='108' fill='#ffe1a0' opacity='.2'/>" +
-          "<ellipse cx='800' cy='500' rx='940' ry='110' fill='#6f97b0'/>" +
-          "<ellipse cx='800' cy='560' rx='940' ry='90' fill='#4f7f9a'/>" +
+          "<ellipse class='sea-wave' cx='800' cy='500' rx='940' ry='110' fill='#6f97b0'/>" +
+          "<ellipse class='sea-wave delay' cx='800' cy='560' rx='940' ry='90' fill='#4f7f9a'/>" +
           "<ellipse cx='1180' cy='545' rx='70' ry='16' fill='#ffe1a0' opacity='.35'/>" +
           "<rect x='0' y='620' width='1600' height='280' fill='#d8b48a'/>" +
           "<rect x='0' y='600' width='1600' height='28' fill='#c49a74'/>" +
@@ -336,7 +336,82 @@
           "<ellipse cx='250' cy='612' rx='10' ry='4' fill='#e8b45a'/>"
       );
     },
-    train_evening: function () {
+    seaside_arrive: function () {
+      var g = sky("#8ec8ea", "#d7eef8", "#f6e2b8");
+      return svg(
+        "0 0 1600 900",
+        "<defs>" +
+          g.def +
+          "</defs><rect width='1600' height='900' fill='url(#" +
+          g.id +
+          ")'/>" +
+          "<circle cx='1320' cy='150' r='46' fill='#ffe7a8' opacity='.85'/>" +
+          "<ellipse class='sea-wave' cx='800' cy='430' rx='980' ry='100' fill='#6aa0c0'/>" +
+          "<ellipse class='sea-wave delay' cx='800' cy='500' rx='980' ry='80' fill='#4f86a8'/>" +
+          "<rect x='0' y='560' width='1600' height='340' fill='#e8c99a'/>" +
+          "<rect x='0' y='540' width='1600' height='28' fill='#d8b48a'/>" +
+          "<rect x='80' y='250' width='420' height='290' rx='12' fill='#f7fbff' stroke='#8aa0b4' stroke-width='8'/>" +
+          "<rect x='120' y='290' width='90' height='70' fill='#cfe4f4'/>" +
+          "<rect x='250' y='290' width='90' height='70' fill='#cfe4f4'/>" +
+          "<rect x='200' y='430' width='80' height='110' fill='#6d7f90'/>" +
+          "<rect x='160' y='210' width='260' height='48' rx='8' fill='#fff8ee' stroke='#d9a074' stroke-width='5'/>" +
+          "<text x='290' y='242' text-anchor='middle' font-size='24' fill='#8a5a4a' font-family='sans-serif'>海边</text>" +
+          "<path class='flag-sway' d='M620 560 l50 -90 h120 l50 90z' fill='#f4a0ae'/>" +
+          "<path class='flag-sway delay' d='M860 560 l50 -90 h120 l50 90z' fill='#f2d27a'/>" +
+          "<rect x='1180' y='470' width='180' height='90' rx='8' fill='#fff6ea'/>" +
+          "<path d='M1180 470 l90 -40 l90 40z' fill='#9fd0b0'/>" +
+          "<circle cx='1240' cy='500' r='16' fill='#f4a0ae'/>" +
+          "<path d='M1240 500 l14 -22 l6 24 z' fill='#f2d27a'/>" +
+          "<g opacity='.5'>" +
+          "<ellipse cx='560' cy='600' rx='14' ry='18' fill='#ffe4d6'/>" +
+          "<path d='M546 616 h28 l6 48 h-40 z' fill='#8aa0b4'/>" +
+          "<ellipse cx='980' cy='608' rx='13' ry='16' fill='#f6d2c4'/>" +
+          "<path d='M968 622 h24 l6 44 h-36 z' fill='#c9896a'/>" +
+          "</g>" +
+          "<ellipse cx='420' cy='700' rx='70' ry='12' fill='#8fb0c0' opacity='.28'/>"
+      );
+    },
+    train_evening: function (opts) {
+      opts = opts || {};
+      var flags = opts.flags || {};
+      var lights =
+        "<g class='window-lights'>" +
+        "<rect x='180' y='430' width='18' height='10' rx='2' fill='#ffe7a8' opacity='.85'/>" +
+        "<rect x='260' y='448' width='14' height='8' rx='2' fill='#ffe7a8' opacity='.7'/>" +
+        "<rect x='360' y='424' width='16' height='9' rx='2' fill='#fff6c8' opacity='.8'/>" +
+        "<rect x='500' y='440' width='12' height='8' rx='2' fill='#ffe7a8' opacity='.65'/>" +
+        "<rect x='900' y='436' width='16' height='9' rx='2' fill='#ffe7a8' opacity='.8'/>" +
+        "<rect x='1020' y='450' width='12' height='8' rx='2' fill='#fff6c8' opacity='.7'/>" +
+        "<rect x='1280' y='428' width='18' height='10' rx='2' fill='#ffe7a8' opacity='.85'/>" +
+        "<rect x='1380' y='446' width='14' height='8' rx='2' fill='#ffe7a8' opacity='.7'/>" +
+        "</g>";
+      var extras = "";
+      if (flags.seat === "water") {
+        extras +=
+          "<rect x='868' y='628' width='22' height='40' rx='6' fill='#d7e6f2' stroke='#8aa0b4' stroke-width='3'/>" +
+          "<rect x='898' y='632' width='22' height='36' rx='6' fill='#d7e6f2' stroke='#8aa0b4' stroke-width='3'/>";
+      }
+      if (flags.corn === "eat") {
+        extras +=
+          "<rect x='930' y='648' width='54' height='10' rx='4' fill='#e8b45a'/>" +
+          "<ellipse cx='984' cy='652' rx='10' ry='6' fill='#c9843a'/>";
+      }
+      if (flags.close === "caramel") {
+        extras +=
+          "<ellipse cx='700' cy='648' rx='28' ry='12' fill='#fff6ea'/>" +
+          "<ellipse cx='700' cy='638' rx='18' ry='10' fill='#f0c36a'/>" +
+          "<ellipse cx='700' cy='632' rx='16' ry='4' fill='#c9843a'/>";
+      }
+      if (flags.close === "photo") {
+        extras +=
+          "<rect x='680' y='618' width='36' height='52' rx='6' fill='#4a3d38'/>" +
+          "<rect x='686' y='626' width='24' height='32' rx='2' fill='#f2a888'/>";
+      }
+      if (flags.clip === "on") {
+        extras +=
+          "<ellipse cx='848' cy='628' rx='12' ry='8' fill='#f4e2c8' stroke='#d9a074' stroke-width='2'/>" +
+          "<circle cx='848' cy='628' r='2.2' fill='#e07a8a'/>";
+      }
       return svg(
         "0 0 1600 900",
         "<rect width='1600' height='900' fill='#3f4d63'/>" +
@@ -345,6 +420,7 @@
           "<rect x='840' y='140' width='620' height='360' rx='12' fill='#e89478'/>" +
           "<circle cx='1180' cy='250' r='46' fill='#ffe1a0'/>" +
           "<ellipse cx='1180' cy='430' rx='80' ry='18' fill='#c45b6a' opacity='.18'/>" +
+          lights +
           "<g opacity='.38'>" +
           "<ellipse cx='430' cy='300' rx='34' ry='42' fill='#ffe4d6'/>" +
           "<ellipse cx='530' cy='304' rx='32' ry='40' fill='#f6d2c4'/>" +
@@ -362,7 +438,8 @@
           "<rect x='1120' y='600' width='280' height='100' rx='12' fill='#c9896a'/>" +
           "<rect x='700' y='40' width='200' height='28' rx='8' fill='#8aa0b4'/>" +
           "<rect x='760' y='612' width='80' height='54' rx='6' fill='#fff8ee' stroke='#e0b48a'/>" +
-          "<circle cx='800' cy='636' r='10' fill='none' stroke='#e07a8a' stroke-width='3'/>"
+          "<circle cx='800' cy='636' r='10' fill='none' stroke='#e07a8a' stroke-width='3'/>" +
+          extras
       );
     },
     platform_evening: function () {
@@ -407,7 +484,34 @@
           "<circle cx='1540' cy='430' r='8' fill='#ffe7a8' opacity='.8'/>"
       );
     },
-    room_night: function () {
+    room_night: function (opts) {
+      opts = opts || {};
+      var flags = opts.flags || {};
+      var extras = "";
+      if (flags.close === "caramel") {
+        extras +=
+          "<ellipse cx='560' cy='548' rx='34' ry='12' fill='#d9c4b0'/>" +
+          "<ellipse cx='560' cy='534' rx='22' ry='12' fill='#f0c36a'/>" +
+          "<ellipse cx='560' cy='528' rx='18' ry='4' fill='#c9843a'/>";
+      }
+      if (flags.close === "photo") {
+        extras +=
+          "<rect x='548' y='508' width='52' height='40' rx='4' fill='#fff6ea' stroke='#e2b48a' stroke-width='3'/>" +
+          "<rect x='556' y='514' width='36' height='22' fill='#f2a888'/>";
+      }
+      if (flags.clip === "on") {
+        extras +=
+          "<ellipse cx='620' cy='536' rx='12' ry='8' fill='#f4e2c8' stroke='#d9a074' stroke-width='2'/>" +
+          "<circle cx='620' cy='536' r='2.2' fill='#e07a8a'/>";
+      }
+      if (flags.seat === "water") {
+        extras +=
+          "<rect x='640' y='512' width='18' height='34' rx='5' fill='#d7e6f2' stroke='#8aa0b4' stroke-width='2'/>" +
+          "<rect x='664' y='516' width='18' height='30' rx='5' fill='#d7e6f2' stroke='#8aa0b4' stroke-width='2'/>";
+      }
+      if (flags.corn === "eat") {
+        extras += "<rect x='600' y='552' width='40' height='8' rx='3' fill='#e8b45a'/>";
+      }
       return svg(
         "0 0 1600 900",
         "<rect width='1600' height='900' fill='#2c3144'/>" +
@@ -415,11 +519,14 @@
           "<circle cx='1280' cy='180' r='28' fill='#f4e2b0'/>" +
           "<circle cx='1180' cy='220' r='3' fill='#f4e2b0'/>" +
           "<circle cx='1340' cy='260' r='2' fill='#f4e2b0'/>" +
+          "<circle class='lamp-glow' cx='1188' cy='168' r='4' fill='#ffe7a8'/>" +
+          "<circle class='lamp-glow delay' cx='1360' cy='210' r='3' fill='#ffe7a8'/>" +
           "<rect x='0' y='620' width='1600' height='280' fill='#4a3d38'/>" +
           "<rect x='160' y='430' width='520' height='210' rx='16' fill='#6a5348'/>" +
           "<rect x='720' y='500' width='160' height='140' rx='10' fill='#8a5a48'/>" +
-          "<circle cx='800' cy='470' r='36' fill='#ffe7a8' opacity='.85'/>" +
+          "<circle class='lamp-glow' cx='800' cy='470' r='36' fill='#ffe7a8' opacity='.85'/>" +
           "<circle cx='800' cy='470' r='70' fill='#ffe7a8' opacity='.16'/>" +
+          extras +
           "<rect x='1240' y='500' width='90' height='60' rx='6' fill='#f4e6d0'/>" +
           "<circle cx='1284' cy='528' r='10' fill='none' stroke='#e07a8a' stroke-width='4'/>" +
           "<rect x='300' y='250' width='70' height='90' rx='6' fill='#f4e6d0' stroke='#d9c4a4'/>" +
@@ -762,9 +869,9 @@
   }
 
   root.MOMO_ART = {
-    background: function (id) {
+    background: function (id, opts) {
       var fn = BACKGROUNDS[id] || BACKGROUNDS.room_morning;
-      return fn();
+      return fn(opts || {});
     },
     cg: function (id) {
       var fn = CGS[id];

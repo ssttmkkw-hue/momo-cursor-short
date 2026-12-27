@@ -178,12 +178,20 @@
     noiseBurst(ctx.currentTime + 0.04, 0.22, 0.05, sfxGain);
   }
 
+  function wind() {
+    resume();
+    if (!ctx || muted) return;
+    noiseBurst(ctx.currentTime, 0.28, 0.06, sfxGain);
+    tone(310, ctx.currentTime, 0.22, "sine", sfxGain, 0.08);
+  }
+
   function playSfx(name) {
     if (name === "shutter") shutter();
     else if (name === "page") page();
     else if (name === "confirm") confirm();
     else if (name === "bell") bell();
     else if (name === "train") train();
+    else if (name === "wind") wind();
     else click();
   }
 
@@ -209,6 +217,7 @@
     page: page,
     bell: bell,
     train: train,
+    wind: wind,
     playSfx: playSfx,
     setMuted: setMuted,
     isMuted: isMuted

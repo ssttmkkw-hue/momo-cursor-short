@@ -35,6 +35,44 @@
     };
   }
 
+  function uchiwa(fill, stroke) {
+    var ribs = "";
+    var i;
+    for (i = -3; i <= 3; i += 1) {
+      ribs +=
+        "<path d='M0 5 L" +
+        i * 6.2 +
+        " -44' stroke='#c9896a' stroke-width='1.35' opacity='.88'/>";
+    }
+    return (
+      "<path d='M0 7 C -27 5, -37 -16, -28 -38 C -16 -56, 16 -56, 28 -38 C 37 -16, 27 5, 0 7 Z' fill='" +
+      (fill || "#f7c1cb") +
+      "' stroke='" +
+      (stroke || "#c45b6a") +
+      "' stroke-width='2.3'/>" +
+      ribs +
+      "<path d='M-16 -26 q16 -10 32 0' fill='none' stroke='#6aa0c0' stroke-width='2'/>" +
+      "<circle cx='0' cy='5' r='3.1' fill='#e07a8a'/>" +
+      "<rect x='-3.4' y='7' width='6.8' height='26' rx='2.4' fill='#c9896a'/>"
+    );
+  }
+
+  function postcard(x, y, rot) {
+    return (
+      "<g transform='translate(" +
+      x +
+      "," +
+      y +
+      ") rotate(" +
+      (rot || -8) +
+      ")'>" +
+      "<rect x='0' y='0' width='34' height='24' rx='2.4' fill='#fff8ee' stroke='#e2b48a' stroke-width='1.6'/>" +
+      "<path d='M4 16 q8 -6 16 0 q8 -5 10 0' fill='none' stroke='#6aa0c0' stroke-width='1.5'/>" +
+      "<circle cx='26' cy='8' r='3.2' fill='#ffe1a0'/>" +
+      "</g>"
+    );
+  }
+
   function rainLines(opacity) {
     return (
       "<g class='rain-fall' stroke='#d7e6f2' stroke-width='3' opacity='" +
@@ -145,34 +183,41 @@
       var fanBits = "";
       if (flags.fan === "buy") {
         fanBits =
-          "<g class='fan-sway' transform='translate(978,518)'>" +
-          "<ellipse cx='0' cy='-18' rx='18' ry='20' fill='#f7c1cb' stroke='#c45b6a' stroke-width='3'/>" +
-          "<path d='M-10 -18 q10 -7 20 0' fill='none' stroke='#6aa0c0' stroke-width='2'/>" +
-          "<rect x='-3' y='0' width='6' height='22' rx='2' fill='#c9896a'/>" +
+          "<g class='fan-sway' transform='translate(978,528) scale(.72)'>" +
+          uchiwa("#f7c1cb", "#c45b6a") +
           "</g>" +
           "<g opacity='.55'>" +
-          "<ellipse cx='1188' cy='624' rx='15' ry='18' fill='#f6d2c4'/>" +
-          "<path d='M1174 640 h30 l7 44 h-44 z' fill='#8aa0b4'/>" +
-          "<g transform='translate(1214,628) rotate(-18)'>" +
-          "<ellipse cx='0' cy='-12' rx='12' ry='14' fill='#fff6ea' stroke='#6aa0c0' stroke-width='2'/>" +
-          "<rect x='-2' y='0' width='4' height='16' rx='2' fill='#d9a074'/>" +
+          "<ellipse cx='860' cy='624' rx='15' ry='18' fill='#f6d2c4'/>" +
+          "<path d='M846 640 h30 l7 44 h-44 z' fill='#8aa0b4'/>" +
+          "<g transform='translate(888,636) rotate(-18) scale(.48)'>" +
+          uchiwa("#fff6ea", "#6aa0c0") +
           "</g></g>";
       } else {
         fanBits =
           "<rect x='922' y='508' width='96' height='22' rx='4' fill='#fff8ee'/>" +
           "<text x='970' y='524' text-anchor='middle' font-size='13' fill='#8a5a4a' font-family='sans-serif'>纸扇</text>" +
-          "<g class='fan-sway'>" +
-          "<ellipse cx='948' cy='548' rx='14' ry='16' fill='#f7c1cb' stroke='#c45b6a' stroke-width='2'/>" +
-          "<rect x='945' y='560' width='5' height='16' rx='2' fill='#c9896a'/>" +
-          "<ellipse cx='978' cy='552' rx='14' ry='16' fill='#ffeede' stroke='#d9a074' stroke-width='2'/>" +
-          "<rect x='975' y='564' width='5' height='16' rx='2' fill='#c9896a'/>" +
-          "<ellipse cx='1008' cy='548' rx='14' ry='16' fill='#fff8ee' stroke='#6aa0c0' stroke-width='2'/>" +
-          "<rect x='1005' y='560' width='5' height='16' rx='2' fill='#c9896a'/>" +
+          "<g class='fan-sway' transform='translate(948,556) scale(.5)'>" +
+          uchiwa("#f7c1cb", "#c45b6a") +
+          "</g>" +
+          "<g class='fan-sway delay' transform='translate(978,560) scale(.5)'>" +
+          uchiwa("#ffeede", "#d9a074") +
+          "</g>" +
+          "<g class='fan-sway' transform='translate(1008,556) scale(.5)'>" +
+          uchiwa("#fff8ee", "#6aa0c0") +
           "</g>" +
           "<g opacity='.5'>" +
-          "<ellipse cx='1188' cy='624' rx='15' ry='18' fill='#f6d2c4'/>" +
-          "<path d='M1174 640 h30 l7 44 h-44 z' fill='#8aa0b4'/>" +
+          "<ellipse cx='860' cy='624' rx='15' ry='18' fill='#f6d2c4'/>" +
+          "<path d='M846 640 h30 l7 44 h-44 z' fill='#8aa0b4'/>" +
           "</g>";
+      }
+      if (flags.card === "buy") {
+        fanBits += postcard(868, 612, -12);
+      } else {
+        fanBits +=
+          "<rect x='1298' y='508' width='86' height='20' rx='4' fill='#fff8ee'/>" +
+          "<text x='1341' y='523' text-anchor='middle' font-size='12' fill='#8a5a4a' font-family='sans-serif'>明信片</text>" +
+          postcard(1310, 536, -10) +
+          postcard(1344, 540, 8);
       }
       return svg(
         "0 0 1600 900",
@@ -339,11 +384,12 @@
       var duskFan = "";
       if (flags.fan === "buy") {
         duskFan =
-          "<g transform='translate(312,622) rotate(-24)'>" +
-          "<ellipse cx='0' cy='-16' rx='16' ry='18' fill='#f7c1cb' stroke='#c45b6a' stroke-width='2'/>" +
-          "<path d='M-9 -16 q9 -6 18 0' fill='none' stroke='#6aa0c0' stroke-width='2'/>" +
-          "<rect x='-3' y='0' width='6' height='22' rx='2' fill='#c9896a'/>" +
+          "<g transform='translate(318,628) rotate(-24) scale(.62)'>" +
+          uchiwa("#f7c1cb", "#c45b6a") +
           "</g>";
+      }
+      if (flags.card === "buy") {
+        duskFan += postcard(348, 612, 10);
       }
       return svg(
         "0 0 1600 900",
@@ -390,10 +436,10 @@
           "</defs><rect width='1600' height='900' fill='url(#" +
           g.id +
           ")'/>" +
-          "<circle cx='180' cy='150' r='42' fill='#ffe7a8' opacity='.8'/>" +
+          "<circle cx='800' cy='148' r='42' fill='#ffe7a8' opacity='.8'/>" +
           "<g class='gull' opacity='.65'>" +
-          "<path d='M1080 168 q18 -12 36 0' fill='none' stroke='#6d7f90' stroke-width='3'/>" +
-          "<path d='M1188 146 q14 -10 28 0' fill='none' stroke='#6d7f90' stroke-width='3'/>" +
+          "<path d='M700 168 q18 -12 36 0' fill='none' stroke='#6d7f90' stroke-width='3'/>" +
+          "<path d='M860 146 q14 -10 28 0' fill='none' stroke='#6d7f90' stroke-width='3'/>" +
           "</g>" +
           "<ellipse class='sea-wave' cx='800' cy='390' rx='980' ry='110' fill='#6aa0c0'/>" +
           "<ellipse class='sea-wave delay' cx='800' cy='460' rx='980' ry='86' fill='#4f86a8'/>" +
@@ -407,32 +453,59 @@
           "<rect x='580' y='508' width='70' height='22'/><rect x='670' y='508' width='70' height='22'/>" +
           "<rect x='760' y='508' width='70' height='22'/><rect x='850' y='508' width='70' height='22'/>" +
           "<rect x='940' y='508' width='70' height='22'/><rect x='1030' y='508' width='70' height='22'/>" +
+          "<rect x='1120' y='508' width='70' height='22'/><rect x='1210' y='508' width='70' height='22'/>" +
           "</g>" +
-          "<ellipse cx='360' cy='700' rx='70' ry='12' fill='#8fb0c0' opacity='.28'/>" +
-          "<ellipse cx='980' cy='740' rx='90' ry='13' fill='#8fb0c0' opacity='.22'/>" +
-          "<ellipse cx='180' cy='468' rx='46' ry='8' fill='#fff6ea' opacity='.45'/>" +
-          "<ellipse cx='420' cy='478' rx='38' ry='7' fill='#fff6ea' opacity='.35'/>" +
-          "<rect x='1180' y='430' width='210' height='90' rx='8' fill='#fff6ea'/>" +
-          "<path d='M1180 430 l105 -48 l105 48z' fill='#f2d27a'/>" +
-          "<text x='1285' y='468' text-anchor='middle' font-size='16' fill='#8a5a4a' font-family='sans-serif'>贝壳</text>" +
-          "<ellipse cx='1238' cy='492' rx='16' ry='10' fill='#f4e2c8' stroke='#d9a074' stroke-width='2'/>" +
-          "<ellipse cx='1286' cy='496' rx='14' ry='9' fill='#ffeede' stroke='#e0b48a' stroke-width='2'/>" +
-          "<ellipse cx='1330' cy='490' rx='18' ry='11' fill='#f4e2c8' stroke='#d9a074' stroke-width='2'/>" +
-          "<ellipse cx='1268' cy='478' rx='12' ry='16' fill='#f4e2c8' stroke='#c9a07a' stroke-width='2'/>" +
-          "<path d='M1268 462 q8 8 0 18' fill='none' stroke='#d9a074' stroke-width='2'/>" +
-          "<g opacity='.5'>" +
-          "<ellipse cx='520' cy='560' rx='14' ry='18' fill='#ffe4d6'/>" +
-          "<path d='M506 576 h28 l6 50 h-40 z' fill='#8aa0b4'/>" +
-          "<ellipse cx='700' cy='568' rx='13' ry='16' fill='#f6d2c4'/>" +
-          "<path d='M688 582 h24 l6 46 h-36 z' fill='#c9896a'/>" +
+          "<ellipse cx='700' cy='468' rx='46' ry='8' fill='#fff6ea' opacity='.5'/>" +
+          "<ellipse cx='900' cy='478' rx='38' ry='7' fill='#fff6ea' opacity='.4'/>" +
+          "<path d='M620 470 q50 -16 100 0' fill='none' stroke='#fff6ea' stroke-width='5' opacity='.55'/>" +
+          "<rect x='742' y='400' width='196' height='86' rx='8' fill='#fff6ea'/>" +
+          "<path d='M742 400 l98 -44 l98 44z' fill='#f2d27a'/>" +
+          "<text x='840' y='436' text-anchor='middle' font-size='16' fill='#8a5a4a' font-family='sans-serif'>贝壳</text>" +
+          "<ellipse cx='792' cy='460' rx='16' ry='10' fill='#f4e2c8' stroke='#d9a074' stroke-width='2'/>" +
+          "<ellipse cx='840' cy='464' rx='14' ry='9' fill='#ffeede' stroke='#e0b48a' stroke-width='2'/>" +
+          "<ellipse cx='884' cy='458' rx='18' ry='11' fill='#f4e2c8' stroke='#d9a074' stroke-width='2'/>" +
+          "<ellipse cx='822' cy='446' rx='12' ry='16' fill='#f4e2c8' stroke='#c9a07a' stroke-width='2'/>" +
+          "<path d='M822 430 q8 8 0 18' fill='none' stroke='#d9a074' stroke-width='2'/>" +
+          "<g opacity='.55'>" +
+          "<ellipse cx='668' cy='548' rx='14' ry='18' fill='#ffe4d6'/>" +
+          "<path d='M654 564 h28 l6 46 h-40 z' fill='#8aa0b4'/>" +
+          "<ellipse cx='948' cy='552' rx='13' ry='16' fill='#f6d2c4'/>" +
+          "<path d='M936 566 h24 l6 42 h-36 z' fill='#c9896a'/>" +
           "</g>" +
-          "<path d='M80 470 q50 -16 100 0' fill='none' stroke='#fff6ea' stroke-width='5' opacity='.55'/>" +
-          "<ellipse cx='240' cy='640' rx='10' ry='6' fill='#f4e2c8' stroke='#d9a074' stroke-width='2'/>" +
-          "<ellipse cx='268' cy='648' rx='8' ry='5' fill='#ffeede' stroke='#e0b48a' stroke-width='2'/>"
+          "<path d='M590 548 L650 492 L710 548 Z' fill='#b9a07a'/>" +
+          "<path d='M900 552 L968 490 L1036 552 Z' fill='#c4b08a'/>" +
+          "<path d='M618 590 L688 528 L758 590 Z' fill='#c9b08a'/>" +
+          "<path d='M842 594 L912 530 L982 594 Z' fill='#b9a07a'/>" +
+          "<rect x='590' y='548' width='430' height='150' fill='#cbb48e'/>" +
+          "<rect x='590' y='536' width='430' height='16' fill='#b39a78'/>" +
+          "<g fill='#a89070' opacity='.5'>" +
+          "<rect x='606' y='564' width='78' height='24' rx='3'/>" +
+          "<rect x='696' y='564' width='78' height='24' rx='3'/>" +
+          "<rect x='786' y='564' width='78' height='24' rx='3'/>" +
+          "<rect x='876' y='564' width='78' height='24' rx='3'/>" +
+          "<rect x='650' y='598' width='78' height='24' rx='3'/>" +
+          "<rect x='740' y='598' width='78' height='24' rx='3'/>" +
+          "<rect x='830' y='598' width='78' height='24' rx='3'/>" +
+          "</g>" +
+          "<ellipse cx='700' cy='548' rx='54' ry='10' fill='#8fb0c0' opacity='.3'/>" +
+          "<ellipse cx='910' cy='552' rx='60' ry='10' fill='#8fb0c0' opacity='.24'/>" +
+          "<ellipse cx='760' cy='548' rx='10' ry='6' fill='#f4e2c8' stroke='#d9a074' stroke-width='2'/>" +
+          "<ellipse cx='788' cy='554' rx='8' ry='5' fill='#ffeede' stroke='#e0b48a' stroke-width='2'/>"
       );
     },
-    seaside_arrive: function () {
+    seaside_arrive: function (opts) {
+      opts = opts || {};
+      var flags = opts.flags || {};
       var g = sky("#8ec8ea", "#d7eef8", "#f6e2b8");
+      var cardStall =
+        flags.card === "buy"
+          ? postcard(868, 548, -8)
+          : "<rect x='724' y='478' width='132' height='78' rx='8' fill='#fff6ea'/>" +
+            "<path d='M724 478 l66 -32 l66 32z' fill='#c7b0ea'/>" +
+            "<text x='790' y='510' text-anchor='middle' font-size='14' fill='#8a5a4a' font-family='sans-serif'>明信片</text>" +
+            postcard(742, 518, -12) +
+            postcard(778, 522, 6) +
+            postcard(812, 518, -4);
       return svg(
         "0 0 1600 900",
         "<defs>" +
@@ -469,18 +542,23 @@
           "<rect x='548' y='468' width='168' height='88' rx='8' fill='#fff6ea'/>" +
           "<path d='M548 468 l84 -40 l84 40z' fill='#f4a0ae'/>" +
           "<text x='632' y='504' text-anchor='middle' font-size='16' fill='#8a5a4a' font-family='sans-serif'>纸扇</text>" +
-          "<g class='fan-sway'>" +
-          "<path d='M572 538 q14 -20 28 0 q-14 10 -28 0' fill='#fff8ee' stroke='#e07a8a' stroke-width='2'/>" +
-          "<path d='M614 542 q14 -20 28 0 q-14 10 -28 0' fill='#ffeede' stroke='#d9a074' stroke-width='2'/>" +
-          "<path d='M656 538 q14 -20 28 0 q-14 10 -28 0' fill='#fff8ee' stroke='#6aa0c0' stroke-width='2'/>" +
+          "<g class='fan-sway' transform='translate(586,546) scale(.52)'>" +
+          uchiwa("#fff8ee", "#e07a8a") +
           "</g>" +
-          "<path class='flag-sway' d='M760 548 l42 -78 h104 l42 78z' fill='#f4a0ae'/>" +
-          "<path class='flag-sway delay' d='M960 548 l42 -78 h104 l42 78z' fill='#f2d27a'/>" +
-          "<path class='flag-sway' d='M1160 548 l36 -66 h88 l36 66z' fill='#9fd0b0'/>" +
-          "<rect x='750' y='548' width='150' height='78' fill='#fff6ea'/>" +
-          "<rect x='950' y='548' width='150' height='78' fill='#fff6ea'/>" +
-          "<rect x='1154' y='548' width='120' height='70' fill='#fff6ea'/>" +
-          "<circle cx='824' cy='578' r='12' fill='#f0c36a'/>" +
+          "<g class='fan-sway delay' transform='translate(628,550) scale(.52)'>" +
+          uchiwa("#ffeede", "#d9a074") +
+          "</g>" +
+          "<g class='fan-sway' transform='translate(670,546) scale(.52)'>" +
+          uchiwa("#fff8ee", "#6aa0c0") +
+          "</g>" +
+          cardStall +
+          "<path class='flag-sway' d='M860 548 l42 -78 h104 l42 78z' fill='#f4a0ae'/>" +
+          "<path class='flag-sway delay' d='M1040 548 l36 -70 h92 l36 70z' fill='#f2d27a'/>" +
+          "<path class='flag-sway' d='M1200 548 l32 -60 h80 l32 60z' fill='#9fd0b0'/>" +
+          "<rect x='850' y='548' width='150' height='78' fill='#fff6ea'/>" +
+          "<rect x='1030' y='548' width='130' height='78' fill='#fff6ea'/>" +
+          "<rect x='1194' y='548' width='112' height='70' fill='#fff6ea'/>" +
+          "<circle cx='924' cy='578' r='12' fill='#f0c36a'/>" +
           "<g opacity='.52'>" +
           "<ellipse cx='600' cy='600' rx='14' ry='18' fill='#ffe4d6'/>" +
           "<path d='M586 616 h28 l6 48 h-40 z' fill='#8aa0b4'/>" +
@@ -536,10 +614,12 @@
       }
       if (flags.fan === "buy") {
         extras +=
-          "<g transform='translate(1010,618) rotate(-20)'>" +
-          "<path d='M0 0 q20 -26 40 0 q-20 14 -40 0' fill='#fff6ea' stroke='#e07a8a' stroke-width='2'/>" +
-          "<rect x='17' y='0' width='5' height='26' rx='2' fill='#d9a074'/>" +
+          "<g transform='translate(1024,642) rotate(-20) scale(.58)'>" +
+          uchiwa("#fff6ea", "#e07a8a") +
           "</g>";
+      }
+      if (flags.card === "buy") {
+        extras += postcard(948, 618, -10);
       }
       return svg(
         "0 0 1600 900",
@@ -643,10 +723,12 @@
       }
       if (flags.fan === "buy") {
         extras +=
-          "<g transform='translate(688,518) rotate(-18)'>" +
-          "<path d='M0 0 q18 -22 36 0 q-18 12 -36 0' fill='#fff6ea' stroke='#e07a8a' stroke-width='2'/>" +
-          "<rect x='15' y='0' width='4' height='24' rx='2' fill='#d9a074'/>" +
+          "<g transform='translate(700,540) rotate(-18) scale(.52)'>" +
+          uchiwa("#fff6ea", "#e07a8a") +
           "</g>";
+      }
+      if (flags.card === "buy") {
+        extras += postcard(668, 512, 8);
       }
       return svg(
         "0 0 1600 900",
@@ -943,13 +1025,9 @@
       ? "<path d='M286 456 q18 46 16 108' fill='none' stroke='#f6d2c4' stroke-width='22' stroke-linecap='round'/>"
       : "<path d='M286 456 q34 50 16 104' fill='none' stroke='#f6d2c4' stroke-width='22' stroke-linecap='round'/>";
     var fan = opts.fan
-      ? "<g transform='translate(308,528) rotate(10)'>" +
+      ? "<g transform='translate(308,534) rotate(10) scale(.92)'>" +
         "<g class='fan-sway'>" +
-        "<rect x='-4' y='10' width='8' height='42' rx='3' fill='#c9896a'/>" +
-        "<ellipse cx='0' cy='-18' rx='30' ry='34' fill='#f7c1cb' stroke='#c45b6a' stroke-width='3'/>" +
-        "<path d='M-18 -18 q18 -11 36 0' fill='none' stroke='#6aa0c0' stroke-width='3'/>" +
-        "<path d='M-14 -32 q14 -8 28 0' fill='none' stroke='#f2d27a' stroke-width='3'/>" +
-        "<circle cx='0' cy='4' r='3.2' fill='#e07a8a'/>" +
+        uchiwa("#f7c1cb", "#c45b6a") +
         "</g></g>" +
         "<ellipse cx='308' cy='568' rx='13' ry='11' fill='#f6d2c4'/>" +
         "<path d='M300 564 q8 8 16 2' fill='none' stroke='#e8b8b0' stroke-width='2' stroke-linecap='round'/>"

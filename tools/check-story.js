@@ -84,8 +84,12 @@ function commandVisible(cmd, flags) {
   return true;
 }
 
-function simulate(label, flags, endings, guard) {
+function simulate(label, flags, endings, guard, memo) {
   guard = guard || { n: 0 };
+  memo = memo || {};
+  var key = label + "|" + JSON.stringify(flags || {});
+  if (memo[key]) return;
+  memo[key] = true;
   guard.n += 1;
   if (guard.n > 2000000) {
     add("simulation overflow at " + label);
@@ -104,12 +108,12 @@ function simulate(label, flags, endings, guard) {
     if (cmd.ending) endings[cmd.ending] = true;
     if (cmd.choice) {
       cmd.choice.forEach(function (opt) {
-        simulate(opt.jump, localFlags, endings, guard);
+        simulate(opt.jump, localFlags, endings, guard, memo);
       });
       return;
     }
     if (cmd.jump) {
-      simulate(cmd.jump, localFlags, endings, guard);
+      simulate(cmd.jump, localFlags, endings, guard, memo);
       return;
     }
     if (cmd.finish) return;
@@ -123,7 +127,7 @@ var reached = {};
 walk(story.start, seen, reached);
 
 var simEndings = {};
-simulate(story.start, {}, simEndings, { n: 0 });
+simulate(story.start, {}, simEndings, { n: 0 }, {});
 
 Object.keys(story.endings).forEach(function (id) {
   if (!reached[id]) add("unreachable ending: " + id);

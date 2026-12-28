@@ -181,14 +181,15 @@
         wet: !!state.wet,
         dusk: state.bg === "dusk" || state.bg === "train_evening" || state.bg === "platform_evening",
         clip: state.flags && state.flags.clip === "on",
-        fan: state.flags && state.flags.fan === "buy" && !state.wet,
-        pin: state.flags && state.flags.pin === "buy" && !state.wet,
+        fan: state.flags && state.flags.fan === "buy" && !state.wet && state.flags.bag !== "buy",
+        pin: state.flags && state.flags.pin === "buy" && !state.wet && state.flags.bag !== "buy",
         hat:
           state.flags &&
           state.flags.hat === "buy" &&
           ["market", "breakwater", "rain", "bookstore", "eaves"].indexOf(state.bg) !== -1,
         cloth: state.flags && state.flags.cloth === "buy",
-        chime: state.flags && state.flags.chime === "buy" && !state.wet
+        chime: state.flags && state.flags.chime === "buy" && !state.wet && state.flags.bag !== "buy",
+        bag: state.flags && state.flags.bag === "buy"
       });
       els.sprite.hidden = false;
       els.sprite.classList.remove("pop");

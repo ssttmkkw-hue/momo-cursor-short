@@ -82,14 +82,20 @@
     var brimRy = wet ? 22 : 13;
     var brimRx = wet ? 70 : 58;
     var drops = wet
-      ? "<circle cx='-54' cy='34' r='4.2' fill='#e8f3fb' opacity='.98'/>" +
-        "<circle cx='-20' cy='40' r='3.6' fill='#e8f3fb' opacity='.96'/>" +
-        "<circle cx='18' cy='41' r='3.8' fill='#e8f3fb' opacity='.96'/>" +
-        "<circle cx='52' cy='35' r='3.4' fill='#e8f3fb' opacity='.94'/>" +
-        "<path d='M-20 40 q2 14 0 22' fill='none' stroke='#e8f3fb' stroke-width='3' opacity='.88'/>" +
-        "<path d='M18 41 q1 13 0 20' fill='none' stroke='#e8f3fb' stroke-width='2.8' opacity='.84'/>" +
-        "<path d='M52 35 q1 10 0 16' fill='none' stroke='#e8f3fb' stroke-width='2.4' opacity='.8'/>" +
-        "<path d='M-60 30 q30 18 60 7 q28 13 58 -3' fill='none' stroke='#8f6230' stroke-width='2.8' opacity='.62'/>"
+      ? "<circle cx='-56' cy='36' r='6.2' fill='#f4fbff' opacity='1'/>" +
+        "<circle cx='-22' cy='44' r='5.6' fill='#f4fbff' opacity='1'/>" +
+        "<circle cx='16' cy='45' r='5.8' fill='#f4fbff' opacity='1'/>" +
+        "<circle cx='54' cy='37' r='5.4' fill='#f4fbff' opacity='.98'/>" +
+        "<circle cx='-8' cy='40' r='4.4' fill='#e8f3fb' opacity='.96'/>" +
+        "<circle cx='36' cy='42' r='4.2' fill='#e8f3fb' opacity='.94'/>" +
+        "<circle cx='-54' cy='34' r='2.1' fill='#ffffff' opacity='.92'/>" +
+        "<circle cx='-20' cy='42' r='1.9' fill='#ffffff' opacity='.9'/>" +
+        "<circle cx='18' cy='43' r='2' fill='#ffffff' opacity='.9'/>" +
+        "<path d='M-22 44 q2 18 0 28' fill='none' stroke='#f4fbff' stroke-width='3.6' opacity='.95'/>" +
+        "<path d='M16 45 q1 16 0 26' fill='none' stroke='#f4fbff' stroke-width='3.4' opacity='.92'/>" +
+        "<path d='M54 37 q1 14 0 22' fill='none' stroke='#e8f3fb' stroke-width='3.1' opacity='.9'/>" +
+        "<path d='M-56 36 q1 12 0 20' fill='none' stroke='#e8f3fb' stroke-width='3' opacity='.88'/>" +
+        "<path d='M-62 32 q32 20 62 8 q30 14 62 -4' fill='none' stroke='#8f6230' stroke-width='3' opacity='.68'/>"
       : "<path d='M-46 12 q10 8 22 2' fill='none' stroke='#e8c878' stroke-width='2' opacity='.7'/>";
     return (
       "<ellipse cx='0' cy='" +
@@ -149,6 +155,19 @@
       "<path d='M0 58 v9' stroke='#e07a8a' stroke-width='1.4'/>" +
       "<path d='M-4.4 67 h8.8 l-4.4 8 z' fill='#f4a0ae'/>" +
       "</g>"
+    );
+  }
+
+  function tote(fill) {
+    var cloth = fill || "#f4e2c8";
+    return (
+      "<path d='M10 16 Q10 2 24 2 Q38 2 38 16' fill='none' stroke='#c9896a' stroke-width='3.2'/>" +
+      "<path d='M4 16 h40 l-3.4 34 h-33.2 z' fill='" +
+      cloth +
+      "' stroke='#d9a074' stroke-width='2'/>" +
+      "<path d='M10 28 h28' stroke='#e07a8a' stroke-width='1.7'/>" +
+      "<circle cx='24' cy='38' r='3.2' fill='#f4a0ae'/>" +
+      "<path d='M8 18 h32' stroke='#fff8ee' stroke-width='1.4' opacity='.7'/>"
     );
   }
 
@@ -363,6 +382,17 @@
             "<g transform='translate(864,398)'><g class='chime-sway delay'>" +
             windchime() +
             "</g></g>";
+      var bagBits =
+        flags.bag === "buy"
+          ? "<g transform='translate(748,528) rotate(-8) scale(.92)'>" + tote("#f4e2c8") + "</g>"
+          : "<rect x='728' y='492' width='70' height='18' rx='4' fill='#fff8ee'/>" +
+            "<text x='763' y='505' text-anchor='middle' font-size='12' fill='#8a5a4a' font-family='sans-serif'>布袋</text>" +
+            "<g transform='translate(728,516) rotate(-10) scale(.88)'>" +
+            tote("#f4e2c8") +
+            "</g>" +
+            "<g transform='translate(760,524) rotate(8) scale(.84)'>" +
+            tote("#ffeede") +
+            "</g>";
       return svg(
         "0 0 1600 900",
         "<defs>" +
@@ -413,6 +443,7 @@
           hatBits +
           clothBits +
           chimeBits +
+          bagBits +
           "<path d='M620 430 q40 -18 80 0' fill='none' stroke='#f4a0ae' stroke-width='6'/>" +
           "<circle cx='620' cy='430' r='6' fill='#f2d27a'/>" +
           "<circle cx='700' cy='430' r='6' fill='#9fd0b0'/>"
@@ -580,6 +611,9 @@
       if (flags.chime === "buy") {
         duskFan +=
           "<g transform='translate(724,292)'><g class='chime-sway'>" + windchime() + "</g></g>";
+      }
+      if (flags.bag === "buy") {
+        duskFan += "<g transform='translate(668,336) rotate(-8) scale(.86)'>" + tote("#f4e2c8") + "</g>";
       }
       var puddleLook =
         flags.puddle === "look" || flags.puddle === "ask"
@@ -854,6 +888,9 @@
         extras +=
           "<g transform='translate(1148,598)'><g class='chime-sway'>" + windchime() + "</g></g>";
       }
+      if (flags.bag === "buy") {
+        extras += "<g transform='translate(1068,612) rotate(-6) scale(.9)'>" + tote("#f4e2c8") + "</g>";
+      }
       return svg(
         "0 0 1600 900",
         "<rect width='1600' height='900' fill='#3f4d63'/>" +
@@ -985,6 +1022,9 @@
       if (flags.chime === "buy") {
         extras +=
           "<g transform='translate(848,468)'><g class='chime-sway'>" + windchime() + "</g></g>";
+      }
+      if (flags.bag === "buy") {
+        extras += "<g transform='translate(812,508) rotate(-8) scale(.92)'>" + tote("#f4e2c8") + "</g>";
       }
       return svg(
         "0 0 1600 900",
@@ -1264,10 +1304,11 @@
       ? "<path d='M214 118 q6 -16 16 -4 q-4 12 -14 14' fill='" + hair + "'/>"
       : "<path d='M214 108 q10 -28 22 -6 q-6 14 -18 16' fill='" + hair + "'/>";
     var drops = wet
-      ? "<circle cx='168' cy='210' r='4' fill='#d7e6f2' opacity='.85'/>" +
-        "<circle cx='268' cy='198' r='3.4' fill='#d7e6f2' opacity='.8'/>" +
-        "<circle cx='150' cy='300' r='3' fill='#d7e6f2' opacity='.7'/>" +
-        "<path d='M176 268 q4 14 0 22' fill='none' stroke='#d7e6f2' stroke-width='3' opacity='.7'/>"
+      ? "<circle cx='168' cy='210' r='5.2' fill='#f4fbff' opacity='.95'/>" +
+        "<circle cx='268' cy='198' r='4.6' fill='#f4fbff' opacity='.92'/>" +
+        "<circle cx='150' cy='300' r='4.2' fill='#e8f3fb' opacity='.88'/>" +
+        "<circle cx='166' cy='208' r='1.7' fill='#ffffff' opacity='.9'/>" +
+        "<path d='M176 268 q4 16 0 26' fill='none' stroke='#f4fbff' stroke-width='3.4' opacity='.86'/>"
       : "";
     var glow = dusk
       ? "<ellipse cx='220' cy='250' rx='78' ry='90' fill='#f2a07a' opacity='.16'/>"
@@ -1278,27 +1319,29 @@
         "<circle cx='158' cy='198' r='2.4' fill='#e07a8a'/>"
       : "";
     var rightArm = opts.fan
-      ? "<path d='M286 456 q28 38 28 98' fill='none' stroke='#f6d2c4' stroke-width='22' stroke-linecap='round'/>"
-      : "<path d='M286 456 q34 50 16 104' fill='none' stroke='#f6d2c4' stroke-width='22' stroke-linecap='round'/>";
+      ? "<path d='M286 456 q36 42 42 108' fill='none' stroke='#f6d2c4' stroke-width='22' stroke-linecap='round'/>"
+      : opts.bag
+        ? "<path d='M286 456 q22 36 18 78' fill='none' stroke='#f6d2c4' stroke-width='22' stroke-linecap='round'/>"
+        : "<path d='M286 456 q34 50 16 104' fill='none' stroke='#f6d2c4' stroke-width='22' stroke-linecap='round'/>";
     var leftArm = opts.pin
-      ? "<path d='M154 456 q-42 46 -28 108' fill='none' stroke='#f6d2c4' stroke-width='22' stroke-linecap='round'/>"
+      ? "<path d='M154 456 q-52 50 -46 116' fill='none' stroke='#f6d2c4' stroke-width='22' stroke-linecap='round'/>"
       : "<path d='M154 456 q-34 50 -16 104' fill='none' stroke='#f6d2c4' stroke-width='22' stroke-linecap='round'/>";
     var fan = opts.fan
-      ? "<g transform='translate(338,538) rotate(12) scale(.88)'>" +
+      ? "<g transform='translate(356,546) rotate(16) scale(.86)'>" +
         "<g class='fan-sway'>" +
         uchiwa("#f7c1cb", "#c45b6a") +
         "</g></g>" +
-        "<ellipse cx='328' cy='566' rx='14' ry='12' fill='#f6d2c4'/>" +
-        "<path d='M318 560 q6 -8 14 -2' fill='none' stroke='#f6d2c4' stroke-width='6' stroke-linecap='round'/>" +
-        "<path d='M322 564 q8 10 16 2' fill='none' stroke='#e8b8b0' stroke-width='2.2' stroke-linecap='round'/>" +
-        "<path d='M320 570 q10 8 18 1' fill='none' stroke='#e8b8b0' stroke-width='2' stroke-linecap='round'/>" +
-        "<ellipse cx='340' cy='564' rx='4.2' ry='6.4' fill='#f6d2c4'/>"
+        "<ellipse cx='342' cy='572' rx='14' ry='12' fill='#f6d2c4'/>" +
+        "<path d='M332 566 q6 -8 14 -2' fill='none' stroke='#f6d2c4' stroke-width='6' stroke-linecap='round'/>" +
+        "<path d='M336 570 q8 10 16 2' fill='none' stroke='#e8b8b0' stroke-width='2.2' stroke-linecap='round'/>" +
+        "<path d='M334 576 q10 8 18 1' fill='none' stroke='#e8b8b0' stroke-width='2' stroke-linecap='round'/>" +
+        "<ellipse cx='354' cy='570' rx='4.2' ry='6.4' fill='#f6d2c4'/>"
       : "";
     var pin = opts.pin
-      ? "<g transform='translate(96,528) rotate(-22) scale(.84)'><g class='pin-spin'>" +
+      ? "<g transform='translate(68,542) rotate(-26) scale(.82)'><g class='pin-spin'>" +
         pinwheel("#f4a0ae", "#f2d27a") +
         "</g></g>" +
-        "<ellipse cx='112' cy='560' rx='12' ry='10' fill='#f6d2c4'/>"
+        "<ellipse cx='92' cy='572' rx='12' ry='10' fill='#f6d2c4'/>"
       : "";
     var hat = opts.hat
       ? "<g transform='translate(212," +
@@ -1313,7 +1356,12 @@
       ? "<g transform='translate(252,492) rotate(10) scale(1.28)'>" + hanky("#fff8ee") + "</g>"
       : "";
     var chime = opts.chime
-      ? "<g transform='translate(132,492) scale(1.12)'><g class='chime-sway'>" + windchime() + "</g></g>"
+      ? "<g transform='translate(78,412) scale(1.16)'><g class='chime-sway'>" + windchime() + "</g></g>"
+      : "";
+    var bag = opts.bag
+      ? "<g transform='translate(322,534) rotate(14) scale(1.16)'><g class='bag-sway'>" +
+        tote("#f4e2c8") +
+        "</g></g>"
       : "";
     return (
       '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 720" class="sprite-svg" aria-hidden="true">' +
@@ -1349,6 +1397,7 @@
       clip +
       cloth +
       chime +
+      bag +
       fan +
       pin +
       brows(e.brow) +

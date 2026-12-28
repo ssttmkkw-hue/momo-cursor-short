@@ -231,6 +231,14 @@
     tone(990, ctx.currentTime + 0.12, 0.07, "triangle", sfxGain, 0.06);
   }
 
+  function hat() {
+    resume();
+    if (!ctx || muted) return;
+    noiseBurst(ctx.currentTime, 0.06, 0.04, sfxGain);
+    tone(420, ctx.currentTime, 0.07, "triangle", sfxGain, 0.1);
+    tone(560, ctx.currentTime + 0.05, 0.08, "sine", sfxGain, 0.07);
+  }
+
   function playSfx(name) {
     if (name === "shutter") shutter();
     else if (name === "page") page();
@@ -244,6 +252,7 @@
     else if (name === "sip") sip();
     else if (name === "drip") drip();
     else if (name === "pin") pin();
+    else if (name === "hat") hat();
     else click();
   }
 
@@ -276,6 +285,7 @@
     sip: sip,
     drip: drip,
     pin: pin,
+    hat: hat,
     playSfx: playSfx,
     setMuted: setMuted,
     isMuted: isMuted

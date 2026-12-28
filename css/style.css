@@ -785,9 +785,9 @@ button {
   }
 
   #game-screen.choosing-many #sprite {
-    bottom: 400px;
-    width: min(176px, 48vw);
-    max-height: calc(100% - 490px);
+    bottom: 412px;
+    width: min(168px, 46vw);
+    max-height: calc(100% - 510px);
   }
 
   #game-screen.choosing #dialogue {

@@ -84,10 +84,18 @@ function commandVisible(cmd, flags) {
   return true;
 }
 
+function controlFlags(flags) {
+  var keep = {};
+  Object.keys(flags || {}).forEach(function (k) {
+    if (k === "close" || k === "ride") keep[k] = flags[k];
+  });
+  return keep;
+}
+
 function simulate(label, flags, endings, guard, memo) {
   guard = guard || { n: 0 };
   memo = memo || {};
-  var key = label + "|" + JSON.stringify(flags || {});
+  var key = label + "|" + JSON.stringify(controlFlags(flags));
   if (memo[key]) return;
   memo[key] = true;
   guard.n += 1;

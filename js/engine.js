@@ -182,7 +182,11 @@
         dusk: state.bg === "dusk" || state.bg === "train_evening" || state.bg === "platform_evening",
         clip: state.flags && state.flags.clip === "on",
         fan: state.flags && state.flags.fan === "buy" && !state.wet,
-        pin: state.flags && state.flags.pin === "buy" && !state.wet
+        pin: state.flags && state.flags.pin === "buy" && !state.wet,
+        hat:
+          state.flags &&
+          state.flags.hat === "buy" &&
+          ["market", "breakwater", "rain", "bookstore", "eaves"].indexOf(state.bg) !== -1
       });
       els.sprite.hidden = false;
       els.sprite.classList.remove("pop");

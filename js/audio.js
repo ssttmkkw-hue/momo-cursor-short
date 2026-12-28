@@ -208,6 +208,13 @@
     tone(540, ctx.currentTime + 0.04, 0.07, "sine", sfxGain, 0.08);
   }
 
+  function sip() {
+    resume();
+    if (!ctx || muted) return;
+    tone(740, ctx.currentTime, 0.06, "sine", sfxGain, 0.1);
+    tone(520, ctx.currentTime + 0.05, 0.08, "triangle", sfxGain, 0.08);
+  }
+
   function playSfx(name) {
     if (name === "shutter") shutter();
     else if (name === "page") page();
@@ -218,6 +225,7 @@
     else if (name === "gull") gull();
     else if (name === "fan") fan();
     else if (name === "stamp") stamp();
+    else if (name === "sip") sip();
     else click();
   }
 
@@ -247,6 +255,7 @@
     gull: gull,
     fan: fan,
     stamp: stamp,
+    sip: sip,
     playSfx: playSfx,
     setMuted: setMuted,
     isMuted: isMuted

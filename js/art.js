@@ -75,18 +75,21 @@
   }
 
   function sunhat(wet) {
-    var brim = wet ? "#c9a056" : "#f2d27a";
-    var crown = wet ? "#d4b46a" : "#ffe7a8";
-    var stroke = wet ? "#a87840" : "#d9a074";
-    var brimCy = wet ? 15 : 10;
-    var brimRy = wet ? 18 : 13;
-    var brimRx = wet ? 62 : 58;
+    var brim = wet ? "#b8883e" : "#f2d27a";
+    var crown = wet ? "#c9a056" : "#ffe7a8";
+    var stroke = wet ? "#8f6230" : "#d9a074";
+    var brimCy = wet ? 18 : 10;
+    var brimRy = wet ? 22 : 13;
+    var brimRx = wet ? 70 : 58;
     var drops = wet
-      ? "<circle cx='-30' cy='16' r='2.5' fill='#d7e6f2' opacity='.92'/>" +
-        "<circle cx='16' cy='19' r='2.1' fill='#d7e6f2' opacity='.88'/>" +
-        "<circle cx='38' cy='15' r='1.8' fill='#d7e6f2' opacity='.82'/>" +
-        "<path d='M-6 20 q2 11 0 17' fill='none' stroke='#d7e6f2' stroke-width='2.3' opacity='.78'/>" +
-        "<path d='M-42 15 q20 11 42 3 q18 7 38 -1' fill='none' stroke='#a87840' stroke-width='2.4' opacity='.55'/>"
+      ? "<circle cx='-54' cy='34' r='4.2' fill='#e8f3fb' opacity='.98'/>" +
+        "<circle cx='-20' cy='40' r='3.6' fill='#e8f3fb' opacity='.96'/>" +
+        "<circle cx='18' cy='41' r='3.8' fill='#e8f3fb' opacity='.96'/>" +
+        "<circle cx='52' cy='35' r='3.4' fill='#e8f3fb' opacity='.94'/>" +
+        "<path d='M-20 40 q2 14 0 22' fill='none' stroke='#e8f3fb' stroke-width='3' opacity='.88'/>" +
+        "<path d='M18 41 q1 13 0 20' fill='none' stroke='#e8f3fb' stroke-width='2.8' opacity='.84'/>" +
+        "<path d='M52 35 q1 10 0 16' fill='none' stroke='#e8f3fb' stroke-width='2.4' opacity='.8'/>" +
+        "<path d='M-60 30 q30 18 60 7 q28 13 58 -3' fill='none' stroke='#8f6230' stroke-width='2.8' opacity='.62'/>"
       : "<path d='M-46 12 q10 8 22 2' fill='none' stroke='#e8c878' stroke-width='2' opacity='.7'/>";
     return (
       "<ellipse cx='0' cy='" +
@@ -99,31 +102,53 @@
       brim +
       "' stroke='" +
       stroke +
-      "' stroke-width='2.2'/>" +
-      "<path d='M-30 " +
+      "' stroke-width='2.4'/>" +
+      "<path d='M-32 " +
       brimCy +
-      " C -28 -20, 28 -20, 30 " +
+      " C -30 -22, 30 -22, 32 " +
       brimCy +
       "' fill='" +
       crown +
       "' stroke='" +
       stroke +
       "' stroke-width='2.2'/>" +
-      "<path d='M-24 4 h48' stroke='" +
+      "<path d='M-26 4 h52' stroke='" +
       (wet ? "#c45b6a" : "#e07a8a") +
       "' stroke-width='4.2'/>" +
-      "<circle cx='20' cy='1' r='4.2' fill='#f4a0ae'/>" +
+      "<circle cx='22' cy='1' r='4.2' fill='#f4a0ae'/>" +
       drops
     );
   }
 
   function hanky(fill) {
+    var cloth = fill || "#fff8ee";
     return (
-      "<rect x='0' y='0' width='28' height='22' rx='3.2' fill='" +
-      (fill || "#fff8ee") +
-      "' stroke='#e07a8a' stroke-width='1.6'/>" +
-      "<path d='M4 6 h20 M4 11 h16 M4 16 h18' stroke='#f4a0ae' stroke-width='1.2'/>" +
-      "<circle cx='22' cy='16' r='2' fill='#f4a0ae'/>"
+      "<circle cx='6' cy='4' r='3.4' fill='#e07a8a'/>" +
+      "<path d='M6 7 L36 9 L34 40 L8 38 Z' fill='" +
+      cloth +
+      "' stroke='#e07a8a' stroke-width='1.8'/>" +
+      "<path d='M12 16 h18 M12 23 h16 M12 30 h17' stroke='#f4a0ae' stroke-width='1.35'/>" +
+      "<circle cx='28' cy='32' r='2.3' fill='#f4a0ae'/>" +
+      "<path d='M34 40 q7 9 2 16' fill='none' stroke='#e07a8a' stroke-width='1.5'/>" +
+      "<path d='M10 38 q4 8 -1 13' fill='none' stroke='#f4a0ae' stroke-width='1.2' opacity='.8'/>"
+    );
+  }
+
+  function windchime() {
+    return (
+      "<g>" +
+      "<circle cx='0' cy='0' r='3.6' fill='#e07a8a'/>" +
+      "<path d='M0 3.6 v7' stroke='#c9896a' stroke-width='1.6'/>" +
+      "<ellipse cx='0' cy='14' rx='11' ry='4.2' fill='#f2d27a' stroke='#d9a074' stroke-width='1.4'/>" +
+      "<path d='M-8 17 v24' stroke='#9fd0b0' stroke-width='2.3' stroke-linecap='round'/>" +
+      "<path d='M0 17 v30' stroke='#f4a0ae' stroke-width='2.3' stroke-linecap='round'/>" +
+      "<path d='M8 17 v22' stroke='#c7b0ea' stroke-width='2.3' stroke-linecap='round'/>" +
+      "<rect x='-10.4' y='39' width='5' height='11' rx='1.2' fill='#9fd0b0'/>" +
+      "<rect x='-2.5' y='45' width='5' height='13' rx='1.2' fill='#f4a0ae'/>" +
+      "<rect x='5.4' y='37' width='5' height='11' rx='1.2' fill='#c7b0ea'/>" +
+      "<path d='M0 58 v9' stroke='#e07a8a' stroke-width='1.4'/>" +
+      "<path d='M-4.4 67 h8.8 l-4.4 8 z' fill='#f4a0ae'/>" +
+      "</g>"
     );
   }
 
@@ -318,15 +343,26 @@
             "</g>";
       var clothBits =
         flags.cloth === "buy"
-          ? "<g transform='translate(918,548) rotate(-8)'>" + hanky("#fff8ee") + "</g>"
-          : "<rect x='888' y='500' width='70' height='18' rx='4' fill='#fff8ee'/>" +
-            "<text x='923' y='513' text-anchor='middle' font-size='12' fill='#8a5a4a' font-family='sans-serif'>手帕</text>" +
-            "<g transform='translate(892,528) rotate(-10)'>" +
+          ? "<g transform='translate(918,528) rotate(-8) scale(.92)'>" + hanky("#fff8ee") + "</g>"
+          : "<rect x='888' y='492' width='70' height='18' rx='4' fill='#fff8ee'/>" +
+            "<text x='923' y='505' text-anchor='middle' font-size='12' fill='#8a5a4a' font-family='sans-serif'>手帕</text>" +
+            "<g transform='translate(888,516) rotate(-10) scale(.86)'>" +
             hanky("#fff8ee") +
             "</g>" +
-            "<g transform='translate(918,536) rotate(8)'>" +
+            "<g transform='translate(918,524) rotate(8) scale(.86)'>" +
             hanky("#ffeede") +
             "</g>";
+      var chimeBits =
+        flags.chime === "buy"
+          ? "<g transform='translate(848,392)'><g class='chime-sway'>" + windchime() + "</g></g>"
+          : "<rect x='812' y='368' width='70' height='18' rx='4' fill='#fff8ee'/>" +
+            "<text x='847' y='381' text-anchor='middle' font-size='12' fill='#8a5a4a' font-family='sans-serif'>风铃</text>" +
+            "<g transform='translate(828,394)'><g class='chime-sway'>" +
+            windchime() +
+            "</g></g>" +
+            "<g transform='translate(864,398)'><g class='chime-sway delay'>" +
+            windchime() +
+            "</g></g>";
       return svg(
         "0 0 1600 900",
         "<defs>" +
@@ -376,6 +412,7 @@
           pinBits +
           hatBits +
           clothBits +
+          chimeBits +
           "<path d='M620 430 q40 -18 80 0' fill='none' stroke='#f4a0ae' stroke-width='6'/>" +
           "<circle cx='620' cy='430' r='6' fill='#f2d27a'/>" +
           "<circle cx='700' cy='430' r='6' fill='#9fd0b0'/>"
@@ -538,7 +575,11 @@
           "</g>";
       }
       if (flags.cloth === "buy") {
-        duskFan += "<g transform='translate(688,342) rotate(10)'>" + hanky("#fff8ee") + "</g>";
+        duskFan += "<g transform='translate(688,328) rotate(10) scale(.9)'>" + hanky("#fff8ee") + "</g>";
+      }
+      if (flags.chime === "buy") {
+        duskFan +=
+          "<g transform='translate(724,292)'><g class='chime-sway'>" + windchime() + "</g></g>";
       }
       var puddleLook =
         flags.puddle === "look" || flags.puddle === "ask"
@@ -807,7 +848,11 @@
           "</g>";
       }
       if (flags.cloth === "buy") {
-        extras += "<g transform='translate(1096,628) rotate(8)'>" + hanky("#fff8ee") + "</g>";
+        extras += "<g transform='translate(1096,612) rotate(8) scale(.88)'>" + hanky("#fff8ee") + "</g>";
+      }
+      if (flags.chime === "buy") {
+        extras +=
+          "<g transform='translate(1148,598)'><g class='chime-sway'>" + windchime() + "</g></g>";
       }
       return svg(
         "0 0 1600 900",
@@ -935,7 +980,11 @@
           "</g>";
       }
       if (flags.cloth === "buy") {
-        extras += "<g transform='translate(792,528) rotate(6)'>" + hanky("#fff8ee") + "</g>";
+        extras += "<g transform='translate(792,512) rotate(6) scale(.9)'>" + hanky("#fff8ee") + "</g>";
+      }
+      if (flags.chime === "buy") {
+        extras +=
+          "<g transform='translate(848,468)'><g class='chime-sway'>" + windchime() + "</g></g>";
       }
       return svg(
         "0 0 1600 900",
@@ -1252,12 +1301,19 @@
         "<ellipse cx='112' cy='560' rx='12' ry='10' fill='#f6d2c4'/>"
       : "";
     var hat = opts.hat
-      ? "<g transform='translate(212,110) rotate(-12) scale(.84)'>" +
+      ? "<g transform='translate(212," +
+        (opts.wet ? 102 : 110) +
+        ") rotate(-12) scale(" +
+        (opts.wet ? 1.02 : 0.84) +
+        ")'>" +
         sunhat(!!opts.wet) +
         "</g>"
       : "";
     var cloth = opts.cloth
-      ? "<g transform='translate(246,512) rotate(14)'>" + hanky("#fff8ee") + "</g>"
+      ? "<g transform='translate(252,492) rotate(10) scale(1.28)'>" + hanky("#fff8ee") + "</g>"
+      : "";
+    var chime = opts.chime
+      ? "<g transform='translate(132,492) scale(1.12)'><g class='chime-sway'>" + windchime() + "</g></g>"
       : "";
     return (
       '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 720" class="sprite-svg" aria-hidden="true">' +
@@ -1292,6 +1348,7 @@
       "<path d='M303 182 q10 18 2 30' fill='none' stroke='#c43d55' stroke-width='3'/>" +
       clip +
       cloth +
+      chime +
       fan +
       pin +
       brows(e.brow) +

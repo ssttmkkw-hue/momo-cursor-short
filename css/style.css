@@ -269,6 +269,16 @@ button {
   animation-delay: 0.4s;
 }
 
+.chime-sway {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  animation: sway 2.6s ease-in-out infinite;
+}
+
+.chime-sway.delay {
+  animation-delay: 0.7s;
+}
+
 .puddle-shine {
   animation: lamp 2.8s ease-in-out infinite;
 }
@@ -703,6 +713,7 @@ button {
   .gull,
   .fan-sway,
   .pin-spin,
+  .chime-sway,
   .puddle-shine,
   .window-lights,
   .lamp-glow,

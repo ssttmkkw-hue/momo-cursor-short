@@ -247,6 +247,14 @@
     tone(480, ctx.currentTime + 0.05, 0.08, "sine", sfxGain, 0.06);
   }
 
+  function chime() {
+    resume();
+    if (!ctx || muted) return;
+    tone(1174, ctx.currentTime, 0.16, "sine", sfxGain, 0.16);
+    tone(1568, ctx.currentTime + 0.07, 0.2, "triangle", sfxGain, 0.12);
+    tone(1318, ctx.currentTime + 0.16, 0.22, "sine", sfxGain, 0.1);
+  }
+
   function playSfx(name) {
     if (name === "shutter") shutter();
     else if (name === "page") page();
@@ -262,6 +270,7 @@
     else if (name === "pin") pin();
     else if (name === "hat") hat();
     else if (name === "cloth") cloth();
+    else if (name === "chime") chime();
     else click();
   }
 
@@ -296,6 +305,7 @@
     pin: pin,
     hat: hat,
     cloth: cloth,
+    chime: chime,
     playSfx: playSfx,
     setMuted: setMuted,
     isMuted: isMuted

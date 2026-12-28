@@ -75,18 +75,55 @@
   }
 
   function sunhat(wet) {
-    var brim = wet ? "#e0c48a" : "#f2d27a";
-    var crown = wet ? "#ead7a0" : "#ffe7a8";
+    var brim = wet ? "#c9a056" : "#f2d27a";
+    var crown = wet ? "#d4b46a" : "#ffe7a8";
+    var stroke = wet ? "#a87840" : "#d9a074";
+    var brimCy = wet ? 15 : 10;
+    var brimRy = wet ? 18 : 13;
+    var brimRx = wet ? 62 : 58;
+    var drops = wet
+      ? "<circle cx='-30' cy='16' r='2.5' fill='#d7e6f2' opacity='.92'/>" +
+        "<circle cx='16' cy='19' r='2.1' fill='#d7e6f2' opacity='.88'/>" +
+        "<circle cx='38' cy='15' r='1.8' fill='#d7e6f2' opacity='.82'/>" +
+        "<path d='M-6 20 q2 11 0 17' fill='none' stroke='#d7e6f2' stroke-width='2.3' opacity='.78'/>" +
+        "<path d='M-42 15 q20 11 42 3 q18 7 38 -1' fill='none' stroke='#a87840' stroke-width='2.4' opacity='.55'/>"
+      : "<path d='M-46 12 q10 8 22 2' fill='none' stroke='#e8c878' stroke-width='2' opacity='.7'/>";
     return (
-      "<ellipse cx='0' cy='10' rx='58' ry='13' fill='" +
+      "<ellipse cx='0' cy='" +
+      brimCy +
+      "' rx='" +
+      brimRx +
+      "' ry='" +
+      brimRy +
+      "' fill='" +
       brim +
-      "' stroke='#d9a074' stroke-width='2.2'/>" +
-      "<path d='M-30 10 C -28 -20, 28 -20, 30 10' fill='" +
+      "' stroke='" +
+      stroke +
+      "' stroke-width='2.2'/>" +
+      "<path d='M-30 " +
+      brimCy +
+      " C -28 -20, 28 -20, 30 " +
+      brimCy +
+      "' fill='" +
       crown +
-      "' stroke='#d9a074' stroke-width='2.2'/>" +
-      "<path d='M-24 4 h48' stroke='#e07a8a' stroke-width='4.2'/>" +
+      "' stroke='" +
+      stroke +
+      "' stroke-width='2.2'/>" +
+      "<path d='M-24 4 h48' stroke='" +
+      (wet ? "#c45b6a" : "#e07a8a") +
+      "' stroke-width='4.2'/>" +
       "<circle cx='20' cy='1' r='4.2' fill='#f4a0ae'/>" +
-      "<path d='M-46 12 q10 8 22 2' fill='none' stroke='#e8c878' stroke-width='2' opacity='.7'/>"
+      drops
+    );
+  }
+
+  function hanky(fill) {
+    return (
+      "<rect x='0' y='0' width='28' height='22' rx='3.2' fill='" +
+      (fill || "#fff8ee") +
+      "' stroke='#e07a8a' stroke-width='1.6'/>" +
+      "<path d='M4 6 h20 M4 11 h16 M4 16 h18' stroke='#f4a0ae' stroke-width='1.2'/>" +
+      "<circle cx='22' cy='16' r='2' fill='#f4a0ae'/>"
     );
   }
 
@@ -279,6 +316,17 @@
             "<g transform='translate(640,534) scale(.34)'>" +
             sunhat(false) +
             "</g>";
+      var clothBits =
+        flags.cloth === "buy"
+          ? "<g transform='translate(918,548) rotate(-8)'>" + hanky("#fff8ee") + "</g>"
+          : "<rect x='888' y='500' width='70' height='18' rx='4' fill='#fff8ee'/>" +
+            "<text x='923' y='513' text-anchor='middle' font-size='12' fill='#8a5a4a' font-family='sans-serif'>手帕</text>" +
+            "<g transform='translate(892,528) rotate(-10)'>" +
+            hanky("#fff8ee") +
+            "</g>" +
+            "<g transform='translate(918,536) rotate(8)'>" +
+            hanky("#ffeede") +
+            "</g>";
       return svg(
         "0 0 1600 900",
         "<defs>" +
@@ -327,6 +375,7 @@
           fanBits +
           pinBits +
           hatBits +
+          clothBits +
           "<path d='M620 430 q40 -18 80 0' fill='none' stroke='#f4a0ae' stroke-width='6'/>" +
           "<circle cx='620' cy='430' r='6' fill='#f2d27a'/>" +
           "<circle cx='700' cy='430' r='6' fill='#9fd0b0'/>"
@@ -487,6 +536,9 @@
           "<g transform='translate(648,318) rotate(-12) scale(.5)'>" +
           sunhat(false) +
           "</g>";
+      }
+      if (flags.cloth === "buy") {
+        duskFan += "<g transform='translate(688,342) rotate(10)'>" + hanky("#fff8ee") + "</g>";
       }
       var puddleLook =
         flags.puddle === "look" || flags.puddle === "ask"
@@ -754,6 +806,9 @@
           sunhat(false) +
           "</g>";
       }
+      if (flags.cloth === "buy") {
+        extras += "<g transform='translate(1096,628) rotate(8)'>" + hanky("#fff8ee") + "</g>";
+      }
       return svg(
         "0 0 1600 900",
         "<rect width='1600' height='900' fill='#3f4d63'/>" +
@@ -878,6 +933,9 @@
           "<g transform='translate(768,536) rotate(-8) scale(.4)'>" +
           sunhat(false) +
           "</g>";
+      }
+      if (flags.cloth === "buy") {
+        extras += "<g transform='translate(792,528) rotate(6)'>" + hanky("#fff8ee") + "</g>";
       }
       return svg(
         "0 0 1600 900",
@@ -1166,9 +1224,9 @@
       ? "<ellipse cx='220' cy='250' rx='78' ry='90' fill='#f2a07a' opacity='.16'/>"
       : "";
     var clip = opts.clip
-      ? "<ellipse cx='168' cy='188' rx='11' ry='8' fill='#f4e2c8' stroke='#d9a074' stroke-width='2'/>" +
-        "<path d='M160 188 q8 -8 16 0' fill='none' stroke='#c9a07a' stroke-width='2'/>" +
-        "<circle cx='168' cy='188' r='2.4' fill='#e07a8a'/>"
+      ? "<ellipse cx='158' cy='198' rx='11' ry='8' fill='#f4e2c8' stroke='#d9a074' stroke-width='2'/>" +
+        "<path d='M150 198 q8 -8 16 0' fill='none' stroke='#c9a07a' stroke-width='2'/>" +
+        "<circle cx='158' cy='198' r='2.4' fill='#e07a8a'/>"
       : "";
     var rightArm = opts.fan
       ? "<path d='M286 456 q28 38 28 98' fill='none' stroke='#f6d2c4' stroke-width='22' stroke-linecap='round'/>"
@@ -1194,9 +1252,12 @@
         "<ellipse cx='112' cy='560' rx='12' ry='10' fill='#f6d2c4'/>"
       : "";
     var hat = opts.hat
-      ? "<g transform='translate(220,128) rotate(-6) scale(.92)'>" +
+      ? "<g transform='translate(212,110) rotate(-12) scale(.84)'>" +
         sunhat(!!opts.wet) +
         "</g>"
+      : "";
+    var cloth = opts.cloth
+      ? "<g transform='translate(246,512) rotate(14)'>" + hanky("#fff8ee") + "</g>"
       : "";
     return (
       '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 720" class="sprite-svg" aria-hidden="true">' +
@@ -1226,10 +1287,11 @@
       "'/>" +
       hat +
       ahoge +
-      "<rect x='282' y='156' width='14' height='14' rx='3' fill='#d9a74f'/>" +
-      "<circle cx='289' cy='163' r='5' fill='none' stroke='#c43d55' stroke-width='3'/>" +
-      "<path d='M289 168 q10 18 2 30' fill='none' stroke='#c43d55' stroke-width='3'/>" +
+      "<rect x='296' y='170' width='14' height='14' rx='3' fill='#d9a74f'/>" +
+      "<circle cx='303' cy='177' r='5' fill='none' stroke='#c43d55' stroke-width='3'/>" +
+      "<path d='M303 182 q10 18 2 30' fill='none' stroke='#c43d55' stroke-width='3'/>" +
       clip +
+      cloth +
       fan +
       pin +
       brows(e.brow) +

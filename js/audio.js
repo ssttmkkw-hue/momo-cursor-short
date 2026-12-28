@@ -239,6 +239,14 @@
     tone(560, ctx.currentTime + 0.05, 0.08, "sine", sfxGain, 0.07);
   }
 
+  function cloth() {
+    resume();
+    if (!ctx || muted) return;
+    noiseBurst(ctx.currentTime, 0.08, 0.035, sfxGain);
+    tone(360, ctx.currentTime, 0.07, "triangle", sfxGain, 0.08);
+    tone(480, ctx.currentTime + 0.05, 0.08, "sine", sfxGain, 0.06);
+  }
+
   function playSfx(name) {
     if (name === "shutter") shutter();
     else if (name === "page") page();
@@ -253,6 +261,7 @@
     else if (name === "drip") drip();
     else if (name === "pin") pin();
     else if (name === "hat") hat();
+    else if (name === "cloth") cloth();
     else click();
   }
 
@@ -286,6 +295,7 @@
     drip: drip,
     pin: pin,
     hat: hat,
+    cloth: cloth,
     playSfx: playSfx,
     setMuted: setMuted,
     isMuted: isMuted

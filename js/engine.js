@@ -186,7 +186,8 @@
         hat:
           state.flags &&
           state.flags.hat === "buy" &&
-          ["market", "breakwater", "rain", "bookstore", "eaves"].indexOf(state.bg) !== -1
+          ["market", "breakwater", "rain", "bookstore", "eaves"].indexOf(state.bg) !== -1,
+        cloth: state.flags && state.flags.cloth === "buy"
       });
       els.sprite.hidden = false;
       els.sprite.classList.remove("pop");

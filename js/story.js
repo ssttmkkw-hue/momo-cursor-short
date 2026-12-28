@@ -113,7 +113,7 @@
 
       station_ride: [
         { bg: "station", char: "momo", expr: "gentle" },
-        { name: "桃音", expr: "gentle", text: "老板，到了以后要是风太大，你就说。我可以把发夹借你……不对，发夹只有一个。" },
+        { name: "桃音", expr: "gentle", text: "老板，到了以后要是风太大，你就说。我可以把心锁发夹借你……不对，那个只有一个。" },
         { name: "我", text: "你自己戴着就好。" },
         { name: "桃音", expr: "smile", text: "那你负责把我被吹乱的呆毛按回去。搭档的工作。" },
         { name: "我", text: "这工作以前可没有。" },
@@ -191,7 +191,7 @@
         { bg: "seaside_arrive", char: "momo", expr: "smile" },
         { name: "我", text: "买一把。风这么大，头发也需要一点帮手。" },
         { name: "桃音", expr: "proud", text: "搭档考虑得很周到。本爱神批准这项物资。" },
-        { text: "她把纸扇展开又合上，扇骨轻轻响了一下。风再过来时，她先把台历按住，再用扇面挡了一下刘海。" },
+        { text: "她把纸扇展开又合上，扇骨轻轻响了一下。风再过来时，她先把台历按住，再用扇面挡了一下刘海。", sfx: "fan" },
         { name: "桃音", expr: "gentle", text: "有用。呆毛暂时没有被吹成海藻。" },
         { jump: "market" }
       ],
@@ -209,11 +209,11 @@
       seaside_fan_ask: [
         { flag: { fan: "buy" } },
         { bg: "seaside_arrive", char: "momo", expr: "surprised" },
-        { name: "我", text: "你想买就买。今天是你圈的日子。" },
+        { name: "我", text: "你想买就买。扇子你自己挑。" },
         { name: "桃音", expr: "surprised", text: "连纸扇也交给我？" },
         { name: "我", text: "一把扇子而已。" },
         { name: "桃音", expr: "proud", text: "那本爱神宣布：买。考察需要防风装备。" },
-        { text: "她把硬币数得很整齐，接过纸扇以后先对着海扇了两下，又把扇面转过来给我看那几道歪歪的浪。" },
+        { text: "她把硬币数得很整齐，接过纸扇以后先对着海扇了两下，又把扇面转过来给我看那几道歪歪的浪。", sfx: "fan" },
         { name: "桃音", expr: "smile", text: "你看，浪画得也不圆。跟我的太阳是同一种风格。" },
         { jump: "market" }
       ],
@@ -264,7 +264,7 @@
         { name: "摊主", text: "晚上那份我给你们留着。雨要是来了，就放在棚子底下。" },
         { name: "桃音", expr: "surprised", text: "会下雨吗？" },
         { name: "摊主", text: "海边嘛。说不准。" },
-        { jump: "rain" }
+        { jump: "breakwater" }
       ],
 
       path_stroll: [
@@ -285,7 +285,7 @@
         { name: "我", text: "你倒是很会安排。" },
         { name: "桃音", expr: "smile", text: "那当然。休息日也是可以有节奏的。" },
         { name: "桃音", expr: "think", text: "不过节奏里最好还是有布丁。没有的话，我会申请重来。" },
-        { jump: "rain" }
+        { jump: "breakwater" }
       ],
 
       path_photo: [
@@ -303,12 +303,67 @@
         { name: "桃音", expr: "smile", text: "这次不用练习。你看，我说对了吧。" },
         { name: "我", text: "回去再看。先去买布丁，不然考察对象要抗议了。" },
         { name: "桃音", expr: "proud", text: "考察对象批准。" },
+        { jump: "breakwater" }
+      ],
+
+      breakwater: [
+        { bg: "breakwater", char: "momo", expr: "look", bgm: "market" },
+        { text: "集市再往前一点，就是防波堤。浪拍在石头上，比车站那边更近。", sfx: "wind" },
+        { name: "桃音", expr: "excited", text: "好近！浪都动手了。考察可以写：海比照片吵，也比照片湿。" },
+        { when: { fan: "buy" }, name: "桃音", expr: "proud", text: "纸扇还在。风过来的时候，我可以先挡一下，再看浪。" },
+        { when: { fan: "skip" }, name: "桃音", expr: "pout", text: "没买扇子。风一过来，我就得先按头发，浪只能看一半。" },
+        { when: { first: "pudding" }, name: "桃音", expr: "gentle", text: "下午那份布丁还在胃里。现在看海，正好消化考察成果。" },
+        { when: { first: "stroll" }, text: "她按了按外套口袋，确认贝壳发夹还在，才把视线放回堤边的小摊。" },
+        { when: { first: "photo" }, name: "桃音", expr: "smile", text: "刚才那张照片里有风。这里的风更大，先不拍，免得又歪。" },
+        { text: "堤边支着一个贝壳摊。有一只被掏空的大海螺，摊主说贴在耳边能听见海。" },
+        { name: "桃音", expr: "think", text: "老板，先看浪，还是先听贝壳？也可以让我选。" },
+        {
+          choice: [
+            { text: "先去防波堤看看。", jump: "walk_look" },
+            { text: "先听一听贝壳。", jump: "walk_shell" },
+            { text: "你想先做什么。", jump: "walk_ask" }
+          ]
+        }
+      ],
+
+      walk_look: [
+        { flag: { walk: "look" } },
+        { bg: "breakwater", char: "momo", expr: "look" },
+        { name: "我", text: "先去防波堤看看。贝壳跑不掉。" },
+        { name: "桃音", expr: "surprised", text: "浪也不会跑掉吗？" },
+        { name: "我", text: "浪会走。所以先看这一下。" },
+        { text: "她站到能看见浪根的地方，头发被吹起来。看了一会儿，才小声说原来海会一下一下地过来。" },
+        { name: "桃音", expr: "gentle", text: "考察记下了。海不是一张图，是会过来的。" },
+        { jump: "rain" }
+      ],
+
+      walk_shell: [
+        { flag: { walk: "shell" } },
+        { bg: "breakwater", char: "momo", expr: "think" },
+        { name: "我", text: "先听一听贝壳。你不是说以前只能看。" },
+        { name: "桃音", expr: "surprised", text: "连海螺也交给考察？" },
+        { text: "她把海螺贴到耳边，呆毛跟着风晃。听了一会儿，眼睛亮了一下，又立刻装成很专业的样子。" },
+        { name: "桃音", expr: "proud", text: "听见了。呼——呼——。像有人把海装进壳里。" },
+        { name: "我", text: "那是海，还是风？" },
+        { name: "桃音", expr: "tease", text: "都算。样本合格。壳我先不买，今天口袋已经够忙了。" },
+        { jump: "rain" }
+      ],
+
+      walk_ask: [
+        { flag: { walk: "ask" } },
+        { bg: "breakwater", char: "momo", expr: "surprised" },
+        { name: "我", text: "你想先做什么。堤上的事先按你的来。" },
+        { name: "桃音", expr: "surprised", text: "连防波堤也交给我？" },
+        { name: "我", text: "看浪还是听壳，都只是一会儿。" },
+        { name: "桃音", expr: "proud", text: "那本爱神宣布：先听贝壳。海可以看，壳里的海要自己确认。" },
+        { text: "她把海螺贴到耳边，听完以后把壳放回摊上，又回头看了一眼浪。" },
+        { name: "桃音", expr: "smile", text: "听见了。外面的海比较吵，壳里的比较乖。两种都记下。" },
         { jump: "rain" }
       ],
 
       rain: [
         { bg: "rain", char: "momo", expr: "surprised", bgm: "rain", wet: true },
-        { text: "走到防波堤附近时，云一下子压低。雨点先是试探，随后密得像有人把整片海倒过来。" },
+        { text: "我们还在防波堤附近。云一下子压低。雨点先是试探，随后密得像有人把整片海倒过来。" },
         { name: "桃音", expr: "surprised", text: "糟糕，我明明查过天气的。" },
         { name: "我", text: "海边的天气变得快。先找地方躲。" },
         { name: "桃音", expr: "flustered", text: "计划被打乱了……实地考察也会遇到这种事吗？" },
@@ -371,7 +426,7 @@
       path_listen: [
         { flag: { second: "listen" } },
         { bg: "eaves", char: "momo", expr: "surprised", bgm: "rain", wet: true },
-        { name: "我", text: "你想去哪就去哪。今天是你圈的日子。" },
+        { name: "我", text: "你想去哪就去哪。雨里的事先按你的来。" },
         { name: "桃音", expr: "surprised", text: "交给我？" },
         { name: "我", text: "你不是爱神吗。这种小事总该会。" },
         { name: "桃音", expr: "proud", text: "哼，这种激将法对我有用。" },
@@ -429,7 +484,7 @@
       after_corn_ask: [
         { flag: { corn: "eat" } },
         { bg: "dusk", char: "momo", expr: "surprised", bgm: "dusk", wet: true },
-        { name: "我", text: "你想吃就买。今天是你圈的日子。" },
+        { name: "我", text: "你想吃就买。副菜也算考察。" },
         { name: "桃音", expr: "surprised", text: "连副菜也交给我？" },
         { name: "我", text: "一根玉米而已。" },
         { name: "桃音", expr: "proud", text: "那本爱神宣布：先买。热的要趁热验收。" },
@@ -515,6 +570,9 @@
         { when: { second: "listen" }, name: "桃音", expr: "shy", text: "谢谢你下午问我。那一会儿雨，我还记得。" },
         { when: { second: "eaves" }, name: "桃音", expr: "look", text: "屋檐下那一会儿，原来也可以算进休息日。" },
         { when: { arrive: "look" }, name: "桃音", expr: "look", text: "出站时先看的那一眼海，现在变成黄昏了。同一片，颜色不一样。" },
+        { when: { walk: "look" }, name: "桃音", expr: "gentle", text: "下午在堤上看的那一下浪，现在慢下来了。海还是会过来，只是不那么急。" },
+        { when: { walk: "shell" }, name: "桃音", expr: "think", text: "那只海螺我还记得。海原来可以装进那么小的地方。" },
+        { when: { walk: "ask" }, name: "桃音", expr: "smile", text: "堤上是我选的。壳里的海，和外面的海，我都记下了。" },
         { name: "桃音", expr: "proud", text: "好吃的东西要一起吃。这条规矩，从第一次人形那天就有了。" },
         { name: "我", text: "记得。" },
         { name: "桃音", expr: "soft", text: "老板，今天过得……" },
@@ -677,6 +735,9 @@
         { when: { corn: "later" }, name: "桃音", expr: "think", text: "烤玉米还记在心里。今天没吃到，也不用马上补上。" },
         { when: { first: "stroll" }, name: "桃音", expr: "smile", text: "发夹还在。风没有把它吹走，及格。" },
         { when: { fan: "buy" }, name: "桃音", expr: "proud", text: "纸扇也还在。防风装备验收完毕。" },
+        { when: { walk: "look" }, name: "桃音", expr: "look", text: "堤上那一下浪，也算进今天了。" },
+        { when: { walk: "shell" }, name: "桃音", expr: "think", text: "海螺没有买。听见过，也算考察过了。" },
+        { when: { walk: "ask" }, name: "桃音", expr: "smile", text: "防波堤是我选的。回程也可以记得这一点。" },
         { when: { close: "empty" }, name: "桃音", expr: "gentle", text: "台历还空着。这样就好。空白可以一起带回去。" },
         { when: { close: "caramel" }, name: "桃音", expr: "proud", text: "焦糖的约定已经记下了。下次还要这个口味。" },
         { when: { close: "photo" }, name: "桃音", expr: "shy", text: "照片在我这儿。这次不用你转发，我自己存的。" },

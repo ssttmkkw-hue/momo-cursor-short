@@ -17,6 +17,7 @@
     bookstore: "海边旧书店　雨中",
     eaves: "屋檐下　雨中",
     dusk: "海边　黄昏",
+    breakwater: "防波堤　午后",
     seaside_arrive: "海边车站　午后",
     platform_evening: "回程月台　黄昏",
     train_evening: "回程电车　黄昏",

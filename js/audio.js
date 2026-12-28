@@ -192,6 +192,14 @@
     tone(740, ctx.currentTime + 0.1, 0.16, "triangle", sfxGain, 0.08);
   }
 
+  function fan() {
+    resume();
+    if (!ctx || muted) return;
+    noiseBurst(ctx.currentTime, 0.07, 0.05, sfxGain);
+    tone(620, ctx.currentTime, 0.05, "triangle", sfxGain, 0.08);
+    tone(480, ctx.currentTime + 0.05, 0.06, "sine", sfxGain, 0.06);
+  }
+
   function playSfx(name) {
     if (name === "shutter") shutter();
     else if (name === "page") page();
@@ -200,6 +208,7 @@
     else if (name === "train") train();
     else if (name === "wind") wind();
     else if (name === "gull") gull();
+    else if (name === "fan") fan();
     else click();
   }
 
@@ -227,6 +236,7 @@
     train: train,
     wind: wind,
     gull: gull,
+    fan: fan,
     playSfx: playSfx,
     setMuted: setMuted,
     isMuted: isMuted

@@ -295,6 +295,14 @@
     tone(280, ctx.currentTime + 0.07, 0.1, "sine", sfxGain, 0.07);
   }
 
+  function lantern() {
+    resume();
+    if (!ctx || muted) return;
+    tone(392, ctx.currentTime, 0.12, "sine", sfxGain, 0.08);
+    tone(523, ctx.currentTime + 0.08, 0.16, "triangle", sfxGain, 0.07);
+    tone(659, ctx.currentTime + 0.16, 0.18, "sine", sfxGain, 0.05);
+  }
+
   function playSfx(name) {
     if (name === "shutter") shutter();
     else if (name === "page") page();
@@ -316,6 +324,7 @@
     else if (name === "pebble") pebble();
     else if (name === "boat") boat();
     else if (name === "squid") squid();
+    else if (name === "lantern") lantern();
     else click();
   }
 
@@ -356,6 +365,7 @@
     pebble: pebble,
     boat: boat,
     squid: squid,
+    lantern: lantern,
     playSfx: playSfx,
     setMuted: setMuted,
     isMuted: isMuted

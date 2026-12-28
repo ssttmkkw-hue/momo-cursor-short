@@ -302,6 +302,16 @@ button {
   animation: boatbob 3.4s ease-in-out infinite;
 }
 
+.lantern-glow {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  animation: lamp 2.8s ease-in-out infinite;
+}
+
+.lantern-glow.delay {
+  animation-delay: 0.8s;
+}
+
 .puddle-shine {
   animation: lamp 2.8s ease-in-out infinite;
 }
@@ -751,6 +761,7 @@ button {
   .mark-sway,
   .pebble-shine,
   .boat-bob,
+  .lantern-glow,
   .puddle-shine,
   .window-lights,
   .lamp-glow,
@@ -838,6 +849,20 @@ button {
     max-height: calc(100% - 510px);
   }
 
+  #game-screen[data-bg="dusk"].choosing-many #sprite {
+    left: 64%;
+    width: min(148px, 40vw);
+  }
+
+  #game-screen[data-bg="train_evening"] #sprite {
+    z-index: 3;
+  }
+
+  #game-screen[data-bg="train_evening"].choosing #sprite {
+    bottom: 368px;
+    width: min(176px, 48vw);
+  }
+
   #game-screen.choosing #dialogue {
     min-height: 120px;
   }
@@ -888,5 +913,18 @@ button {
   #game-screen.choosing-many #sprite {
     height: min(42vh, 380px);
     bottom: 188px;
+  }
+
+  #game-screen[data-bg="dusk"].choosing-many #sprite {
+    right: 4%;
+    height: min(38vh, 340px);
+  }
+
+  #game-screen[data-bg="train_evening"] #bg {
+    z-index: 1;
+  }
+
+  #game-screen[data-bg="train_evening"] #sprite {
+    z-index: 3;
   }
 }

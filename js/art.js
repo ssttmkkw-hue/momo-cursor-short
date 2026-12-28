@@ -220,6 +220,23 @@
     );
   }
 
+  function paperlantern(lit) {
+    var glow = lit !== false;
+    return (
+      "<path d='M0 -16 v8' stroke='#c9896a' stroke-width='1.8'/>" +
+      "<ellipse cx='0' cy='-16' rx='3.2' ry='2.2' fill='#e07a8a'/>" +
+      "<ellipse cx='0' cy='6' rx='13' ry='16' fill='" +
+      (glow ? "#ffe1a0" : "#f6e2c4") +
+      "' stroke='#d9a074' stroke-width='1.7'/>" +
+      "<path d='M-10 0 h20 M-11 8 h22 M-10 16 h20' stroke='#e8b45a' stroke-width='1.15' opacity='.8'/>" +
+      "<circle cx='0' cy='7' r='4.2' fill='" +
+      (glow ? "#fff6c8" : "#fff8ee") +
+      "' opacity='.9'/>" +
+      "<path d='M0 22 v8' stroke='#e07a8a' stroke-width='1.5'/>" +
+      "<path d='M-3.4 30 h6.8 l-3.4 6 z' fill='#f4a0ae'/>"
+    );
+  }
+
   function postcard(x, y, rot) {
     return (
       "<g transform='translate(" +
@@ -681,20 +698,35 @@
       }
       if (flags.stone === "keep") {
         duskFan +=
-          "<g class='pebble-shine' transform='translate(608,386) scale(1.78)'>" +
+          "<g class='pebble-shine' transform='translate(598,368) scale(1.86)'>" +
           pebble("#d8c09a") +
           "</g>";
       }
       if (flags.boat === "keep") {
         duskFan +=
-          "<g transform='translate(712,352) rotate(-10) scale(1.7)'>" +
+          "<g transform='translate(648,326) rotate(-10) scale(1.78)'>" +
           paperboat("#fff8ee") +
           "</g>";
       } else {
         duskFan +=
-          "<g class='boat-bob' transform='translate(652,528) rotate(-8) scale(1.9)'>" +
+          "<g class='boat-bob' transform='translate(618,404) rotate(-8) scale(1.9)'>" +
           paperboat("#fff8ee") +
           "</g>";
+      }
+      duskFan +=
+        "<g transform='translate(808,228)'><g class='lantern-glow'>" +
+        paperlantern(true) +
+        "</g></g>" +
+        "<g transform='translate(838,236)'><g class='lantern-glow delay'>" +
+        paperlantern(true) +
+        "</g></g>" +
+        "<rect x='792' y='194' width='62' height='16' rx='4' fill='#fff8ee'/>" +
+        "<text x='823' y='206' text-anchor='middle' font-size='11' fill='#8a5a4a' font-family='sans-serif'>纸灯</text>";
+      if (flags.lantern === "buy") {
+        duskFan +=
+          "<g transform='translate(676,312)'><g class='lantern-glow'>" +
+          paperlantern(true) +
+          "</g></g>";
       }
       duskFan +=
         "<rect x='758' y='328' width='118' height='78' rx='8' fill='#fff6ea'/>" +
@@ -706,7 +738,7 @@
         "</g>";
       if (flags.squid === "eat") {
         duskFan +=
-          "<g transform='translate(652,394) rotate(12) scale(1.05)'>" +
+          "<g transform='translate(688,392) rotate(12) scale(1.05)'>" +
           squidskewer() +
           "</g>";
       }
@@ -1026,13 +1058,19 @@
         extras += "<g transform='translate(1124,428) rotate(-8) scale(1.05)'>" + bookmark("#fff8ee") + "</g>";
       }
       if (flags.stone === "keep") {
-        extras += "<g transform='translate(1168,468) scale(1.28)'>" + pebble("#d8c09a") + "</g>";
+        extras += "<g transform='translate(1168,448) scale(1.28)'>" + pebble("#d8c09a") + "</g>";
       }
       if (flags.boat === "keep") {
         extras +=
-          "<g transform='translate(1204,456) rotate(-10) scale(1.08)'>" +
+          "<g transform='translate(1204,448) rotate(-10) scale(1.08)'>" +
           paperboat("#fff8ee") +
           "</g>";
+      }
+      if (flags.lantern === "buy") {
+        extras +=
+          "<g transform='translate(1248,428)'><g class='lantern-glow'>" +
+          paperlantern(true) +
+          "</g></g>";
       }
       return svg(
         "0 0 1600 900",
@@ -1056,13 +1094,14 @@
           "<path d='M1150 290 C 1158 258, 1196 256, 1204 290' fill='#4a3d38'/>" +
           "</g>" +
           "<rect x='140' y='430' width='1320' height='18' rx='4' fill='#c9a888'/>" +
+          extras +
+          "<rect x='140' y='442' width='1320' height='10' rx='3' fill='#c4a07e'/>" +
           "<rect x='140' y='560' width='1320' height='180' rx='16' fill='#d9b48a'/>" +
           "<rect x='200' y='600' width='280' height='100' rx='12' fill='#c9896a'/>" +
           "<rect x='1120' y='600' width='280' height='100' rx='12' fill='#c9896a'/>" +
           "<rect x='700' y='40' width='200' height='28' rx='8' fill='#8aa0b4'/>" +
           "<rect x='760' y='612' width='80' height='54' rx='6' fill='#fff8ee' stroke='#e0b48a'/>" +
-          "<circle cx='800' cy='636' r='10' fill='none' stroke='#e07a8a' stroke-width='3'/>" +
-          extras
+          "<circle cx='800' cy='636' r='10' fill='none' stroke='#e07a8a' stroke-width='3'/>"
       );
     },
     platform_evening: function () {
@@ -1187,6 +1226,12 @@
           "<g transform='translate(936,536) rotate(-8) scale(1.12)'>" +
           paperboat("#fff8ee") +
           "</g>";
+      }
+      if (flags.lantern === "buy") {
+        extras +=
+          "<g transform='translate(972,518)'><g class='lantern-glow'>" +
+          paperlantern(false) +
+          "</g></g>";
       }
       return svg(
         "0 0 1600 900",
@@ -1531,6 +1576,11 @@
         bookmark("#fff8ee") +
         "</g></g>"
       : "";
+    var lantern = opts.lantern
+      ? "<g transform='translate(322,404) scale(1.08)'><g class='lantern-glow'>" +
+        paperlantern(true) +
+        "</g></g>"
+      : "";
     return (
       '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 720" class="sprite-svg" aria-hidden="true">' +
       "<ellipse cx='220' cy='692' rx='118' ry='16' fill='rgba(80,40,40,.16)'/>" +
@@ -1565,6 +1615,7 @@
       clip +
       cloth +
       chime +
+      lantern +
       bag +
       mark +
       fan +

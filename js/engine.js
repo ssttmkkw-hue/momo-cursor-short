@@ -139,6 +139,7 @@
     if (!id) return;
     var changed = state.bg !== id;
     state.bg = id;
+    $("game-screen").setAttribute("data-bg", id);
     els.bg.innerHTML = ART.background(id, { flags: state.flags || {} });
     if (changed) {
       els.bg.classList.remove("swap");
@@ -190,7 +191,8 @@
         cloth: state.flags && state.flags.cloth === "buy",
         chime: state.flags && state.flags.chime === "buy" && !state.wet && state.flags.bag !== "buy",
         bag: state.flags && state.flags.bag === "buy",
-        mark: state.flags && state.flags.mark === "buy"
+        mark: state.flags && state.flags.mark === "buy",
+        lantern: state.flags && state.flags.lantern === "buy"
       });
       els.sprite.hidden = false;
       els.sprite.classList.remove("pop");

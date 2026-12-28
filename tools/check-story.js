@@ -91,7 +91,7 @@ function simulate(label, flags, endings, guard, memo) {
   if (memo[key]) return;
   memo[key] = true;
   guard.n += 1;
-  if (guard.n > 2000000) {
+  if (guard.n > 8000000) {
     add("simulation overflow at " + label);
     return;
   }

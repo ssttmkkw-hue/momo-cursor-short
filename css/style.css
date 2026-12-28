@@ -259,6 +259,20 @@ button {
   animation: sway 2.8s ease-in-out infinite;
 }
 
+.pin-spin {
+  transform-box: fill-box;
+  transform-origin: 50% 42%;
+  animation: pinspin 2.4s linear infinite;
+}
+
+.pin-spin.delay {
+  animation-delay: 0.4s;
+}
+
+.puddle-shine {
+  animation: lamp 2.8s ease-in-out infinite;
+}
+
 .sea-wave.delay {
   animation-delay: 1.1s;
 }
@@ -670,6 +684,15 @@ button {
   }
 }
 
+@keyframes pinspin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   #sprite,
   #sprite.pop,
@@ -679,6 +702,8 @@ button {
   .sea-wave,
   .gull,
   .fan-sway,
+  .pin-spin,
+  .puddle-shine,
   .window-lights,
   .lamp-glow,
   #bg.swap,

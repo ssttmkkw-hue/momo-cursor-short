@@ -181,7 +181,8 @@
         wet: !!state.wet,
         dusk: state.bg === "dusk" || state.bg === "train_evening" || state.bg === "platform_evening",
         clip: state.flags && state.flags.clip === "on",
-        fan: state.flags && state.flags.fan === "buy" && !state.wet
+        fan: state.flags && state.flags.fan === "buy" && !state.wet,
+        pin: state.flags && state.flags.pin === "buy" && !state.wet
       });
       els.sprite.hidden = false;
       els.sprite.classList.remove("pop");

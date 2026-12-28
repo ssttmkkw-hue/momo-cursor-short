@@ -57,6 +57,23 @@
     );
   }
 
+  function pinwheel(c1, c2) {
+    return (
+      "<g>" +
+      "<path d='M0 0 L0 -22 L14 -8 Z' fill='" +
+      (c1 || "#f4a0ae") +
+      "'/>" +
+      "<path d='M0 0 L22 0 L8 14 Z' fill='" +
+      (c2 || "#f2d27a") +
+      "'/>" +
+      "<path d='M0 0 L0 22 L-14 8 Z' fill='#9fd0b0'/>" +
+      "<path d='M0 0 L-22 0 L-8 -14 Z' fill='#c7b0ea'/>" +
+      "<circle cx='0' cy='0' r='3.2' fill='#fff8ee' stroke='#c45b6a' stroke-width='1.4'/>" +
+      "<rect x='-1.6' y='3' width='3.2' height='28' rx='1.4' fill='#c9896a'/>" +
+      "</g>"
+    );
+  }
+
   function postcard(x, y, rot) {
     return (
       "<g transform='translate(" +
@@ -222,6 +239,19 @@
       var benchSit = flags.rest === "sit"
         ? "<ellipse cx='792' cy='628' rx='11' ry='8' fill='#f4e2c8' stroke='#d9a074' stroke-width='1.6'/>"
         : "";
+      var pinBits =
+        flags.pin === "buy"
+          ? "<g transform='translate(636,492)'><g class='pin-spin'>" +
+            pinwheel("#f4a0ae", "#f2d27a") +
+            "</g></g>"
+          : "<rect x='598' y='448' width='70' height='18' rx='4' fill='#fff8ee'/>" +
+            "<text x='633' y='461' text-anchor='middle' font-size='12' fill='#8a5a4a' font-family='sans-serif'>风车</text>" +
+            "<g transform='translate(618,492)'><g class='pin-spin'>" +
+            pinwheel("#f4a0ae", "#f2d27a") +
+            "</g></g>" +
+            "<g transform='translate(648,496)'><g class='pin-spin delay'>" +
+            pinwheel("#9fd0b0", "#c7b0ea") +
+            "</g></g>";
       return svg(
         "0 0 1600 900",
         "<defs>" +
@@ -268,6 +298,7 @@
           "<path d='M970 646 h22 l5 38 h-32 z' fill='#c9a07a'/>" +
           "</g>" +
           fanBits +
+          pinBits +
           "<path d='M620 430 q40 -18 80 0' fill='none' stroke='#f4a0ae' stroke-width='6'/>" +
           "<circle cx='620' cy='430' r='6' fill='#f2d27a'/>" +
           "<circle cx='700' cy='430' r='6' fill='#9fd0b0'/>"
@@ -399,16 +430,16 @@
       var duskFan = "";
       if (flags.fan === "buy") {
         duskFan =
-          "<g transform='translate(756,458) rotate(-24) scale(.64)'>" +
+          "<g transform='translate(756,408) rotate(-24) scale(.64)'>" +
           uchiwa("#f7c1cb", "#c45b6a") +
           "</g>";
       }
       if (flags.card === "buy") {
-        duskFan += postcard(792, 442, 10);
+        duskFan += postcard(792, 392, 10);
       }
       if (flags.lemon === "share") {
         duskFan +=
-          "<g transform='translate(668,428)'>" +
+          "<g transform='translate(668,378)'>" +
           "<rect x='0' y='10' width='28' height='40' rx='6' fill='#f7e7a0' stroke='#c9896a' stroke-width='2.4'/>" +
           "<ellipse cx='14' cy='10' rx='14' ry='5.2' fill='#fff6c8' stroke='#d9a074' stroke-width='1.4'/>" +
           "<ellipse cx='14' cy='23' rx='8.5' ry='4.2' fill='#f2d27a' opacity='.75'/>" +
@@ -417,12 +448,25 @@
           "<circle cx='8' cy='21' r='1.7' fill='#fff8ee' opacity='.8'/>" +
           "</g>";
       }
+      if (flags.pin === "buy") {
+        duskFan +=
+          "<g transform='translate(812,392)'><g class='pin-spin'>" +
+          pinwheel("#f4a0ae", "#f2d27a") +
+          "</g></g>";
+      }
       var puddleLook =
         flags.puddle === "look" || flags.puddle === "ask"
-          ? "<ellipse cx='628' cy='492' rx='9' ry='12' fill='#ffe4d6' opacity='.5'/>" +
-            "<ellipse cx='650' cy='494' rx='8' ry='11' fill='#f6d2c4' opacity='.5'/>" +
-            "<path d='M620 476 C 624 458, 640 456, 644 476' fill='#f0b4c8' opacity='.4'/>" +
-            "<path d='M644 478 C 648 462, 660 460, 664 478' fill='#4a3d38' opacity='.35'/>"
+          ? "<ellipse class='puddle-shine' cx='640' cy='448' rx='88' ry='18' fill='#9ec0d0' opacity='.58'/>" +
+            "<ellipse cx='622' cy='444' rx='12' ry='15' fill='#ffe4d6' opacity='.78'/>" +
+            "<ellipse cx='656' cy='446' rx='11' ry='14' fill='#f6d2c4' opacity='.78'/>" +
+            "<path d='M608 430 C 612 408, 636 406, 640 430' fill='#f0b4c8' opacity='.78'/>" +
+            "<path d='M646 432 C 650 412, 670 410, 674 432' fill='#4a3d38' opacity='.62'/>" +
+            "<path d='M612 456 h20 l5 18 h-28 z' fill='#fff6ee' opacity='.62'/>" +
+            "<path d='M648 458 h18 l4 16 h-26 z' fill='#d9c4b0' opacity='.58'/>" +
+            "<circle cx='618' cy='442' r='1.6' fill='#5a3a32' opacity='.7'/>" +
+            "<circle cx='628' cy='442' r='1.6' fill='#5a3a32' opacity='.7'/>" +
+            "<circle cx='652' cy='444' r='1.5' fill='#5a3a32' opacity='.65'/>" +
+            "<circle cx='661' cy='444' r='1.5' fill='#5a3a32' opacity='.65'/>"
           : "";
       return svg(
         "0 0 1600 900",
@@ -431,37 +475,37 @@
           "</defs><rect width='1600' height='900' fill='url(#" +
           g.id +
           ")'/>" +
-          "<circle cx='910' cy='198' r='70' fill='#ffe1a0'/>" +
-          "<circle cx='910' cy='198' r='108' fill='#ffe1a0' opacity='.2'/>" +
-          "<path d='M620 248 q90 -70 180 0' fill='none' stroke='#f4a0ae' stroke-width='5' opacity='.28'/>" +
-          "<path d='M632 256 q78 -58 156 0' fill='none' stroke='#f2d27a' stroke-width='4' opacity='.22'/>" +
-          "<ellipse class='sea-wave' cx='800' cy='368' rx='940' ry='86' fill='#6f97b0'/>" +
-          "<ellipse class='sea-wave delay' cx='800' cy='418' rx='940' ry='64' fill='#4f7f9a'/>" +
-          "<ellipse cx='910' cy='408' rx='70' ry='14' fill='#ffe1a0' opacity='.35'/>" +
-          "<rect x='0' y='478' width='1600' height='422' fill='#d8b48a'/>" +
-          "<rect x='0' y='458' width='1600' height='28' fill='#c49a74'/>" +
-          "<circle cx='640' cy='432' r='8' fill='#ffe7a8'/>" +
-          "<circle cx='760' cy='424' r='8' fill='#ffe7a8'/>" +
-          "<circle cx='900' cy='428' r='8' fill='#ffe7a8'/>" +
-          "<ellipse cx='640' cy='498' rx='78' ry='16' fill='#8fb0c0' opacity='.42'/>" +
-          "<ellipse cx='900' cy='512' rx='92' ry='15' fill='#8fb0c0' opacity='.32'/>" +
+          "<circle cx='910' cy='168' r='70' fill='#ffe1a0'/>" +
+          "<circle cx='910' cy='168' r='108' fill='#ffe1a0' opacity='.2'/>" +
+          "<path d='M620 218 q90 -70 180 0' fill='none' stroke='#f4a0ae' stroke-width='5' opacity='.28'/>" +
+          "<path d='M632 226 q78 -58 156 0' fill='none' stroke='#f2d27a' stroke-width='4' opacity='.22'/>" +
+          "<ellipse class='sea-wave' cx='800' cy='338' rx='940' ry='86' fill='#6f97b0'/>" +
+          "<ellipse class='sea-wave delay' cx='800' cy='388' rx='940' ry='64' fill='#4f7f9a'/>" +
+          "<ellipse cx='910' cy='378' rx='70' ry='14' fill='#ffe1a0' opacity='.35'/>" +
+          "<rect x='0' y='428' width='1600' height='472' fill='#d8b48a'/>" +
+          "<rect x='0' y='408' width='1600' height='28' fill='#c49a74'/>" +
+          "<circle cx='640' cy='392' r='8' fill='#ffe7a8'/>" +
+          "<circle cx='760' cy='384' r='8' fill='#ffe7a8'/>" +
+          "<circle cx='900' cy='388' r='8' fill='#ffe7a8'/>" +
+          "<ellipse cx='640' cy='448' rx='78' ry='16' fill='#8fb0c0' opacity='.42'/>" +
+          "<ellipse cx='900' cy='458' rx='92' ry='15' fill='#8fb0c0' opacity='.32'/>" +
           puddleLook +
-          "<rect x='688' y='458' width='200' height='18' rx='6' fill='#c9896a'/>" +
-          "<rect x='700' y='476' width='12' height='28' fill='#b98462'/>" +
-          "<rect x='864' y='476' width='12' height='28' fill='#b98462'/>" +
-          "<rect x='676' y='446' width='224' height='12' rx='4' fill='#d9a074'/>" +
-          "<circle cx='714' cy='442' r='18' fill='#f0c36a'/>" +
-          "<ellipse cx='714' cy='432' rx='14' ry='6' fill='#c9843a'/>" +
-          "<ellipse cx='714' cy='426' rx='10' ry='4' fill='#e8b45a'/>" +
-          "<rect x='848' y='412' width='148' height='88' rx='8' fill='#fff6ea'/>" +
-          "<path d='M848 412 l74 -40 l74 40z' fill='#f2d27a'/>" +
-          "<rect x='888' y='438' width='68' height='20' rx='4' fill='#e8b45a'/>" +
-          "<text x='922' y='453' text-anchor='middle' font-size='13' fill='#8a5a4a' font-family='sans-serif'>玉米</text>" +
+          "<rect x='688' y='408' width='200' height='20' rx='6' fill='#c9896a'/>" +
+          "<rect x='700' y='428' width='12' height='30' fill='#b98462'/>" +
+          "<rect x='864' y='428' width='12' height='30' fill='#b98462'/>" +
+          "<rect x='676' y='394' width='224' height='14' rx='4' fill='#d9a074'/>" +
+          "<circle cx='714' cy='390' r='18' fill='#f0c36a'/>" +
+          "<ellipse cx='714' cy='380' rx='14' ry='6' fill='#c9843a'/>" +
+          "<ellipse cx='714' cy='374' rx='10' ry='4' fill='#e8b45a'/>" +
+          "<rect x='848' y='362' width='148' height='88' rx='8' fill='#fff6ea'/>" +
+          "<path d='M848 362 l74 -40 l74 40z' fill='#f2d27a'/>" +
+          "<rect x='888' y='388' width='68' height='20' rx='4' fill='#e8b45a'/>" +
+          "<text x='922' y='403' text-anchor='middle' font-size='13' fill='#8a5a4a' font-family='sans-serif'>玉米</text>" +
           "<g opacity='.42'>" +
-          "<ellipse cx='640' cy='492' rx='14' ry='17' fill='#ffe4d6'/>" +
-          "<path d='M628 508 h26 l6 48 h-38 z' fill='#c9896a'/>" +
-          "<ellipse cx='980' cy='496' rx='13' ry='16' fill='#f6d2c4'/>" +
-          "<path d='M968 510 h24 l6 46 h-36 z' fill='#8aa0b4'/>" +
+          "<ellipse cx='640' cy='442' rx='14' ry='17' fill='#ffe4d6'/>" +
+          "<path d='M628 458 h26 l6 48 h-38 z' fill='#c9896a'/>" +
+          "<ellipse cx='980' cy='446' rx='13' ry='16' fill='#f6d2c4'/>" +
+          "<path d='M968 460 h24 l6 46 h-36 z' fill='#8aa0b4'/>" +
           "</g>" +
           duskFan
       );
@@ -664,6 +708,12 @@
         extras +=
           "<rect x='978' y='628' width='16' height='26' rx='4' fill='#f7e7a0' stroke='#d9a074' stroke-width='2'/>";
       }
+      if (flags.pin === "buy") {
+        extras +=
+          "<g transform='translate(1008,628)'><g class='pin-spin'>" +
+          pinwheel("#f4a0ae", "#f2d27a") +
+          "</g></g>";
+      }
       return svg(
         "0 0 1600 900",
         "<rect width='1600' height='900' fill='#3f4d63'/>" +
@@ -776,6 +826,12 @@
       if (flags.lemon === "share") {
         extras +=
           "<rect x='688' y='524' width='16' height='26' rx='4' fill='#f7e7a0' stroke='#d9a074' stroke-width='2'/>";
+      }
+      if (flags.pin === "buy") {
+        extras +=
+          "<g transform='translate(736,528)'><g class='pin-spin'>" +
+          pinwheel("#f4a0ae", "#f2d27a") +
+          "</g></g>";
       }
       return svg(
         "0 0 1600 900",
@@ -1082,6 +1138,12 @@
         "<path d='M298 562 q10 8 18 1' fill='none' stroke='#e8b8b0' stroke-width='2' stroke-linecap='round'/>" +
         "<ellipse cx='318' cy='556' rx='4.2' ry='6.4' fill='#f6d2c4'/>"
       : "";
+    var pin = opts.pin
+      ? "<g transform='translate(132,548) rotate(-16) scale(.86)'><g class='pin-spin'>" +
+        pinwheel("#f4a0ae", "#f2d27a") +
+        "</g></g>" +
+        "<ellipse cx='138' cy='572' rx='12' ry='10' fill='#f6d2c4'/>"
+      : "";
     return (
       '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 720" class="sprite-svg" aria-hidden="true">' +
       "<ellipse cx='220' cy='692' rx='118' ry='16' fill='rgba(80,40,40,.16)'/>" +
@@ -1114,6 +1176,7 @@
       "<path d='M289 168 q10 18 2 30' fill='none' stroke='#c43d55' stroke-width='3'/>" +
       clip +
       fan +
+      pin +
       brows(e.brow) +
       eyes(e.eye) +
       mouth(e.mouth) +

@@ -403,7 +403,7 @@ button {
 }
 
 .choice-btn {
-  background: rgba(255, 248, 242, 0.86);
+  background: rgba(255, 248, 242, 0.94);
   border: 2px solid #f0b4bc;
   color: var(--ink);
   text-align: left;

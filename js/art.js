@@ -210,6 +210,16 @@
     );
   }
 
+  function squidskewer() {
+    return (
+      "<path d='M-16 2 q8 -10 18 -2 q8 8 16 0' fill='none' stroke='#c45b4a' stroke-width='3.2' stroke-linecap='round'/>" +
+      "<ellipse cx='-8' cy='-1' rx='7' ry='4.4' fill='#e8a070' stroke='#b86a48' stroke-width='1.2'/>" +
+      "<ellipse cx='6' cy='1' rx='6.4' ry='4' fill='#f0b080' stroke='#b86a48' stroke-width='1.2'/>" +
+      "<circle cx='-10' cy='-2' r='1.3' fill='#5a3a32'/>" +
+      "<path d='M14 2 L28 8' stroke='#c9896a' stroke-width='2.2' stroke-linecap='round'/>"
+    );
+  }
+
   function postcard(x, y, rot) {
     return (
       "<g transform='translate(" +
@@ -671,19 +681,33 @@
       }
       if (flags.stone === "keep") {
         duskFan +=
-          "<g class='pebble-shine' transform='translate(638,378) scale(1.78)'>" +
+          "<g class='pebble-shine' transform='translate(608,386) scale(1.78)'>" +
           pebble("#d8c09a") +
           "</g>";
       }
       if (flags.boat === "keep") {
         duskFan +=
-          "<g transform='translate(676,368) rotate(-10) scale(1.7)'>" +
+          "<g transform='translate(712,352) rotate(-10) scale(1.7)'>" +
           paperboat("#fff8ee") +
           "</g>";
       } else {
         duskFan +=
           "<g class='boat-bob' transform='translate(652,528) rotate(-8) scale(1.9)'>" +
           paperboat("#fff8ee") +
+          "</g>";
+      }
+      duskFan +=
+        "<rect x='758' y='328' width='118' height='78' rx='8' fill='#fff6ea'/>" +
+        "<path d='M758 328 l59 -32 l59 32z' fill='#e8a070'/>" +
+        "<rect x='786' y='350' width='62' height='18' rx='4' fill='#f0c090'/>" +
+        "<text x='817' y='363' text-anchor='middle' font-size='12' fill='#8a5a4a' font-family='sans-serif'>鱿鱼</text>" +
+        "<g transform='translate(792,384) rotate(-8) scale(.92)'>" +
+        squidskewer() +
+        "</g>";
+      if (flags.squid === "eat") {
+        duskFan +=
+          "<g transform='translate(652,394) rotate(12) scale(1.05)'>" +
+          squidskewer() +
           "</g>";
       }
       var puddleLook =
@@ -933,74 +957,80 @@
       var extras = "";
       if (flags.seat === "water") {
         extras +=
-          "<rect x='868' y='628' width='22' height='40' rx='6' fill='#d7e6f2' stroke='#8aa0b4' stroke-width='3'/>" +
-          "<rect x='898' y='632' width='22' height='36' rx='6' fill='#d7e6f2' stroke='#8aa0b4' stroke-width='3'/>";
+          "<rect x='868' y='448' width='22' height='40' rx='6' fill='#d7e6f2' stroke='#8aa0b4' stroke-width='3'/>" +
+          "<rect x='898' y='452' width='22' height='36' rx='6' fill='#d7e6f2' stroke='#8aa0b4' stroke-width='3'/>";
       }
       if (flags.corn === "eat") {
         extras +=
-          "<rect x='930' y='648' width='54' height='10' rx='4' fill='#e8b45a'/>" +
-          "<ellipse cx='984' cy='652' rx='10' ry='6' fill='#c9843a'/>";
+          "<rect x='930' y='468' width='54' height='10' rx='4' fill='#e8b45a'/>" +
+          "<ellipse cx='984' cy='472' rx='10' ry='6' fill='#c9843a'/>";
+      }
+      if (flags.squid === "eat") {
+        extras +=
+          "<g transform='translate(812,458) rotate(-8) scale(1.05)'>" +
+          squidskewer() +
+          "</g>";
       }
       if (flags.close === "caramel") {
         extras +=
-          "<ellipse cx='700' cy='648' rx='28' ry='12' fill='#fff6ea'/>" +
-          "<ellipse cx='700' cy='638' rx='18' ry='10' fill='#f0c36a'/>" +
-          "<ellipse cx='700' cy='632' rx='16' ry='4' fill='#c9843a'/>";
+          "<ellipse cx='700' cy='468' rx='28' ry='12' fill='#fff6ea'/>" +
+          "<ellipse cx='700' cy='458' rx='18' ry='10' fill='#f0c36a'/>" +
+          "<ellipse cx='700' cy='452' rx='16' ry='4' fill='#c9843a'/>";
       }
       if (flags.close === "photo") {
         extras +=
-          "<rect x='680' y='618' width='36' height='52' rx='6' fill='#4a3d38'/>" +
-          "<rect x='686' y='626' width='24' height='32' rx='2' fill='#f2a888'/>";
+          "<rect x='680' y='438' width='36' height='52' rx='6' fill='#4a3d38'/>" +
+          "<rect x='686' y='446' width='24' height='32' rx='2' fill='#f2a888'/>";
       }
       if (flags.clip === "on") {
         extras +=
-          "<ellipse cx='848' cy='628' rx='12' ry='8' fill='#f4e2c8' stroke='#d9a074' stroke-width='2'/>" +
-          "<circle cx='848' cy='628' r='2.2' fill='#e07a8a'/>";
+          "<ellipse cx='848' cy='448' rx='12' ry='8' fill='#f4e2c8' stroke='#d9a074' stroke-width='2'/>" +
+          "<circle cx='848' cy='448' r='2.2' fill='#e07a8a'/>";
       }
       if (flags.fan === "buy") {
         extras +=
-          "<g transform='translate(1024,642) rotate(-20) scale(.58)'>" +
+          "<g transform='translate(1024,462) rotate(-20) scale(.58)'>" +
           uchiwa("#fff6ea", "#e07a8a") +
           "</g>";
       }
       if (flags.card === "buy") {
-        extras += postcard(948, 618, -10);
+        extras += postcard(948, 438, -10);
       }
       if (flags.lemon === "share") {
         extras +=
-          "<rect x='978' y='628' width='16' height='26' rx='4' fill='#f7e7a0' stroke='#d9a074' stroke-width='2'/>";
+          "<rect x='978' y='448' width='16' height='26' rx='4' fill='#f7e7a0' stroke='#d9a074' stroke-width='2'/>";
       }
       if (flags.pin === "buy") {
         extras +=
-          "<g transform='translate(1008,628)'><g class='pin-spin'>" +
+          "<g transform='translate(1008,448)'><g class='pin-spin'>" +
           pinwheel("#f4a0ae", "#f2d27a") +
           "</g></g>";
       }
       if (flags.hat === "buy") {
         extras +=
-          "<g transform='translate(1068,636) rotate(-10) scale(.42)'>" +
+          "<g transform='translate(1068,456) rotate(-10) scale(.42)'>" +
           sunhat(false) +
           "</g>";
       }
       if (flags.cloth === "buy") {
-        extras += "<g transform='translate(1096,612) rotate(8) scale(.88)'>" + hanky("#fff8ee") + "</g>";
+        extras += "<g transform='translate(1096,432) rotate(8) scale(.88)'>" + hanky("#fff8ee") + "</g>";
       }
       if (flags.chime === "buy") {
         extras +=
-          "<g transform='translate(1148,598)'><g class='chime-sway'>" + windchime() + "</g></g>";
+          "<g transform='translate(1148,418)'><g class='chime-sway'>" + windchime() + "</g></g>";
       }
       if (flags.bag === "buy") {
-        extras += "<g transform='translate(1068,612) rotate(-6) scale(.9)'>" + tote("#f4e2c8") + "</g>";
+        extras += "<g transform='translate(1068,432) rotate(-6) scale(.9)'>" + tote("#f4e2c8") + "</g>";
       }
       if (flags.mark === "buy") {
-        extras += "<g transform='translate(1124,608) rotate(-8) scale(1.05)'>" + bookmark("#fff8ee") + "</g>";
+        extras += "<g transform='translate(1124,428) rotate(-8) scale(1.05)'>" + bookmark("#fff8ee") + "</g>";
       }
       if (flags.stone === "keep") {
-        extras += "<g transform='translate(1168,648) scale(1.28)'>" + pebble("#d8c09a") + "</g>";
+        extras += "<g transform='translate(1168,468) scale(1.28)'>" + pebble("#d8c09a") + "</g>";
       }
       if (flags.boat === "keep") {
         extras +=
-          "<g transform='translate(1204,636) rotate(-10) scale(1.08)'>" +
+          "<g transform='translate(1204,456) rotate(-10) scale(1.08)'>" +
           paperboat("#fff8ee") +
           "</g>";
       }
@@ -1025,6 +1055,7 @@
           "<path d='M1058 286 C 1066 250, 1110 248, 1118 286' fill='#f0b4c8'/>" +
           "<path d='M1150 290 C 1158 258, 1196 256, 1204 290' fill='#4a3d38'/>" +
           "</g>" +
+          "<rect x='140' y='430' width='1320' height='18' rx='4' fill='#c9a888'/>" +
           "<rect x='140' y='560' width='1320' height='180' rx='16' fill='#d9b48a'/>" +
           "<rect x='200' y='600' width='280' height='100' rx='12' fill='#c9896a'/>" +
           "<rect x='1120' y='600' width='280' height='100' rx='12' fill='#c9896a'/>" +
@@ -1103,6 +1134,12 @@
       }
       if (flags.corn === "eat") {
         extras += "<rect x='600' y='552' width='40' height='8' rx='3' fill='#e8b45a'/>";
+      }
+      if (flags.squid === "eat") {
+        extras +=
+          "<g transform='translate(648,548) rotate(-10) scale(.92)'>" +
+          squidskewer() +
+          "</g>";
       }
       if (flags.fan === "buy") {
         extras +=

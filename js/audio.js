@@ -287,6 +287,14 @@
     tone(390, ctx.currentTime + 0.06, 0.09, "triangle", sfxGain, 0.07);
   }
 
+  function squid() {
+    resume();
+    if (!ctx || muted) return;
+    noiseBurst(ctx.currentTime, 0.11, 0.045, sfxGain);
+    tone(210, ctx.currentTime, 0.08, "triangle", sfxGain, 0.09);
+    tone(280, ctx.currentTime + 0.07, 0.1, "sine", sfxGain, 0.07);
+  }
+
   function playSfx(name) {
     if (name === "shutter") shutter();
     else if (name === "page") page();
@@ -307,6 +315,7 @@
     else if (name === "mark") mark();
     else if (name === "pebble") pebble();
     else if (name === "boat") boat();
+    else if (name === "squid") squid();
     else click();
   }
 
@@ -346,6 +355,7 @@
     mark: mark,
     pebble: pebble,
     boat: boat,
+    squid: squid,
     playSfx: playSfx,
     setMuted: setMuted,
     isMuted: isMuted

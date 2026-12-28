@@ -451,7 +451,7 @@
         { flag: { pin: "skip" } },
         { bg: "market", char: "momo", expr: "pout" },
         { name: "我", text: "先不买。摊上转着，也看得见。" },
-        { name: "桃音", expr: "pout", text: "哼。那我就站在这儿看一会儿。看见过，也算把今天的风记下了。" },
+        { name: "桃音", expr: "pout", text: "哼。那我就站在这儿看一会儿。风车转着，我也不用把它买走。" },
         { name: "我", text: "看完再走，也来得及。" },
         { name: "桃音", expr: "tease", text: "行。不靠风车，也能记住今天的风。" },
         { jump: "market_hat" }
@@ -740,7 +740,7 @@
         { flag: { stone: "skip" } },
         { bg: "breakwater", char: "momo", expr: "pout" },
         { name: "我", text: "先不捡。海边的石子，看见过也算。" },
-        { name: "桃音", expr: "pout", text: "哼。那我就看一眼。看见过，也算把退潮记下了。" },
+        { name: "桃音", expr: "pout", text: "哼。那我就看一眼。退潮留下的，不一定都要带走。" },
         { name: "我", text: "看完再走，也来得及。" },
         { name: "桃音", expr: "tease", text: "行。不靠石子，也能记住今天退潮的地方。" },
         { jump: "breakwater" }
@@ -987,17 +987,17 @@
         { name: "桃音", expr: "gentle", text: "船头歪着。跟我台历上的太阳是亲戚。" },
         { when: { bag: "buy" }, name: "桃音", expr: "proud", text: "不进袋子。袋子装买来的。这只先放口袋，等纸干一点。" },
         { text: "她把纸船托在掌心，等水滴完，才轻轻放进外套口袋。" },
-        { jump: "after_corn" }
+        { jump: "after_squid" }
       ],
 
       boat_skip: [
         { flag: { boat: "skip" } },
         { bg: "dusk", char: "momo", expr: "pout", bgm: "dusk", wet: true },
-        { name: "我", text: "让它继续漂着。看见过，也算数。" },
+        { name: "我", text: "让它继续漂着。纸船又不是必须带回去的。" },
         { name: "桃音", expr: "pout", text: "哼。那我就看一眼。它自己会漂，我不用催它。" },
         { name: "我", text: "看完再走，也来得及。" },
         { name: "桃音", expr: "tease", text: "行。不靠纸船，也能记住雨停以后的水洼。" },
-        { jump: "after_corn" }
+        { jump: "after_squid" }
       ],
 
       boat_ask: [
@@ -1009,6 +1009,56 @@
         { name: "桃音", expr: "proud", text: "捡。它已经漂够了。再泡下去，纸就要认输了。" },
         { text: "她把小船托起来，对着海比了比，又放进外套口袋。", sfx: "boat" },
         { name: "桃音", expr: "smile", text: "湿的。不是任务。就是不想让它一直泡在水里。" },
+        { jump: "after_squid" }
+      ],
+
+      after_squid: [
+        { bg: "dusk", char: "momo", expr: "think", bgm: "dusk", wet: true },
+        { text: "玉米摊旁边又支起一个小摊。铁网上的鱿鱼还在轻轻响，纸袋边被油浸出一小块深色。", sfx: "squid" },
+        { name: "鱿鱼摊", text: "雨停了。要不要来一串？刚烤好。" },
+        { name: "桃音", expr: "think", text: "下午我记下了。现在胃还要给布丁留位置。" },
+        { when: { boat: "keep" }, name: "桃音", expr: "smile", text: "纸船已经收好了。鱿鱼不是纪念品，是热的。" },
+        { name: "我", text: "鱿鱼要现在买，还是先记下？" },
+        {
+          choice: [
+            { text: "先买一串烤鱿鱼。", jump: "squid_eat" },
+            { text: "先记下，晚点再说。", jump: "squid_later" },
+            { text: "你想吃就买。", jump: "squid_ask" }
+          ]
+        }
+      ],
+
+      squid_eat: [
+        { flag: { squid: "eat" } },
+        { bg: "dusk", char: "momo", expr: "surprised", bgm: "dusk", wet: true },
+        { name: "我", text: "先买一串。布丁还是排在前面。" },
+        { name: "桃音", expr: "surprised", text: "下午记下的，现在就要验收？" },
+        { name: "我", text: "你自己说不许抢布丁的位置。现在布丁还没轮到，可以先吃一口咸的。" },
+        { name: "桃音", expr: "proud", text: "……有道理。那本爱神批准，只许吃一串。" },
+        { text: "鱿鱼还烫。她吹了两下，先咬了一小口，又把签子转过来，让我也吃到烤得最香的那一面。", sfx: "squid" },
+        { name: "桃音", expr: "gentle", text: "好吃。咸的，有一点焦。跟布丁不是一类，所以不算抢戏。" },
+        { name: "鱿鱼摊", text: "两位慢慢吃。雨停了，海边才像休息日。" },
+        { jump: "after_corn" }
+      ],
+
+      squid_later: [
+        { flag: { squid: "later" } },
+        { bg: "dusk", char: "momo", expr: "think", bgm: "dusk", wet: true },
+        { name: "我", text: "那就先记下。想吃的时候再来。" },
+        { name: "桃音", expr: "proud", text: "记下了。烤鱿鱼，玉米摊旁边。爱神的记忆力很好。" },
+        { name: "桃音", expr: "think", text: "今天不一定非要吃到。下午闻见过，也算把这一口留着。" },
+        { jump: "after_corn" }
+      ],
+
+      squid_ask: [
+        { flag: { squid: "eat" } },
+        { bg: "dusk", char: "momo", expr: "surprised", bgm: "dusk", wet: true },
+        { name: "我", text: "你想吃就买。咸的也可以一起吃。" },
+        { name: "桃音", expr: "surprised", text: "鱿鱼也让我决定？那我可要趁热验收。" },
+        { name: "我", text: "一串鱿鱼而已。" },
+        { name: "桃音", expr: "proud", text: "先买。下午记下的，现在正好补上。" },
+        { text: "她把硬币排好，接过鱿鱼以后先闻了闻，又把签子递到我这边。", sfx: "squid" },
+        { name: "桃音", expr: "smile", text: "一起吃。好吃的东西要一起吃，咸的也算。" },
         { jump: "after_corn" }
       ],
 
@@ -1017,6 +1067,8 @@
         { text: "防波堤边支着一个小摊，玉米刷着酱，热气把雨后的潮气顶开了一点。" },
         { name: "玉米摊", text: "雨停了就来一根？刚刷好。" },
         { name: "桃音", expr: "think", text: "闻起来很好……可是晚上那份布丁还没吃到。今天的胃要排个顺序。" },
+        { when: { squid: "eat" }, name: "桃音", expr: "pout", text: "鱿鱼刚吃过。玉米也可以，只是不许把布丁挤到最后面。" },
+        { when: { squid: "later" }, name: "桃音", expr: "think", text: "鱿鱼还记着。玉米要是买了，两样咸的也不用一起验收。" },
         { name: "我", text: "玉米要现在买，还是先记下？" },
         {
           choice: [
@@ -1131,7 +1183,9 @@
         { when: { mark: "buy" }, name: "桃音", expr: "gentle", text: "书签也干了。黄昏风小，穗子不再晃，空白还夹在原来那一页。" },
         { when: { stone: "keep" }, name: "桃音", expr: "smile", text: "石子也干了。黄昏风小，可以先放在长椅边上，带回去。" },
         { when: { boat: "keep" }, name: "桃音", expr: "gentle", text: "纸船也干了一点。黄昏风小，可以先放在长椅边上，带回去。" },
-        { when: { boat: "skip" }, name: "桃音", expr: "look", text: "那只纸船还在水洼里。看见过，也算数。" },
+        { when: { boat: "skip" }, name: "桃音", expr: "look", text: "那只纸船还在水洼里。让它自己漂着，也行。" },
+        { when: { squid: "eat" }, name: "桃音", expr: "proud", text: "鱿鱼也验收过了。咸的那一栏，可以先写半行。" },
+        { when: { squid: "later" }, name: "桃音", expr: "think", text: "鱿鱼还记在心里。今天没吃到，也不用马上补上。" },
         { when: { card: "buy" }, text: "她把明信片从台历里抽出来，笔尖停在空白上，最后只把那张纸重新夹回去。" },
         { when: { card: "buy" }, name: "桃音", expr: "shy", text: "今天先不写。想写的时候再写。空白留着，也不着急。" },
         { when: { mark: "buy" }, text: "她把书签抽出来一点，又夹回原来那一页。笔没有拿出来。" },
@@ -1143,9 +1197,9 @@
         { when: { second: "listen" }, name: "桃音", expr: "shy", text: "谢谢你下午问我。那一会儿雨，我还记得。" },
         { when: { second: "eaves" }, name: "桃音", expr: "look", text: "屋檐下那一会儿，原来也可以算进休息日。" },
         { when: { rest: "sit" }, name: "桃音", expr: "gentle", text: "集市那张长椅，我也记下了。走累了就坐，今天做到了。" },
-        { when: { puddle: "look" }, name: "桃音", expr: "look", text: "刚才那洼水还在。倒影已经淡了，看见过，也算数。" },
+        { when: { puddle: "look" }, name: "桃音", expr: "look", text: "刚才那洼水还在。倒影已经淡了，我看见了，就够了。" },
         { when: { puddle: "ask" }, name: "桃音", expr: "smile", text: "水洼是我选的。两个人都在，我记下了。" },
-        { name: "桃音", expr: "look", text: "刚才那道虹已经淡了。看见过，也算数。" },
+        { name: "桃音", expr: "look", text: "刚才那道虹已经淡了。我看见了，就够了。" },
         { name: "桃音", expr: "proud", text: "好吃的东西要一起吃。这条规矩，从第一次人形那天就有了。" },
         { name: "我", text: "记得。" },
         { name: "桃音", expr: "soft", text: "老板，今天过得……" },
@@ -1156,6 +1210,7 @@
         { when: { bag: "buy" }, text: "她把布袋放在长椅边上。袋口还带着一点潮，里面的东西却都还在。" },
         { when: { stone: "keep" }, text: "她把那颗缺了一角的石子放在长椅边上。晚光照上去，石面只亮了一下。" },
         { when: { boat: "keep" }, text: "她把那只纸船放在长椅边上。船头还是歪的，晚风只把它轻轻推了一下。" },
+        { when: { squid: "eat" }, text: "她把吃完的鱿鱼签搁在长椅边上。纸袋已经空了，签子还带着一点焦香。" },
         {
           choice: [
             { text: "今天过得怎么样？", jump: "ending_photo" },
@@ -1202,6 +1257,7 @@
         { when: { mark: "buy" }, text: "书签还夹在台历里。穗子垂在空白页边上，她没有把它抽走。" },
         { when: { stone: "keep" }, text: "那颗缺了一角的石子搁在台历旁边。她说夜里摸一下，还是凉的。" },
         { when: { boat: "keep" }, text: "那只纸船搁在台历旁边。船头还是歪的，她说夜里也不用把它折正。" },
+        { when: { squid: "eat" }, text: "鱿鱼签搁在台历旁边。她说咸的那一口，夜里也可以留在今天。" },
         { when: { card: "buy" }, text: "明信片夹在台历里，画面朝外。她说先不写字，海已经在上面了。" },
         { when: { rest: "sit" }, text: "她把台历翻到空白页，没有写字，只说今天在长椅上坐过，这一页也算数。" },
         { when: { lemon: "share" }, text: "柠檬水杯洗干净了，倒扣在台历旁边。她说酸过的那一口，也可以留在今天。" },
@@ -1249,6 +1305,7 @@
         { when: { mark: "buy" }, text: "书签搁在杯子旁边。她说明天翻台历，还可以再夹上。" },
         { when: { stone: "keep" }, text: "石子搁在杯子旁边。她说明天摸一下，还能想起退潮的地方。" },
         { when: { boat: "keep" }, text: "纸船搁在杯子旁边。她说明天再看，船头还是歪的。" },
+        { when: { squid: "eat" }, text: "鱿鱼签搁在杯子旁边。她说明天看见，还能想起雨停以后那一口。" },
         { when: { card: "buy" }, text: "明信片搁在杯子旁边。空白还在，她说明天也不急着填。" },
         { when: { puddle: "look" }, text: "她把空掉的布丁盒放下，说雨停以后地上那片晚光，也可以算进今天。" },
         { name: "桃音", expr: "smile", text: "好吃的东西要一起吃。这句话，以后也有效。" },
@@ -1296,6 +1353,7 @@
         { when: { mark: "buy" }, text: "书签夹在照片旁边。她说，这样这一页就停在今天。" },
         { when: { stone: "keep" }, text: "石子压在照片一角。她说，这样这一页就还带着海边。" },
         { when: { boat: "keep" }, text: "纸船靠在照片旁边。她说，这样这一页就还带着雨停以后的水。" },
+        { when: { squid: "eat" }, text: "鱿鱼签靠在照片旁边。她说，这样这一页就还有一点焦香。" },
         { when: { card: "buy" }, text: "明信片夹在照片旁边。她说，这样这一页就有两片海。" },
         { when: { puddle: "look" }, text: "她把合照按平，说水洼里那张歪歪的倒影，不用洗出来也记得。" },
         { name: "桃音", expr: "gentle", text: "下次拍照，还是不用倒数。" },
@@ -1338,6 +1396,7 @@
         { when: { mark: "buy" }, text: "书签仍旧夹着。她没有翻到下一页，也没有把穗子抽走。" },
         { when: { stone: "keep" }, text: "石子仍旧搁着。她没有给它起名字，也没有把它收进抽屉。" },
         { when: { boat: "keep" }, text: "纸船仍旧搁着。她没有把它折正，也没有再放回水里。" },
+        { when: { squid: "eat" }, text: "鱿鱼签仍旧搁着。她没有把它扔掉，也没有再去买第二串。" },
         { when: { card: "buy" }, text: "明信片仍旧空白。她把它压在台历上，没有再抽出笔。" },
         { when: { puddle: "look" }, text: "她没有再提水洼。灯还亮着，空白还在，看见过的倒影也不用补写。" },
         { name: "桃音", expr: "shy", text: "今天什么都没多写。可是这一页，我觉得是满的。" },
@@ -1353,6 +1412,8 @@
         { name: "桃音", expr: "look", text: "再看一眼。考察结束前，要确认现场。" },
         { name: "我", text: "确认完了？" },
         { name: "桃音", expr: "smile", text: "海还在。布丁吃过了。搭档也还在。今天可以收工了。" },
+        { when: { squid: "eat" }, name: "桃音", expr: "proud", text: "鱿鱼也吃过了。下午记下的那一口，今天补上了。" },
+        { when: { squid: "later" }, name: "桃音", expr: "think", text: "烤鱿鱼还记在心里。今天没吃到，也不用马上补上。" },
         { when: { corn: "eat" }, name: "桃音", expr: "proud", text: "玉米也吃过了。咸的那一栏，可以打勾。" },
         { when: { corn: "later" }, name: "桃音", expr: "think", text: "烤玉米还记在心里。今天没吃到，也不用马上补上。" },
         { when: { first: "stroll" }, name: "桃音", expr: "smile", text: "发夹还在。风没有把它吹走。" },

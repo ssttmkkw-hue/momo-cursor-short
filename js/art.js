@@ -399,18 +399,31 @@
       var duskFan = "";
       if (flags.fan === "buy") {
         duskFan =
-          "<g transform='translate(708,628) rotate(-24) scale(.58)'>" +
+          "<g transform='translate(756,458) rotate(-24) scale(.64)'>" +
           uchiwa("#f7c1cb", "#c45b6a") +
           "</g>";
       }
       if (flags.card === "buy") {
-        duskFan += postcard(742, 612, 10);
+        duskFan += postcard(792, 442, 10);
       }
       if (flags.lemon === "share") {
         duskFan +=
-          "<rect x='668' y='612' width='16' height='24' rx='4' fill='#f7e7a0' stroke='#d9a074' stroke-width='2'/>" +
-          "<ellipse cx='676' cy='612' rx='8' ry='3' fill='#fff6c8'/>";
+          "<g transform='translate(668,428)'>" +
+          "<rect x='0' y='10' width='28' height='40' rx='6' fill='#f7e7a0' stroke='#c9896a' stroke-width='2.4'/>" +
+          "<ellipse cx='14' cy='10' rx='14' ry='5.2' fill='#fff6c8' stroke='#d9a074' stroke-width='1.4'/>" +
+          "<ellipse cx='14' cy='23' rx='8.5' ry='4.2' fill='#f2d27a' opacity='.75'/>" +
+          "<path d='M19 6 q8 -10 14 -2' fill='none' stroke='#6aa05a' stroke-width='2.2'/>" +
+          "<ellipse cx='31' cy='3' rx='6.2' ry='3.5' fill='#9fd0b0'/>" +
+          "<circle cx='8' cy='21' r='1.7' fill='#fff8ee' opacity='.8'/>" +
+          "</g>";
       }
+      var puddleLook =
+        flags.puddle === "look" || flags.puddle === "ask"
+          ? "<ellipse cx='628' cy='492' rx='9' ry='12' fill='#ffe4d6' opacity='.5'/>" +
+            "<ellipse cx='650' cy='494' rx='8' ry='11' fill='#f6d2c4' opacity='.5'/>" +
+            "<path d='M620 476 C 624 458, 640 456, 644 476' fill='#f0b4c8' opacity='.4'/>" +
+            "<path d='M644 478 C 648 462, 660 460, 664 478' fill='#4a3d38' opacity='.35'/>"
+          : "";
       return svg(
         "0 0 1600 900",
         "<defs>" +
@@ -418,32 +431,38 @@
           "</defs><rect width='1600' height='900' fill='url(#" +
           g.id +
           ")'/>" +
-          "<circle cx='910' cy='228' r='70' fill='#ffe1a0'/>" +
-          "<circle cx='910' cy='228' r='108' fill='#ffe1a0' opacity='.2'/>" +
-          "<ellipse class='sea-wave' cx='800' cy='500' rx='940' ry='110' fill='#6f97b0'/>" +
-          "<ellipse class='sea-wave delay' cx='800' cy='560' rx='940' ry='90' fill='#4f7f9a'/>" +
-          "<ellipse cx='910' cy='545' rx='70' ry='16' fill='#ffe1a0' opacity='.35'/>" +
-          "<rect x='0' y='620' width='1600' height='280' fill='#d8b48a'/>" +
-          "<rect x='0' y='600' width='1600' height='28' fill='#c49a74'/>" +
-          "<circle cx='640' cy='560' r='8' fill='#ffe7a8'/>" +
-          "<circle cx='760' cy='548' r='8' fill='#ffe7a8'/>" +
-          "<circle cx='900' cy='552' r='8' fill='#ffe7a8'/>" +
-          "<ellipse cx='700' cy='700' rx='70' ry='12' fill='#8fb0c0' opacity='.35'/>" +
-          "<ellipse cx='920' cy='730' rx='88' ry='13' fill='#8fb0c0' opacity='.3'/>" +
-          "<rect x='640' y='640' width='200' height='18' rx='6' fill='#c9896a'/>" +
-          "<circle cx='700' cy='628' r='16' fill='#f0c36a'/>" +
-          "<ellipse cx='700' cy='620' rx='12' ry='5' fill='#c9843a'/>" +
-          "<rect x='860' y='556' width='140' height='86' rx='8' fill='#fff6ea'/>" +
-          "<path d='M860 556 l70 -42 l70 42z' fill='#f2d27a'/>" +
-          "<rect x='898' y='582' width='62' height='18' rx='4' fill='#e8b45a'/>" +
-          "<text x='929' y='596' text-anchor='middle' font-size='12' fill='#8a5a4a' font-family='sans-serif'>玉米</text>" +
+          "<circle cx='910' cy='198' r='70' fill='#ffe1a0'/>" +
+          "<circle cx='910' cy='198' r='108' fill='#ffe1a0' opacity='.2'/>" +
+          "<path d='M620 248 q90 -70 180 0' fill='none' stroke='#f4a0ae' stroke-width='5' opacity='.28'/>" +
+          "<path d='M632 256 q78 -58 156 0' fill='none' stroke='#f2d27a' stroke-width='4' opacity='.22'/>" +
+          "<ellipse class='sea-wave' cx='800' cy='368' rx='940' ry='86' fill='#6f97b0'/>" +
+          "<ellipse class='sea-wave delay' cx='800' cy='418' rx='940' ry='64' fill='#4f7f9a'/>" +
+          "<ellipse cx='910' cy='408' rx='70' ry='14' fill='#ffe1a0' opacity='.35'/>" +
+          "<rect x='0' y='478' width='1600' height='422' fill='#d8b48a'/>" +
+          "<rect x='0' y='458' width='1600' height='28' fill='#c49a74'/>" +
+          "<circle cx='640' cy='432' r='8' fill='#ffe7a8'/>" +
+          "<circle cx='760' cy='424' r='8' fill='#ffe7a8'/>" +
+          "<circle cx='900' cy='428' r='8' fill='#ffe7a8'/>" +
+          "<ellipse cx='640' cy='498' rx='78' ry='16' fill='#8fb0c0' opacity='.42'/>" +
+          "<ellipse cx='900' cy='512' rx='92' ry='15' fill='#8fb0c0' opacity='.32'/>" +
+          puddleLook +
+          "<rect x='688' y='458' width='200' height='18' rx='6' fill='#c9896a'/>" +
+          "<rect x='700' y='476' width='12' height='28' fill='#b98462'/>" +
+          "<rect x='864' y='476' width='12' height='28' fill='#b98462'/>" +
+          "<rect x='676' y='446' width='224' height='12' rx='4' fill='#d9a074'/>" +
+          "<circle cx='714' cy='442' r='18' fill='#f0c36a'/>" +
+          "<ellipse cx='714' cy='432' rx='14' ry='6' fill='#c9843a'/>" +
+          "<ellipse cx='714' cy='426' rx='10' ry='4' fill='#e8b45a'/>" +
+          "<rect x='848' y='412' width='148' height='88' rx='8' fill='#fff6ea'/>" +
+          "<path d='M848 412 l74 -40 l74 40z' fill='#f2d27a'/>" +
+          "<rect x='888' y='438' width='68' height='20' rx='4' fill='#e8b45a'/>" +
+          "<text x='922' y='453' text-anchor='middle' font-size='13' fill='#8a5a4a' font-family='sans-serif'>玉米</text>" +
           "<g opacity='.42'>" +
-          "<ellipse cx='620' cy='648' rx='14' ry='17' fill='#ffe4d6'/>" +
-          "<path d='M608 664 h26 l6 48 h-38 z' fill='#c9896a'/>" +
-          "<ellipse cx='980' cy='652' rx='13' ry='16' fill='#f6d2c4'/>" +
-          "<path d='M968 666 h24 l6 46 h-36 z' fill='#8aa0b4'/>" +
+          "<ellipse cx='640' cy='492' rx='14' ry='17' fill='#ffe4d6'/>" +
+          "<path d='M628 508 h26 l6 48 h-38 z' fill='#c9896a'/>" +
+          "<ellipse cx='980' cy='496' rx='13' ry='16' fill='#f6d2c4'/>" +
+          "<path d='M968 510 h24 l6 46 h-36 z' fill='#8aa0b4'/>" +
           "</g>" +
-          "<ellipse cx='700' cy='612' rx='10' ry='4' fill='#e8b45a'/>" +
           duskFan
       );
     },

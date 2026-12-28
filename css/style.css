@@ -356,12 +356,16 @@ button {
 }
 
 .choice-btn {
-  background: rgba(255, 248, 242, 0.95);
+  background: rgba(255, 248, 242, 0.86);
   border: 2px solid #f0b4bc;
   color: var(--ink);
   text-align: left;
   padding: 12px 18px;
   box-shadow: 0 8px 16px rgba(90, 50, 60, 0.12);
+}
+
+#game-screen.choosing-many #choices {
+  gap: 12px;
 }
 
 .choice-btn:hover,
@@ -720,6 +724,10 @@ button {
     bottom: 168px;
     width: min(520px, calc(100% - 20px));
     gap: 8px;
+  }
+
+  #game-screen.choosing-many #choices {
+    gap: 11px;
   }
 
   .choice-btn {

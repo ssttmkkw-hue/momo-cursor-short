@@ -84,7 +84,7 @@
         { flag: { seat: "window" } },
         { bg: "station", char: "momo", expr: "smile" },
         { name: "我", text: "靠窗坐吧。你不是想先看见海。" },
-        { name: "桃音", expr: "proud", text: "哼哼。搭档观察力及格。" },
+        { name: "桃音", expr: "proud", text: "哼哼。搭档观察力还行。" },
         { text: "她靠窗坐下，把台历放在膝盖上，却没有再翻开。窗外的电线一格一格往后退。" },
         { jump: "station_ride" }
       ],
@@ -190,7 +190,7 @@
         { flag: { fan: "buy" } },
         { bg: "seaside_arrive", char: "momo", expr: "smile" },
         { name: "我", text: "买一把。风这么大，头发也需要一点帮手。" },
-        { name: "桃音", expr: "proud", text: "哼哼。风这么大还想得到扇子，搭档今天及格。" },
+        { name: "桃音", expr: "proud", text: "哼哼。风这么大还想得到扇子，搭档今天还行。" },
         { text: "她把纸扇展开又合上，扇骨轻轻响了一下。风再过来时，她先把台历按住，再用扇面挡了一下刘海。", sfx: "fan" },
         { name: "桃音", expr: "gentle", text: "有用。呆毛暂时没有被吹成海藻。" },
         { jump: "seaside_card" }
@@ -566,13 +566,59 @@
         { text: "雨停的时候，云缝里漏出一点晚光。集市的灯还没全亮，石板路上留着浅浅的水洼。" },
         { text: "远处还有一道很淡的虹。她指了一下，又把手收回来，像怕自己把这一下说成计划外的项目。" },
         { name: "桃音", expr: "gentle", text: "这个可以不写进报告。我看见了，就够了。" },
-        { name: "桃音", expr: "surprised", text: "雨也真的停了。老板的猜测，这次及格。" },
+        { name: "桃音", expr: "surprised", text: "雨也真的停了。你猜得还挺准。" },
         { when: { second: "eaves" }, text: "屋檐外，烤玉米的香味终于近了。她刚才听见的那一声，原来不是错觉。" },
         { when: { second: "listen" }, text: "雨停以后，烤玉米的香味从防波堤那头飘过来。她刚才说想听一会儿雨，现在轮到肚子发表意见。" },
         { unless: { second: "eaves" }, when: { second: "bookstore" }, text: "书店门口的风铃还在轻轻响。雨后的集市重新热闹起来，烤玉米的香味也跟着回来了。" },
+        { text: "石板路上有一洼还没干的水。晚光落进去，能看见两个人被拉得有点歪的影子。", sfx: "drip" },
+        { name: "桃音", expr: "look", text: "老板，先看一眼水洼，还是先去玉米摊那边？也可以让我选。" },
+        {
+          choice: [
+            { text: "先看一眼水洼。", jump: "puddle_look" },
+            { text: "先去玉米摊那边。", jump: "puddle_go" },
+            { text: "你想看就看。", jump: "puddle_ask" }
+          ]
+        }
+      ],
+
+      puddle_look: [
+        { flag: { puddle: "look" } },
+        { bg: "dusk", char: "momo", expr: "look", bgm: "dusk", wet: true },
+        { name: "我", text: "先看一眼水洼。玉米跑不掉。" },
+        { name: "桃音", expr: "surprised", text: "倒影也不会跑掉吗？" },
+        { name: "我", text: "会晃。所以先看这一下。" },
+        { text: "她蹲低一点，看水洼里两个人都有点歪。风一过来，影子就碎了，她却没有立刻站起来。" },
+        { name: "桃音", expr: "gentle", text: "原来休息日也可以照镜子。不用摆姿势，也不用倒数。" },
+        { jump: "after_corn" }
+      ],
+
+      puddle_go: [
+        { flag: { puddle: "go" } },
+        { bg: "dusk", char: "momo", expr: "proud", bgm: "dusk", wet: true },
+        { name: "我", text: "先去玉米摊那边。水洼等会儿还在。" },
+        { name: "桃音", expr: "proud", text: "明智。热的要趁热，倒影可以晚点。" },
+        { text: "她从水洼旁边绕过去，还是低头看了一眼，像确认那洼水会不会自己消失。" },
+        { name: "桃音", expr: "tease", text: "记下了。雨停以后，地上也会留一点晚光。" },
+        { jump: "after_corn" }
+      ],
+
+      puddle_ask: [
+        { flag: { puddle: "ask" } },
+        { bg: "dusk", char: "momo", expr: "surprised", bgm: "dusk", wet: true },
+        { name: "我", text: "你想看就看。雨停以后的事先按你的来。" },
+        { name: "桃音", expr: "surprised", text: "水洼也让我选？那我可要先验收倒影。" },
+        { name: "我", text: "看一眼而已。" },
+        { name: "桃音", expr: "proud", text: "那本爱神宣布：先看。今天不是必须考察。就是想看。" },
+        { text: "她蹲下去，看了一会儿，又把台历抱紧，免得纸角碰到水。" },
+        { name: "桃音", expr: "smile", text: "看见了。两个人都在。这样就好。" },
+        { jump: "after_corn" }
+      ],
+
+      after_corn: [
+        { bg: "dusk", char: "momo", expr: "think", bgm: "dusk", wet: true },
         { text: "防波堤边支着一个小摊，玉米刷着酱，热气把雨后的潮气顶开了一点。" },
         { name: "玉米摊", text: "雨停了就来一根？刚刷好。" },
-        { name: "桃音", expr: "think", text: "闻起来很好……可是晚上那份布丁还没吃到。考察经费要排优先级。" },
+        { name: "桃音", expr: "think", text: "闻起来很好……可是晚上那份布丁还没吃到。今天的胃要排个顺序。" },
         { name: "我", text: "玉米要现在买，还是先记下？" },
         {
           choice: [
@@ -704,6 +750,9 @@
         { when: { rest: "go" }, name: "桃音", expr: "think", text: "长椅今天没坐。空白里可以留一行，下次再坐也不迟。" },
         { when: { lemon: "share" }, name: "桃音", expr: "gentle", text: "柠檬水也分过了。酸的和甜的，今天都有。" },
         { when: { lemon: "look" }, name: "桃音", expr: "think", text: "柠檬水还记着。今天没喝到，也不用马上补上。" },
+        { when: { puddle: "look" }, name: "桃音", expr: "look", text: "刚才那洼水还在。倒影已经淡了，看见过，也算数。" },
+        { when: { puddle: "go" }, name: "桃音", expr: "think", text: "水洼还记着。今天绕过去了，也不用马上补看。" },
+        { when: { puddle: "ask" }, name: "桃音", expr: "smile", text: "水洼是我选的。两个人都在，我记下了。" },
         { name: "桃音", expr: "look", text: "刚才那道虹已经淡了。看见过，也算数。" },
         { name: "桃音", expr: "proud", text: "好吃的东西要一起吃。这条规矩，从第一次人形那天就有了。" },
         { name: "我", text: "记得。" },
@@ -731,7 +780,7 @@
         { text: "她没有把更重的那句话说出口。晚风替她把发尾吹起来，她只是把台历往我这边挪了挪。" },
         { name: "桃音", expr: "smile", text: "所以，先不要急着圈下一格。想去的时候再去。想休息的时候，就一起把空白留着。" },
         { name: "我", text: "好。" },
-        { name: "桃音", expr: "proud", text: "回答得这么干脆，考察报告可以给你及格。" },
+        { name: "桃音", expr: "proud", text: "回答得这么干脆，考察报告可以给你画个圈。" },
         { flag: { close: "empty" } },
         { jump: "platform" }
       ],
@@ -750,6 +799,8 @@
         { when: { card: "buy" }, text: "明信片夹在台历里，画面朝外。她说先不写字，海已经在上面了。" },
         { when: { rest: "sit" }, text: "她把台历翻到空白页，没有写字，只说今天在长椅上坐过，这一页也算数。" },
         { when: { lemon: "share" }, text: "柠檬水杯洗干净了，倒扣在台历旁边。她说酸过的那一口，也可以留在今天。" },
+        { when: { puddle: "look" }, text: "她把台历翻开，没有写字，只说雨停以后，地上也有过一片晚光。" },
+        { when: { puddle: "ask" }, text: "她把台历翻开，没有写字，只说水洼里两个人都在，这一页也算数。" },
         { when: { ride: "breakfast" }, name: "桃音", expr: "proud", text: "明天早上的布丁，我记下了。两份。" },
         { name: "桃音", expr: "shy", text: "老板，灯先别关。我想再看一会儿这些空白。" },
         { name: "我", text: "看吧。反正明天也不用早起营业。" },
@@ -785,6 +836,7 @@
         { when: { first: "stroll" }, text: "贝壳发夹搁在杯子旁边，她说明天出门还可以戴。" },
         { when: { fan: "buy" }, text: "纸扇搁在窗边。她说下次去热的地方，还可以再打开。" },
         { when: { card: "buy" }, text: "明信片搁在杯子旁边。空白还在，她说明天也不急着填。" },
+        { when: { puddle: "look" }, text: "她把空掉的布丁盒放下，说雨停以后地上那片晚光，也可以算进今天。" },
         { name: "桃音", expr: "smile", text: "好吃的东西要一起吃。这句话，以后也有效。" },
         { name: "我", text: "有效。" },
         { name: "桃音", expr: "gentle", text: "那就说好了。晚安，老板。" },
@@ -823,6 +875,7 @@
         { when: { first: "stroll" }, text: "发夹还别在照片旁边。她说，这样这一页就有海风。" },
         { when: { fan: "buy" }, text: "纸扇压在照片一角。她说，这样风就不会把这一页吹走。" },
         { when: { card: "buy" }, text: "明信片夹在照片旁边。她说，这样这一页就有两片海。" },
+        { when: { puddle: "look" }, text: "她把合照按平，说水洼里那张歪歪的倒影，不用洗出来也记得。" },
         { name: "桃音", expr: "gentle", text: "下次拍照，还是不用倒数。" },
         { name: "我", text: "好。" },
         { name: "桃音", expr: "smile", text: "那就这么约定。老板，今天谢谢你陪我把这一格过完。" },
@@ -856,6 +909,7 @@
         { when: { first: "stroll" }, text: "发夹放在台历上，没有再收进口袋。今天已经过完了。" },
         { when: { fan: "buy" }, text: "纸扇合着，放在台历旁边。今天的风已经停在这一页里。" },
         { when: { card: "buy" }, text: "明信片仍旧空白。她把它压在台历上，没有再抽出笔。" },
+        { when: { puddle: "look" }, text: "她没有再提水洼。灯还亮着，空白还在，看见过的倒影也不用补写。" },
         { name: "桃音", expr: "shy", text: "今天什么都没多写。可是这一页，我觉得是满的。" },
         { name: "我", text: "那就先这样。" },
         { name: "桃音", expr: "smile", text: "嗯。还有那么多日子。不必现在就安排好。" },
@@ -868,18 +922,21 @@
         { text: "旁边有人拎着纸袋，袋口露出一只小风车。另一头，收摊的人把空箱子叠起来，轮子碾过还没干的水洼。" },
         { name: "桃音", expr: "look", text: "再看一眼。考察结束前，要确认现场。" },
         { name: "我", text: "确认完了？" },
-        { name: "桃音", expr: "smile", text: "海还在。布丁吃过了。搭档也还在。及格。" },
+        { name: "桃音", expr: "smile", text: "海还在。布丁吃过了。搭档也还在。今天可以收工了。" },
         { when: { corn: "eat" }, name: "桃音", expr: "proud", text: "玉米也吃过了。咸的那一栏，可以打勾。" },
         { when: { corn: "later" }, name: "桃音", expr: "think", text: "烤玉米还记在心里。今天没吃到，也不用马上补上。" },
-        { when: { first: "stroll" }, name: "桃音", expr: "smile", text: "发夹还在。风没有把它吹走，及格。" },
+        { when: { first: "stroll" }, name: "桃音", expr: "smile", text: "发夹还在。风没有把它吹走。" },
         { when: { fan: "buy" }, name: "桃音", expr: "proud", text: "纸扇也还在。防风装备验收完毕。" },
         { when: { card: "buy" }, name: "桃音", expr: "smile", text: "明信片还在。空白也还在。这样就好。" },
         { when: { walk: "look" }, name: "桃音", expr: "look", text: "堤上那一下浪，也算进今天了。" },
         { when: { walk: "shell" }, name: "桃音", expr: "think", text: "海螺没有买。听见过，也算考察过了。" },
         { when: { walk: "ask" }, name: "桃音", expr: "smile", text: "防波堤是我选的。回程也可以记得这一点。" },
-        { when: { rest: "sit" }, name: "桃音", expr: "smile", text: "长椅也坐过了。休息日的休息，及格。" },
+        { when: { rest: "sit" }, name: "桃音", expr: "smile", text: "长椅也坐过了。休息日的休息，今天做到了。" },
         { when: { rest: "go" }, name: "桃音", expr: "think", text: "长椅还记着。今天走过来了，也不用马上补坐。" },
         { when: { lemon: "share" }, name: "桃音", expr: "smile", text: "柠檬水也喝过了。杯子可以带回去洗。" },
+        { when: { puddle: "look" }, name: "桃音", expr: "look", text: "水洼里那一下倒影，也算进今天了。" },
+        { when: { puddle: "go" }, name: "桃音", expr: "think", text: "水洼还记着。回程也可以记得绕开那一洼。" },
+        { when: { puddle: "ask" }, name: "桃音", expr: "smile", text: "水洼是我选的。两个人都在，回程也可以记得。" },
         { when: { close: "empty" }, name: "桃音", expr: "gentle", text: "台历还空着。这样就好。空白可以一起带回去。" },
         { when: { close: "caramel" }, name: "桃音", expr: "proud", text: "焦糖的约定已经记下了。下次还要这个口味。" },
         { when: { close: "photo" }, name: "桃音", expr: "shy", text: "照片在我这儿。这次不用你转发，我自己存的。" },

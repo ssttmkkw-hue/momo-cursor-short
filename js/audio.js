@@ -263,6 +263,14 @@
     tone(360, ctx.currentTime + 0.06, 0.09, "sine", sfxGain, 0.07);
   }
 
+  function mark() {
+    resume();
+    if (!ctx || muted) return;
+    noiseBurst(ctx.currentTime, 0.06, 0.03, sfxGain);
+    tone(640, ctx.currentTime, 0.07, "triangle", sfxGain, 0.09);
+    tone(820, ctx.currentTime + 0.05, 0.08, "sine", sfxGain, 0.07);
+  }
+
   function playSfx(name) {
     if (name === "shutter") shutter();
     else if (name === "page") page();
@@ -280,6 +288,7 @@
     else if (name === "cloth") cloth();
     else if (name === "chime") chime();
     else if (name === "bag") bag();
+    else if (name === "mark") mark();
     else click();
   }
 
@@ -316,6 +325,7 @@
     cloth: cloth,
     chime: chime,
     bag: bag,
+    mark: mark,
     playSfx: playSfx,
     setMuted: setMuted,
     isMuted: isMuted

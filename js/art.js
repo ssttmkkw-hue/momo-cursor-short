@@ -171,6 +171,22 @@
     );
   }
 
+  function bookmark(fill) {
+    var paper = fill || "#fff8ee";
+    return (
+      "<path d='M8 -12 v10' stroke='#c45b6a' stroke-width='1.8'/>" +
+      "<circle cx='8' cy='-12' r='2.4' fill='#e07a8a'/>" +
+      "<rect x='0' y='0' width='16' height='38' rx='2.2' fill='" +
+      paper +
+      "' stroke='#e07a8a' stroke-width='1.6'/>" +
+      "<path d='M0 38 l8 -7 l8 7' fill='" +
+      paper +
+      "' stroke='#e07a8a' stroke-width='1.6'/>" +
+      "<path d='M4 10 h8 M4 16 h7 M4 22 h8' stroke='#f4a0ae' stroke-width='1.2'/>" +
+      "<circle cx='8' cy='29' r='2.1' fill='#f4a0ae'/>"
+    );
+  }
+
   function postcard(x, y, rot) {
     return (
       "<g transform='translate(" +
@@ -393,6 +409,17 @@
             "<g transform='translate(760,524) rotate(8) scale(.84)'>" +
             tote("#ffeede") +
             "</g>";
+      var markBits =
+        flags.mark === "buy"
+          ? "<g transform='translate(792,572) rotate(-8) scale(1.02)'>" + bookmark("#fff8ee") + "</g>"
+          : "<rect x='754' y='548' width='52' height='16' rx='4' fill='#fff8ee'/>" +
+            "<text x='780' y='560' text-anchor='middle' font-size='11' fill='#8a5a4a' font-family='sans-serif'>书签</text>" +
+            "<g transform='translate(758,568) rotate(-10) scale(.86)'>" +
+            bookmark("#fff8ee") +
+            "</g>" +
+            "<g transform='translate(780,572) rotate(8) scale(.82)'>" +
+            bookmark("#ffeede") +
+            "</g>";
       return svg(
         "0 0 1600 900",
         "<defs>" +
@@ -444,6 +471,7 @@
           clothBits +
           chimeBits +
           bagBits +
+          markBits +
           "<path d='M620 430 q40 -18 80 0' fill='none' stroke='#f4a0ae' stroke-width='6'/>" +
           "<circle cx='620' cy='430' r='6' fill='#f2d27a'/>" +
           "<circle cx='700' cy='430' r='6' fill='#9fd0b0'/>"
@@ -615,6 +643,9 @@
       if (flags.bag === "buy") {
         duskFan += "<g transform='translate(668,336) rotate(-8) scale(.86)'>" + tote("#f4e2c8") + "</g>";
       }
+      if (flags.mark === "buy") {
+        duskFan += "<g transform='translate(708,318) rotate(-8) scale(1.02)'>" + bookmark("#fff8ee") + "</g>";
+      }
       var puddleLook =
         flags.puddle === "look" || flags.puddle === "ask"
           ? "<ellipse class='puddle-shine' cx='640' cy='408' rx='88' ry='18' fill='#9ec0d0' opacity='.58'/>" +
@@ -671,8 +702,20 @@
           duskFan
       );
     },
-    breakwater: function () {
+    breakwater: function (opts) {
+      opts = opts || {};
+      var flags = opts.flags || {};
       var g = sky("#8ec8ea", "#d7eef8", "#f6e2b8");
+      var heldPin =
+        flags.pin === "buy" && flags.bag !== "buy"
+          ? "<g transform='translate(708,392)'><g class='pin-spin'>" +
+            pinwheel("#f4a0ae", "#f2d27a") +
+            "</g></g>"
+          : "";
+      var heldMark =
+        flags.mark === "buy"
+          ? "<g transform='translate(868,468) rotate(-8) scale(1.08)'>" + bookmark("#fff8ee") + "</g>"
+          : "";
       return svg(
         "0 0 1600 900",
         "<defs>" +
@@ -734,7 +777,9 @@
           "<ellipse cx='700' cy='548' rx='54' ry='10' fill='#8fb0c0' opacity='.3'/>" +
           "<ellipse cx='910' cy='552' rx='60' ry='10' fill='#8fb0c0' opacity='.24'/>" +
           "<ellipse cx='760' cy='548' rx='10' ry='6' fill='#f4e2c8' stroke='#d9a074' stroke-width='2'/>" +
-          "<ellipse cx='788' cy='554' rx='8' ry='5' fill='#ffeede' stroke='#e0b48a' stroke-width='2'/>"
+          "<ellipse cx='788' cy='554' rx='8' ry='5' fill='#ffeede' stroke='#e0b48a' stroke-width='2'/>" +
+          heldPin +
+          heldMark
       );
     },
     seaside_arrive: function (opts) {
@@ -891,6 +936,9 @@
       if (flags.bag === "buy") {
         extras += "<g transform='translate(1068,612) rotate(-6) scale(.9)'>" + tote("#f4e2c8") + "</g>";
       }
+      if (flags.mark === "buy") {
+        extras += "<g transform='translate(1124,608) rotate(-8) scale(1.05)'>" + bookmark("#fff8ee") + "</g>";
+      }
       return svg(
         "0 0 1600 900",
         "<rect width='1600' height='900' fill='#3f4d63'/>" +
@@ -1025,6 +1073,9 @@
       }
       if (flags.bag === "buy") {
         extras += "<g transform='translate(812,508) rotate(-8) scale(.92)'>" + tote("#f4e2c8") + "</g>";
+      }
+      if (flags.mark === "buy") {
+        extras += "<g transform='translate(868,500) rotate(-8) scale(1.08)'>" + bookmark("#fff8ee") + "</g>";
       }
       return svg(
         "0 0 1600 900",
@@ -1338,10 +1389,11 @@
         "<ellipse cx='354' cy='570' rx='4.2' ry='6.4' fill='#f6d2c4'/>"
       : "";
     var pin = opts.pin
-      ? "<g transform='translate(68,542) rotate(-26) scale(.82)'><g class='pin-spin'>" +
+      ? "<g transform='translate(86,518) rotate(-18) scale(1.18)'><g class='pin-spin'>" +
         pinwheel("#f4a0ae", "#f2d27a") +
         "</g></g>" +
-        "<ellipse cx='92' cy='572' rx='12' ry='10' fill='#f6d2c4'/>"
+        "<ellipse cx='108' cy='568' rx='13' ry='11' fill='#f6d2c4'/>" +
+        "<path d='M98 562 q8 -8 16 -1' fill='none' stroke='#f6d2c4' stroke-width='6' stroke-linecap='round'/>"
       : "";
     var hat = opts.hat
       ? "<g transform='translate(212," +
@@ -1353,14 +1405,19 @@
         "</g>"
       : "";
     var cloth = opts.cloth
-      ? "<g transform='translate(252,492) rotate(10) scale(1.28)'>" + hanky("#fff8ee") + "</g>"
+      ? "<g transform='translate(112,498) rotate(-14) scale(1.22)'>" + hanky("#fff8ee") + "</g>"
       : "";
     var chime = opts.chime
       ? "<g transform='translate(78,412) scale(1.16)'><g class='chime-sway'>" + windchime() + "</g></g>"
       : "";
     var bag = opts.bag
-      ? "<g transform='translate(322,534) rotate(14) scale(1.16)'><g class='bag-sway'>" +
+      ? "<g transform='translate(338,528) rotate(16) scale(1.18)'><g class='bag-sway'>" +
         tote("#f4e2c8") +
+        "</g></g>"
+      : "";
+    var mark = opts.mark
+      ? "<g transform='translate(206,512) rotate(-8) scale(1.18)'><g class='mark-sway'>" +
+        bookmark("#fff8ee") +
         "</g></g>"
       : "";
     return (
@@ -1398,6 +1455,7 @@
       cloth +
       chime +
       bag +
+      mark +
       fan +
       pin +
       brows(e.brow) +

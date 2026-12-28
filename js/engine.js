@@ -189,7 +189,8 @@
           ["market", "breakwater", "rain", "bookstore", "eaves"].indexOf(state.bg) !== -1,
         cloth: state.flags && state.flags.cloth === "buy",
         chime: state.flags && state.flags.chime === "buy" && !state.wet && state.flags.bag !== "buy",
-        bag: state.flags && state.flags.bag === "buy"
+        bag: state.flags && state.flags.bag === "buy",
+        mark: state.flags && state.flags.mark === "buy"
       });
       els.sprite.hidden = false;
       els.sprite.classList.remove("pop");

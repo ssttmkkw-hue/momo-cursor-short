@@ -231,6 +231,7 @@ button {
   width: 100%;
   height: auto;
   display: block;
+  overflow: visible;
 }
 
 .rain-fall {
@@ -283,6 +284,12 @@ button {
   transform-box: fill-box;
   transform-origin: 50% 0%;
   animation: sway 3.2s ease-in-out infinite;
+}
+
+.mark-sway {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  animation: sway 3.4s ease-in-out infinite;
 }
 
 .puddle-shine {
@@ -721,6 +728,7 @@ button {
   .pin-spin,
   .chime-sway,
   .bag-sway,
+  .mark-sway,
   .puddle-shine,
   .window-lights,
   .lamp-glow,

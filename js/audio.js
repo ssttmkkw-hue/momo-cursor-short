@@ -271,6 +271,14 @@
     tone(820, ctx.currentTime + 0.05, 0.08, "sine", sfxGain, 0.07);
   }
 
+  function pebble() {
+    resume();
+    if (!ctx || muted) return;
+    noiseBurst(ctx.currentTime, 0.05, 0.035, sfxGain);
+    tone(240, ctx.currentTime, 0.06, "triangle", sfxGain, 0.1);
+    tone(180, ctx.currentTime + 0.05, 0.08, "sine", sfxGain, 0.08);
+  }
+
   function playSfx(name) {
     if (name === "shutter") shutter();
     else if (name === "page") page();
@@ -289,6 +297,7 @@
     else if (name === "chime") chime();
     else if (name === "bag") bag();
     else if (name === "mark") mark();
+    else if (name === "pebble") pebble();
     else click();
   }
 
@@ -326,6 +335,7 @@
     chime: chime,
     bag: bag,
     mark: mark,
+    pebble: pebble,
     playSfx: playSfx,
     setMuted: setMuted,
     isMuted: isMuted

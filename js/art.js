@@ -171,6 +171,17 @@
     );
   }
 
+  function pebble(fill) {
+    var stone = fill || "#c9b08a";
+    return (
+      "<ellipse cx='0' cy='0' rx='11' ry='8' fill='" +
+      stone +
+      "' stroke='#8a7060' stroke-width='1.6'/>" +
+      "<ellipse cx='-3' cy='-2' rx='3.4' ry='2.2' fill='#fff6ea' opacity='.55'/>" +
+      "<path d='M4 2 q4 1 6 -1' fill='none' stroke='#8a7060' stroke-width='1.2' opacity='.7'/>"
+    );
+  }
+
   function bookmark(fill) {
     var paper = fill || "#fff8ee";
     return (
@@ -411,13 +422,13 @@
             "</g>";
       var markBits =
         flags.mark === "buy"
-          ? "<g transform='translate(792,572) rotate(-8) scale(1.02)'>" + bookmark("#fff8ee") + "</g>"
-          : "<rect x='754' y='548' width='52' height='16' rx='4' fill='#fff8ee'/>" +
-            "<text x='780' y='560' text-anchor='middle' font-size='11' fill='#8a5a4a' font-family='sans-serif'>书签</text>" +
-            "<g transform='translate(758,568) rotate(-10) scale(.86)'>" +
+          ? "<g transform='translate(948,492) rotate(-8) scale(1.08)'>" + bookmark("#fff8ee") + "</g>"
+          : "<rect x='918' y='456' width='52' height='16' rx='4' fill='#fff8ee'/>" +
+            "<text x='944' y='468' text-anchor='middle' font-size='11' fill='#8a5a4a' font-family='sans-serif'>书签</text>" +
+            "<g transform='translate(922,480) rotate(-10) scale(.92)'>" +
             bookmark("#fff8ee") +
             "</g>" +
-            "<g transform='translate(780,572) rotate(8) scale(.82)'>" +
+            "<g transform='translate(946,484) rotate(8) scale(.88)'>" +
             bookmark("#ffeede") +
             "</g>";
       return svg(
@@ -646,6 +657,9 @@
       if (flags.mark === "buy") {
         duskFan += "<g transform='translate(708,318) rotate(-8) scale(1.02)'>" + bookmark("#fff8ee") + "</g>";
       }
+      if (flags.stone === "keep") {
+        duskFan += "<g class='pebble-shine' transform='translate(652,356)'>" + pebble("#d8c09a") + "</g>";
+      }
       var puddleLook =
         flags.puddle === "look" || flags.puddle === "ask"
           ? "<ellipse class='puddle-shine' cx='640' cy='408' rx='88' ry='18' fill='#9ec0d0' opacity='.58'/>" +
@@ -716,6 +730,20 @@
         flags.mark === "buy"
           ? "<g transform='translate(868,468) rotate(-8) scale(1.08)'>" + bookmark("#fff8ee") + "</g>"
           : "";
+      var tideStones =
+        "<g transform='translate(628,508)'>" +
+        pebble("#c9b08a") +
+        "</g>" +
+        "<g transform='translate(652,516) scale(.86)'>" +
+        pebble("#d8c4a4") +
+        "</g>" +
+        "<g transform='translate(980,512) scale(.9)'>" +
+        pebble("#c4b08a") +
+        "</g>";
+      var keptStone =
+        flags.stone === "keep"
+          ? "<g class='pebble-shine' transform='translate(812,510)'>" + pebble("#e0c8a0") + "</g>"
+          : "";
       return svg(
         "0 0 1600 900",
         "<defs>" +
@@ -778,6 +806,8 @@
           "<ellipse cx='910' cy='552' rx='60' ry='10' fill='#8fb0c0' opacity='.24'/>" +
           "<ellipse cx='760' cy='548' rx='10' ry='6' fill='#f4e2c8' stroke='#d9a074' stroke-width='2'/>" +
           "<ellipse cx='788' cy='554' rx='8' ry='5' fill='#ffeede' stroke='#e0b48a' stroke-width='2'/>" +
+          tideStones +
+          keptStone +
           heldPin +
           heldMark
       );
@@ -939,6 +969,9 @@
       if (flags.mark === "buy") {
         extras += "<g transform='translate(1124,608) rotate(-8) scale(1.05)'>" + bookmark("#fff8ee") + "</g>";
       }
+      if (flags.stone === "keep") {
+        extras += "<g transform='translate(1168,648)'>" + pebble("#d8c09a") + "</g>";
+      }
       return svg(
         "0 0 1600 900",
         "<rect width='1600' height='900' fill='#3f4d63'/>" +
@@ -1076,6 +1109,9 @@
       }
       if (flags.mark === "buy") {
         extras += "<g transform='translate(868,500) rotate(-8) scale(1.08)'>" + bookmark("#fff8ee") + "</g>";
+      }
+      if (flags.stone === "keep") {
+        extras += "<g transform='translate(900,548)'>" + pebble("#d8c09a") + "</g>";
       }
       return svg(
         "0 0 1600 900",
@@ -1416,7 +1452,7 @@
         "</g></g>"
       : "";
     var mark = opts.mark
-      ? "<g transform='translate(206,512) rotate(-8) scale(1.18)'><g class='mark-sway'>" +
+      ? "<g transform='translate(196,468) rotate(-10) scale(1.12)'><g class='mark-sway'>" +
         bookmark("#fff8ee") +
         "</g></g>"
       : "";

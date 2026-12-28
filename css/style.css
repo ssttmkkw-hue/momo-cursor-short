@@ -292,6 +292,10 @@ button {
   animation: sway 3.4s ease-in-out infinite;
 }
 
+.pebble-shine {
+  animation: lamp 3.2s ease-in-out infinite;
+}
+
 .puddle-shine {
   animation: lamp 2.8s ease-in-out infinite;
 }
@@ -729,6 +733,7 @@ button {
   .chime-sway,
   .bag-sway,
   .mark-sway,
+  .pebble-shine,
   .puddle-shine,
   .window-lights,
   .lamp-glow,

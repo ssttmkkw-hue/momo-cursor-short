@@ -279,6 +279,14 @@
     tone(180, ctx.currentTime + 0.05, 0.08, "sine", sfxGain, 0.08);
   }
 
+  function boat() {
+    resume();
+    if (!ctx || muted) return;
+    noiseBurst(ctx.currentTime, 0.07, 0.03, sfxGain);
+    tone(520, ctx.currentTime, 0.07, "sine", sfxGain, 0.09);
+    tone(390, ctx.currentTime + 0.06, 0.09, "triangle", sfxGain, 0.07);
+  }
+
   function playSfx(name) {
     if (name === "shutter") shutter();
     else if (name === "page") page();
@@ -298,6 +306,7 @@
     else if (name === "bag") bag();
     else if (name === "mark") mark();
     else if (name === "pebble") pebble();
+    else if (name === "boat") boat();
     else click();
   }
 
@@ -336,6 +345,7 @@
     bag: bag,
     mark: mark,
     pebble: pebble,
+    boat: boat,
     playSfx: playSfx,
     setMuted: setMuted,
     isMuted: isMuted

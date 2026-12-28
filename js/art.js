@@ -185,16 +185,28 @@
   function bookmark(fill) {
     var paper = fill || "#fff8ee";
     return (
-      "<path d='M8 -12 v10' stroke='#c45b6a' stroke-width='1.8'/>" +
-      "<circle cx='8' cy='-12' r='2.4' fill='#e07a8a'/>" +
-      "<rect x='0' y='0' width='16' height='38' rx='2.2' fill='" +
+      "<path d='M8 -6 v6' stroke='#c45b6a' stroke-width='1.6'/>" +
+      "<circle cx='8' cy='-6' r='2' fill='#e07a8a'/>" +
+      "<rect x='0' y='0' width='16' height='34' rx='2.2' fill='" +
       paper +
       "' stroke='#e07a8a' stroke-width='1.6'/>" +
-      "<path d='M0 38 l8 -7 l8 7' fill='" +
+      "<path d='M0 34 l8 -6 l8 6' fill='" +
       paper +
       "' stroke='#e07a8a' stroke-width='1.6'/>" +
-      "<path d='M4 10 h8 M4 16 h7 M4 22 h8' stroke='#f4a0ae' stroke-width='1.2'/>" +
-      "<circle cx='8' cy='29' r='2.1' fill='#f4a0ae'/>"
+      "<path d='M4 9 h8 M4 15 h7 M4 21 h8' stroke='#f4a0ae' stroke-width='1.2'/>" +
+      "<circle cx='8' cy='27' r='2.1' fill='#f4a0ae'/>"
+    );
+  }
+
+  function paperboat(fill) {
+    var paper = fill || "#fff8ee";
+    return (
+      "<path d='M-18 5 L0 -12 L18 5 Z' fill='" +
+      paper +
+      "' stroke='#c45b6a' stroke-width='2.1'/>" +
+      "<path d='M0 -12 L0 9' stroke='#c45b6a' stroke-width='1.7'/>" +
+      "<path d='M-18 5 L0 10 L18 5' fill='#ffeede' stroke='#c45b6a' stroke-width='1.8'/>" +
+      "<path d='M-8 2 h6' stroke='#e07a8a' stroke-width='1.4'/>"
     );
   }
 
@@ -422,13 +434,13 @@
             "</g>";
       var markBits =
         flags.mark === "buy"
-          ? "<g transform='translate(948,492) rotate(-8) scale(1.08)'>" + bookmark("#fff8ee") + "</g>"
-          : "<rect x='918' y='456' width='52' height='16' rx='4' fill='#fff8ee'/>" +
-            "<text x='944' y='468' text-anchor='middle' font-size='11' fill='#8a5a4a' font-family='sans-serif'>书签</text>" +
-            "<g transform='translate(922,480) rotate(-10) scale(.92)'>" +
+          ? "<g transform='translate(948,468) rotate(-8) scale(1.08)'>" + bookmark("#fff8ee") + "</g>"
+          : "<rect x='918' y='432' width='52' height='16' rx='4' fill='#fff8ee'/>" +
+            "<text x='944' y='444' text-anchor='middle' font-size='11' fill='#8a5a4a' font-family='sans-serif'>书签</text>" +
+            "<g transform='translate(922,456) rotate(-10) scale(.92)'>" +
             bookmark("#fff8ee") +
             "</g>" +
-            "<g transform='translate(946,484) rotate(8) scale(.88)'>" +
+            "<g transform='translate(946,460) rotate(8) scale(.88)'>" +
             bookmark("#ffeede") +
             "</g>";
       return svg(
@@ -658,7 +670,21 @@
         duskFan += "<g transform='translate(708,318) rotate(-8) scale(1.02)'>" + bookmark("#fff8ee") + "</g>";
       }
       if (flags.stone === "keep") {
-        duskFan += "<g class='pebble-shine' transform='translate(652,356)'>" + pebble("#d8c09a") + "</g>";
+        duskFan +=
+          "<g class='pebble-shine' transform='translate(638,378) scale(1.78)'>" +
+          pebble("#d8c09a") +
+          "</g>";
+      }
+      if (flags.boat === "keep") {
+        duskFan +=
+          "<g transform='translate(676,368) rotate(-10) scale(1.7)'>" +
+          paperboat("#fff8ee") +
+          "</g>";
+      } else {
+        duskFan +=
+          "<g class='boat-bob' transform='translate(652,528) rotate(-8) scale(1.9)'>" +
+          paperboat("#fff8ee") +
+          "</g>";
       }
       var puddleLook =
         flags.puddle === "look" || flags.puddle === "ask"
@@ -970,7 +996,13 @@
         extras += "<g transform='translate(1124,608) rotate(-8) scale(1.05)'>" + bookmark("#fff8ee") + "</g>";
       }
       if (flags.stone === "keep") {
-        extras += "<g transform='translate(1168,648)'>" + pebble("#d8c09a") + "</g>";
+        extras += "<g transform='translate(1168,648) scale(1.28)'>" + pebble("#d8c09a") + "</g>";
+      }
+      if (flags.boat === "keep") {
+        extras +=
+          "<g transform='translate(1204,636) rotate(-10) scale(1.08)'>" +
+          paperboat("#fff8ee") +
+          "</g>";
       }
       return svg(
         "0 0 1600 900",
@@ -1111,7 +1143,13 @@
         extras += "<g transform='translate(868,500) rotate(-8) scale(1.08)'>" + bookmark("#fff8ee") + "</g>";
       }
       if (flags.stone === "keep") {
-        extras += "<g transform='translate(900,548)'>" + pebble("#d8c09a") + "</g>";
+        extras += "<g transform='translate(900,548) scale(1.32)'>" + pebble("#d8c09a") + "</g>";
+      }
+      if (flags.boat === "keep") {
+        extras +=
+          "<g transform='translate(936,536) rotate(-8) scale(1.12)'>" +
+          paperboat("#fff8ee") +
+          "</g>";
       }
       return svg(
         "0 0 1600 900",
@@ -1452,7 +1490,7 @@
         "</g></g>"
       : "";
     var mark = opts.mark
-      ? "<g transform='translate(196,468) rotate(-10) scale(1.12)'><g class='mark-sway'>" +
+      ? "<g transform='translate(208,438) rotate(-8) scale(0.98)'><g class='mark-sway'>" +
         bookmark("#fff8ee") +
         "</g></g>"
       : "";

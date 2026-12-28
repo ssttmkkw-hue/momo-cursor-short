@@ -250,6 +250,15 @@ button {
   animation: wave 5.2s ease-in-out infinite;
 }
 
+.gull {
+  animation: gull 8s ease-in-out infinite;
+}
+
+.fan-sway {
+  transform-origin: 50% 100%;
+  animation: sway 2.8s ease-in-out infinite;
+}
+
 .sea-wave.delay {
   animation-delay: 1.1s;
 }
@@ -647,6 +656,16 @@ button {
   }
 }
 
+@keyframes gull {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(28px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   #sprite,
   #sprite.pop,
@@ -654,6 +673,8 @@ button {
   .rain-fall,
   .flag-sway,
   .sea-wave,
+  .gull,
+  .fan-sway,
   .window-lights,
   .lamp-glow,
   #bg.swap,

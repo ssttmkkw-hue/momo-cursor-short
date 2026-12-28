@@ -179,7 +179,8 @@
       els.sprite.innerHTML = ART.momo(state.expr, {
         wet: !!state.wet,
         dusk: state.bg === "dusk" || state.bg === "train_evening" || state.bg === "platform_evening",
-        clip: state.flags && state.flags.clip === "on"
+        clip: state.flags && state.flags.clip === "on",
+        fan: state.flags && state.flags.fan === "buy" && !state.wet
       });
       els.sprite.hidden = false;
       els.sprite.classList.remove("pop");
@@ -647,7 +648,10 @@
     typing = false;
     renderLine(true);
     var next = nextVisibleCommand();
-    if (next && next.choice) return;
+    if (next && next.choice) {
+      stopAuto();
+      return;
+    }
     scheduleAuto();
   }
 

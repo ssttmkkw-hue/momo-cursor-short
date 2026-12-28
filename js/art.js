@@ -346,29 +346,56 @@
           g.id +
           ")'/>" +
           "<circle cx='1320' cy='150' r='46' fill='#ffe7a8' opacity='.85'/>" +
-          "<ellipse class='sea-wave' cx='800' cy='430' rx='980' ry='100' fill='#6aa0c0'/>" +
-          "<ellipse class='sea-wave delay' cx='800' cy='500' rx='980' ry='80' fill='#4f86a8'/>" +
-          "<rect x='0' y='560' width='1600' height='340' fill='#e8c99a'/>" +
-          "<rect x='0' y='540' width='1600' height='28' fill='#d8b48a'/>" +
-          "<rect x='80' y='250' width='420' height='290' rx='12' fill='#f7fbff' stroke='#8aa0b4' stroke-width='8'/>" +
-          "<rect x='120' y='290' width='90' height='70' fill='#cfe4f4'/>" +
-          "<rect x='250' y='290' width='90' height='70' fill='#cfe4f4'/>" +
-          "<rect x='200' y='430' width='80' height='110' fill='#6d7f90'/>" +
-          "<rect x='160' y='210' width='260' height='48' rx='8' fill='#fff8ee' stroke='#d9a074' stroke-width='5'/>" +
-          "<text x='290' y='242' text-anchor='middle' font-size='24' fill='#8a5a4a' font-family='sans-serif'>海边</text>" +
-          "<path class='flag-sway' d='M620 560 l50 -90 h120 l50 90z' fill='#f4a0ae'/>" +
-          "<path class='flag-sway delay' d='M860 560 l50 -90 h120 l50 90z' fill='#f2d27a'/>" +
-          "<rect x='1180' y='470' width='180' height='90' rx='8' fill='#fff6ea'/>" +
-          "<path d='M1180 470 l90 -40 l90 40z' fill='#9fd0b0'/>" +
-          "<circle cx='1240' cy='500' r='16' fill='#f4a0ae'/>" +
-          "<path d='M1240 500 l14 -22 l6 24 z' fill='#f2d27a'/>" +
-          "<g opacity='.5'>" +
-          "<ellipse cx='560' cy='600' rx='14' ry='18' fill='#ffe4d6'/>" +
-          "<path d='M546 616 h28 l6 48 h-40 z' fill='#8aa0b4'/>" +
+          "<circle cx='1320' cy='150' r='78' fill='#ffe7a8' opacity='.16'/>" +
+          "<g class='gull' opacity='.7'>" +
+          "<path d='M980 168 q18 -12 36 0' fill='none' stroke='#6d7f90' stroke-width='3'/>" +
+          "<path d='M1088 148 q14 -10 28 0' fill='none' stroke='#6d7f90' stroke-width='3'/>" +
+          "</g>" +
+          "<ellipse class='sea-wave' cx='800' cy='418' rx='980' ry='92' fill='#6aa0c0'/>" +
+          "<ellipse class='sea-wave delay' cx='800' cy='478' rx='980' ry='74' fill='#4f86a8'/>" +
+          "<path d='M0 500 C 280 470, 520 520, 820 490 C 1120 460, 1360 510, 1600 486 L1600 560 L0 560 Z' fill='#d8c09a'/>" +
+          "<rect x='0' y='548' width='1600' height='352' fill='#e8c99a'/>" +
+          "<rect x='0' y='528' width='1600' height='28' fill='#d8b48a'/>" +
+          "<rect x='40' y='210' width='500' height='330' rx='14' fill='#f4f8fc' stroke='#8aa0b4' stroke-width='8'/>" +
+          "<rect x='40' y='210' width='500' height='36' fill='#d7e4ee'/>" +
+          "<rect x='78' y='268' width='86' height='64' fill='#cfe4f4'/>" +
+          "<rect x='186' y='268' width='86' height='64' fill='#cfe4f4'/>" +
+          "<rect x='294' y='268' width='86' height='64' fill='#cfe4f4'/>" +
+          "<rect x='402' y='268' width='86' height='64' fill='#b7d4e8'/>" +
+          "<rect x='78' y='352' width='86' height='64' fill='#cfe4f4'/>" +
+          "<rect x='186' y='352' width='86' height='64' fill='#b7d4e8'/>" +
+          "<rect x='402' y='352' width='86' height='64' fill='#cfe4f4'/>" +
+          "<rect x='230' y='430' width='96' height='110' fill='#6d7f90'/>" +
+          "<rect x='248' y='448' width='60' height='18' rx='3' fill='#cfe4f4'/>" +
+          "<rect x='70' y='500' width='28' height='48' fill='#8aa0b4'/>" +
+          "<rect x='482' y='500' width='28' height='48' fill='#8aa0b4'/>" +
+          "<rect x='150' y='168' width='280' height='50' rx='8' fill='#fff8ee' stroke='#d9a074' stroke-width='5'/>" +
+          "<text x='290' y='202' text-anchor='middle' font-size='24' fill='#8a5a4a' font-family='sans-serif'>海边</text>" +
+          "<rect x='548' y='468' width='168' height='88' rx='8' fill='#fff6ea'/>" +
+          "<path d='M548 468 l84 -40 l84 40z' fill='#f4a0ae'/>" +
+          "<text x='632' y='504' text-anchor='middle' font-size='16' fill='#8a5a4a' font-family='sans-serif'>纸扇</text>" +
+          "<g class='fan-sway'>" +
+          "<path d='M572 538 q14 -20 28 0 q-14 10 -28 0' fill='#fff8ee' stroke='#e07a8a' stroke-width='2'/>" +
+          "<path d='M614 542 q14 -20 28 0 q-14 10 -28 0' fill='#ffeede' stroke='#d9a074' stroke-width='2'/>" +
+          "<path d='M656 538 q14 -20 28 0 q-14 10 -28 0' fill='#fff8ee' stroke='#6aa0c0' stroke-width='2'/>" +
+          "</g>" +
+          "<path class='flag-sway' d='M760 548 l42 -78 h104 l42 78z' fill='#f4a0ae'/>" +
+          "<path class='flag-sway delay' d='M960 548 l42 -78 h104 l42 78z' fill='#f2d27a'/>" +
+          "<path class='flag-sway' d='M1160 548 l36 -66 h88 l36 66z' fill='#9fd0b0'/>" +
+          "<rect x='750' y='548' width='150' height='78' fill='#fff6ea'/>" +
+          "<rect x='950' y='548' width='150' height='78' fill='#fff6ea'/>" +
+          "<rect x='1154' y='548' width='120' height='70' fill='#fff6ea'/>" +
+          "<circle cx='824' cy='578' r='12' fill='#f0c36a'/>" +
+          "<g opacity='.52'>" +
+          "<ellipse cx='600' cy='600' rx='14' ry='18' fill='#ffe4d6'/>" +
+          "<path d='M586 616 h28 l6 48 h-40 z' fill='#8aa0b4'/>" +
           "<ellipse cx='980' cy='608' rx='13' ry='16' fill='#f6d2c4'/>" +
           "<path d='M968 622 h24 l6 44 h-36 z' fill='#c9896a'/>" +
+          "<ellipse cx='1188' cy='612' rx='12' ry='15' fill='#ffe4d6'/>" +
+          "<path d='M1178 626 h22 l5 40 h-32 z' fill='#9fd0b0'/>" +
           "</g>" +
-          "<ellipse cx='420' cy='700' rx='70' ry='12' fill='#8fb0c0' opacity='.28'/>"
+          "<ellipse cx='420' cy='700' rx='70' ry='12' fill='#8fb0c0' opacity='.28'/>" +
+          "<ellipse cx='860' cy='730' rx='90' ry='12' fill='#8fb0c0' opacity='.22'/>"
       );
     },
     train_evening: function (opts) {
@@ -411,6 +438,13 @@
         extras +=
           "<ellipse cx='848' cy='628' rx='12' ry='8' fill='#f4e2c8' stroke='#d9a074' stroke-width='2'/>" +
           "<circle cx='848' cy='628' r='2.2' fill='#e07a8a'/>";
+      }
+      if (flags.fan === "buy") {
+        extras +=
+          "<g transform='translate(1010,618) rotate(-20)'>" +
+          "<path d='M0 0 q20 -26 40 0 q-20 14 -40 0' fill='#fff6ea' stroke='#e07a8a' stroke-width='2'/>" +
+          "<rect x='17' y='0' width='5' height='26' rx='2' fill='#d9a074'/>" +
+          "</g>";
       }
       return svg(
         "0 0 1600 900",
@@ -511,6 +545,13 @@
       }
       if (flags.corn === "eat") {
         extras += "<rect x='600' y='552' width='40' height='8' rx='3' fill='#e8b45a'/>";
+      }
+      if (flags.fan === "buy") {
+        extras +=
+          "<g transform='translate(688,518) rotate(-18)'>" +
+          "<path d='M0 0 q18 -22 36 0 q-18 12 -36 0' fill='#fff6ea' stroke='#e07a8a' stroke-width='2'/>" +
+          "<rect x='15' y='0' width='4' height='24' rx='2' fill='#d9a074'/>" +
+          "</g>";
       }
       return svg(
         "0 0 1600 900",
@@ -803,6 +844,16 @@
         "<path d='M160 188 q8 -8 16 0' fill='none' stroke='#c9a07a' stroke-width='2'/>" +
         "<circle cx='168' cy='188' r='2.4' fill='#e07a8a'/>"
       : "";
+    var fan = opts.fan
+      ? "<g transform='translate(338,548) rotate(12)'>" +
+        "<g class='fan-sway'>" +
+        "<rect x='-4' y='-2' width='8' height='46' rx='3' fill='#c9896a'/>" +
+        "<ellipse cx='0' cy='-28' rx='28' ry='32' fill='#f7c1cb' stroke='#c45b6a' stroke-width='3'/>" +
+        "<path d='M-16 -28 q16 -10 32 0' fill='none' stroke='#6aa0c0' stroke-width='3'/>" +
+        "<path d='M-12 -40 q12 -8 24 0' fill='none' stroke='#f2d27a' stroke-width='3'/>" +
+        "<circle cx='0' cy='-8' r='3' fill='#e07a8a'/>" +
+        "</g></g>"
+      : "";
     return (
       '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 720" class="sprite-svg" aria-hidden="true">' +
       "<ellipse cx='220' cy='692' rx='118' ry='16' fill='rgba(80,40,40,.16)'/>" +
@@ -834,6 +885,7 @@
       "<circle cx='289' cy='163' r='5' fill='none' stroke='#c43d55' stroke-width='3'/>" +
       "<path d='M289 168 q10 18 2 30' fill='none' stroke='#c43d55' stroke-width='3'/>" +
       clip +
+      fan +
       brows(e.brow) +
       eyes(e.eye) +
       mouth(e.mouth) +

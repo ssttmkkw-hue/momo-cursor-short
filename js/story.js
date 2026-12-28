@@ -47,6 +47,8 @@
         { text: "她说完，又低头看了一眼那些空白。笔尖悬在星期日旁边，像是想写两个字，最后只把笔帽扣紧。" },
         { name: "我", text: "刚才想写什么？" },
         { name: "桃音", expr: "flustered", text: "没什么！考察计划。计划还没写完，不许偷看。" },
+        { name: "我", text: "计划可以晚一点写。五月你自己说的。" },
+        { name: "桃音", expr: "pout", text: "那是睡觉可以晚一点。计划要先排好，不然布丁会跑。" },
         { name: "桃音", expr: "shy", text: "今天……就当爱神的实地考察。观察普通人怎么过休息日。" },
         { name: "我", text: "观察报告要交给谁？" },
         { name: "桃音", expr: "flustered", text: "交给我自己！你少问。" },
@@ -123,6 +125,7 @@
       seaside_arrive: [
         { bg: "seaside_arrive", char: "momo", expr: "excited", bgm: "market" },
         { text: "出了车站，海风一下子扑过来。远处的集市彩旗已经在晃，空气里先到的是盐味。", sfx: "wind" },
+        { text: "有海鸟从车站屋顶掠过去。她抬头看了一眼，呆毛也跟着晃。", sfx: "gull" },
         { name: "桃音", expr: "excited", text: "海！真的是海！以前只能从照片里闻味道，现在风都吹到脸上了。" },
         { name: "我", text: "先站稳。帽子要是有，现在就该按住。" },
         { name: "桃音", expr: "proud", text: "本爱神没有帽子。有呆毛。呆毛比较难按。" },
@@ -145,7 +148,7 @@
         { name: "我", text: "布丁另说。海先看。" },
         { text: "她站到能看见浪的地方，头发被吹起来，却没有立刻去按。看了一会儿，才小声说原来海比照片吵。" },
         { name: "桃音", expr: "gentle", text: "考察第一项：海是真的。可以写进报告。" },
-        { jump: "market" }
+        { jump: "seaside_fan" }
       ],
 
       seaside_go: [
@@ -155,7 +158,7 @@
         { name: "桃音", expr: "proud", text: "明智。考察要趁热，布丁也要趁还没被买走。" },
         { text: "她走得很快，台历差点被风掀开。她一把按住，又回头确认我有没有跟上。" },
         { name: "桃音", expr: "tease", text: "老板快点。正式爱神已经抵达现场了。" },
-        { jump: "market" }
+        { jump: "seaside_fan" }
       ],
 
       seaside_shelter: [
@@ -165,6 +168,53 @@
         { name: "桃音", expr: "pout", text: "才不是海藻。是被海风认证过的正式爱神。" },
         { text: "我们在车站侧面的屋檐下站了一会儿。她把台历抱紧，等风小一点，才重新把刘海拨回去。" },
         { name: "桃音", expr: "smile", text: "好了。现在可以出发。考察不能因为呆毛延期。" },
+        { jump: "seaside_fan" }
+      ],
+
+      seaside_fan: [
+        { bg: "seaside_arrive", char: "momo", expr: "think", bgm: "market" },
+        { text: "出口旁边支着一个纸扇摊。风一过来，扇面上画歪的海浪就跟着晃。摊主把扇子一把把排开，像在等被吹乱头发的人。" },
+        { name: "扇摊", text: "海边风大。要不要带一把？走热了也能扇。" },
+        { name: "桃音", expr: "look", text: "纸扇……以前只能看别人扇。现在我也可以自己拿着。" },
+        { name: "我", text: "要不要买一把？" },
+        {
+          choice: [
+            { text: "买一把纸扇。", jump: "seaside_fan_buy" },
+            { text: "先不买。", jump: "seaside_fan_skip" },
+            { text: "你想买就买。", jump: "seaside_fan_ask" }
+          ]
+        }
+      ],
+
+      seaside_fan_buy: [
+        { flag: { fan: "buy" } },
+        { bg: "seaside_arrive", char: "momo", expr: "smile" },
+        { name: "我", text: "买一把。风这么大，头发也需要一点帮手。" },
+        { name: "桃音", expr: "proud", text: "搭档考虑得很周到。本爱神批准这项物资。" },
+        { text: "她把纸扇展开又合上，扇骨轻轻响了一下。风再过来时，她先把台历按住，再用扇面挡了一下刘海。" },
+        { name: "桃音", expr: "gentle", text: "有用。呆毛暂时没有被吹成海藻。" },
+        { jump: "market" }
+      ],
+
+      seaside_fan_skip: [
+        { flag: { fan: "skip" } },
+        { bg: "seaside_arrive", char: "momo", expr: "pout" },
+        { name: "我", text: "先不买。集市里也许还有。" },
+        { name: "桃音", expr: "pout", text: "哼。那呆毛就继续接受海风认证。" },
+        { name: "我", text: "认证完再逛，也来得及。" },
+        { name: "桃音", expr: "tease", text: "行。正式爱神不怕风。只是头发会先投降。" },
+        { jump: "market" }
+      ],
+
+      seaside_fan_ask: [
+        { flag: { fan: "buy" } },
+        { bg: "seaside_arrive", char: "momo", expr: "surprised" },
+        { name: "我", text: "你想买就买。今天是你圈的日子。" },
+        { name: "桃音", expr: "surprised", text: "连纸扇也交给我？" },
+        { name: "我", text: "一把扇子而已。" },
+        { name: "桃音", expr: "proud", text: "那本爱神宣布：买。考察需要防风装备。" },
+        { text: "她把硬币数得很整齐，接过纸扇以后先对着海扇了两下，又把扇面转过来给我看那几道歪歪的浪。" },
+        { name: "桃音", expr: "smile", text: "你看，浪画得也不圆。跟我的太阳是同一种风格。" },
         { jump: "market" }
       ],
 
@@ -182,6 +232,8 @@
         { when: { arrive: "look" }, name: "桃音", expr: "gentle", text: "刚才那一眼海，我还记得。现在可以去验收布丁了。" },
         { when: { arrive: "go" }, name: "桃音", expr: "proud", text: "出站就赶来了。现场还热乎着，正好考察。" },
         { when: { arrive: "shelter" }, name: "桃音", expr: "smile", text: "风小一点了。呆毛暂时投降，可以开始逛。" },
+        { when: { fan: "buy" }, name: "桃音", expr: "proud", text: "纸扇还在。风再大，台历也有地方躲。" },
+        { when: { fan: "skip" }, name: "桃音", expr: "pout", text: "没买扇子。风一过来，我就得先按头发。" },
         { name: "我", text: "先决定从哪边开始？" },
         { name: "桃音", expr: "think", text: "实地考察要全面。可是全面之前，胃也要先安顿好。" },
         { name: "桃音", expr: "proud", text: "所以本爱神把决定权交给搭档。你选。" },
@@ -265,6 +317,8 @@
         { when: { seat: "water" }, name: "桃音", expr: "proud", text: "水还在。考察物资没有阵亡。你要不要先喝一口？" },
         { when: { seat: "water" }, name: "我", text: "你先喝。头发都湿了。" },
         { when: { first: "stroll" }, text: "她按了按外套口袋，确认那枚贝壳发夹还在，才松了一口气。" },
+        { when: { fan: "buy" }, name: "桃音", expr: "think", text: "纸扇挡不住这么大的雨。先收起来，别让扇面也湿透。" },
+        { when: { fan: "buy" }, text: "她把纸扇合上，塞进外套里侧，像把一件刚买的小东西先护住。" },
         { name: "桃音", expr: "think", text: "那现在怎么办？书店在左边，屋檐在右边。" },
         {
           choice: [
@@ -438,8 +492,8 @@
       ],
 
       dusk: [
-        { bg: "dusk", char: "momo", expr: "gentle", bgm: "dusk" },
-        { text: "天色转成黄昏。集市的灯一盏盏亮起来，海面像被谁涂了一层薄薄的金。" },
+        { bg: "dusk", char: "momo", expr: "gentle", bgm: "dusk", wet: false },
+        { text: "天色转成黄昏。集市的灯一盏盏亮起来，海面像被谁涂了一层薄薄的金。头发上的雨气也淡了，只剩一点潮。" },
         { name: "桃音", expr: "smile", text: "还好赶上了。我还以为今天要狼狈收场。" },
         { name: "我", text: "狼狈也可以写进报告。" },
         { name: "桃音", expr: "tease", text: "那你负责当反面教材。" },
@@ -450,6 +504,8 @@
         { when: { first: "stroll" }, text: "晚风小了些。她摸了摸已经不太滴水的发尾，这才把口袋里的东西拿出来。" },
         { when: { first: "stroll" }, name: "桃音", expr: "smile", text: "风小一点了。下午那枚贝壳发夹，现在可以戴上。" },
         { when: { first: "stroll" }, text: "她把发夹别在心锁旁边，对着水洼看了一眼，又假装只是在整理刘海。" },
+        { when: { fan: "buy" }, name: "桃音", expr: "gentle", text: "纸扇也干了。黄昏风小，可以先合上，带回去。" },
+        { when: { fan: "skip" }, name: "桃音", expr: "tease", text: "没买扇子也过来了。头发乱一点，报告里可以不写。" },
         { unless: { first: "pudding" }, name: "桃音", expr: "excited", text: "终于吃到了。下午一直忍着，现在这一口要加倍验收。" },
         { unless: { third: "buy" }, when: { first: "pudding" }, name: "桃音", expr: "proud", text: "对照组来了。下午那份是考察，这份是验收。" },
         { when: { corn: "eat" }, name: "桃音", expr: "proud", text: "玉米也验收过了。咸的和甜的可以排在同一天，报告里要分开写。" },
@@ -500,6 +556,7 @@
         { bg: "room_night", char: "momo", expr: "smile", bgm: "ending" },
         { text: "夜里，台历回到桌上。星期日的太阳旁边多了一行小字：雨停了。格子还空着。这样就好。", sfx: "page" },
         { when: { first: "stroll" }, text: "贝壳发夹被她放在台历旁边，像把海边也带回来了一点。" },
+        { when: { fan: "buy" }, text: "纸扇靠在台历旁边，扇面上那几道歪浪还在。" },
         { when: { ride: "breakfast" }, name: "桃音", expr: "proud", text: "明天早上的布丁，我记下了。两份。" },
         { name: "桃音", expr: "shy", text: "老板，灯先别关。我想再看一会儿这些空白。" },
         { name: "我", text: "看吧。反正明天也不用早起营业。" },
@@ -533,6 +590,7 @@
         { bg: "room_night", char: "momo", expr: "gentle", bgm: "ending" },
         { text: "夜里桌上摆着两只杯子，和一只布丁碟。台历没有新的圈，只有一行字：焦糖还在。下次继续。" },
         { when: { first: "stroll" }, text: "贝壳发夹搁在杯子旁边，她说明天出门还可以戴。" },
+        { when: { fan: "buy" }, text: "纸扇搁在窗边。她说下次去热的地方，还可以再打开。" },
         { name: "桃音", expr: "smile", text: "好吃的东西要一起吃。这句话，以后也有效。" },
         { name: "我", text: "有效。" },
         { name: "桃音", expr: "gentle", text: "那就说好了。晚安，老板。" },
@@ -569,6 +627,7 @@
         { bg: "room_night", char: "momo", expr: "smile", bgm: "ending" },
         { text: "夜里，台历里多了一张小小的合照。没有人喊三、二、一。两个人都在笑。" },
         { when: { first: "stroll" }, text: "发夹还别在照片旁边。她说，这样这一页就有海风。" },
+        { when: { fan: "buy" }, text: "纸扇压在照片一角。她说，这样风就不会把这一页吹走。" },
         { name: "桃音", expr: "gentle", text: "下次拍照，还是不用倒数。" },
         { name: "我", text: "好。" },
         { name: "桃音", expr: "smile", text: "那就这么约定。老板，今天谢谢你陪我把这一格过完。" },
@@ -600,6 +659,7 @@
         { bg: "room_night", char: "momo", expr: "smile", bgm: "ending" },
         { text: "夜里，台历仍旧只圈着那一个星期日。灯亮着。两只杯子并排放着。空白还在，却不像需要被填上的作业。" },
         { when: { first: "stroll" }, text: "发夹放在台历上，没有再收进口袋。今天已经过完了。" },
+        { when: { fan: "buy" }, text: "纸扇合着，放在台历旁边。今天的风已经停在这一页里。" },
         { name: "桃音", expr: "shy", text: "今天什么都没多写。可是这一页，我觉得是满的。" },
         { name: "我", text: "那就先这样。" },
         { name: "桃音", expr: "smile", text: "嗯。还有那么多日子。不必现在就安排好。" },
@@ -616,6 +676,7 @@
         { when: { corn: "eat" }, name: "桃音", expr: "proud", text: "玉米也吃过了。咸的那一栏，可以打勾。" },
         { when: { corn: "later" }, name: "桃音", expr: "think", text: "烤玉米还记在心里。今天没吃到，也不用马上补上。" },
         { when: { first: "stroll" }, name: "桃音", expr: "smile", text: "发夹还在。风没有把它吹走，及格。" },
+        { when: { fan: "buy" }, name: "桃音", expr: "proud", text: "纸扇也还在。防风装备验收完毕。" },
         { when: { close: "empty" }, name: "桃音", expr: "gentle", text: "台历还空着。这样就好。空白可以一起带回去。" },
         { when: { close: "caramel" }, name: "桃音", expr: "proud", text: "焦糖的约定已经记下了。下次还要这个口味。" },
         { when: { close: "photo" }, name: "桃音", expr: "shy", text: "照片在我这儿。这次不用你转发，我自己存的。" },

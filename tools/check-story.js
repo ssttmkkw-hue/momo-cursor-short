@@ -87,7 +87,7 @@ function commandVisible(cmd, flags) {
 function simulate(label, flags, endings, guard) {
   guard = guard || { n: 0 };
   guard.n += 1;
-  if (guard.n > 50000) {
+  if (guard.n > 400000) {
     add("simulation overflow at " + label);
     return;
   }

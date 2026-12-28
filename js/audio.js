@@ -185,6 +185,13 @@
     tone(310, ctx.currentTime, 0.22, "sine", sfxGain, 0.08);
   }
 
+  function gull() {
+    resume();
+    if (!ctx || muted) return;
+    tone(980, ctx.currentTime, 0.12, "sine", sfxGain, 0.1);
+    tone(740, ctx.currentTime + 0.1, 0.16, "triangle", sfxGain, 0.08);
+  }
+
   function playSfx(name) {
     if (name === "shutter") shutter();
     else if (name === "page") page();
@@ -192,6 +199,7 @@
     else if (name === "bell") bell();
     else if (name === "train") train();
     else if (name === "wind") wind();
+    else if (name === "gull") gull();
     else click();
   }
 
@@ -218,6 +226,7 @@
     bell: bell,
     train: train,
     wind: wind,
+    gull: gull,
     playSfx: playSfx,
     setMuted: setMuted,
     isMuted: isMuted
